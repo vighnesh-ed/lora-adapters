@@ -15,8 +15,6 @@ Users/
 *.log
 .vscode/
 .idea/
-.claude/
 
-# project notes kept out of the public repo
-CLAUDE.md
-PROJECT_PLAN.md
+# API server working files (uploads, training job logs)
+jobs/

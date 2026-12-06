@@ -1,0 +1,1379 @@
+{
+  "meta": {
+    "n_queries": 105,
+    "n_single": 60,
+    "n_mixed": 45,
+    "domains": [
+      "cybersecurity",
+      "finance",
+      "healthcare",
+      "programming"
+    ],
+    "temperature": 0.1,
+    "eval_sha256": "a63c3f138f1bd164e4239b22e07b848044a3b24c82772f50d517b3f51064f68f",
+    "centroids_sha256": "0b2bb9d3cba4b7978a72d8f4ff50f4e8c584d24d2a46b2128eaa4fd932b32fb2",
+    "adapter_seeds": {
+      "cybersecurity": null,
+      "finance": 33,
+      "healthcare": null,
+      "programming": null
+    },
+    "git_head": "de58bad",
+    "torch": "2.14.1+cu126",
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "n_boot": 10000,
+    "generation": "greedy (do_sample=False)",
+    "loss": "mean token NLL (nats) of reference answer + EOS given the prompt"
+  },
+  "routing": {
+    "single_top1_accuracy": 0.8833333333333333,
+    "single_top1_per_domain": {
+      "cybersecurity": 0.8,
+      "finance": 1.0,
+      "healthcare": 1.0,
+      "programming": 0.7333333333333333
+    },
+    "confusion_rows_true_cols_pred": {
+      "domains": [
+        "cybersecurity",
+        "finance",
+        "healthcare",
+        "programming"
+      ],
+      "matrix": [
+        [
+          12,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          11
+        ]
+      ]
+    },
+    "mixed_top1_in_gold_pair": 0.9777777777777777,
+    "mixed_top1_equals_gold_dominant_(0.7/0.3 only)": 0.76,
+    "mixed_top2_equals_gold_pair": 0.7555555555555555,
+    "mixed_top1_in_gold_pair_per_pair": {
+      "healthcare+finance": 1.0,
+      "programming+cybersecurity": 0.9333333333333333,
+      "programming+finance": 1.0
+    },
+    "tv_to_labels": {
+      "B2": {
+        "mixed": 0.0,
+        "mixed_ci95": [
+          0.0,
+          0.0
+        ],
+        "single": 0.0,
+        "per_pair": {
+          "healthcare+finance": 0.0,
+          "programming+cybersecurity": 0.0,
+          "programming+finance": 0.0
+        }
+      },
+      "B3": {
+        "mixed": 0.5,
+        "mixed_ci95": [
+          0.5,
+          0.5
+        ],
+        "single": 0.75,
+        "per_pair": {
+          "healthcare+finance": 0.5,
+          "programming+cybersecurity": 0.5,
+          "programming+finance": 0.5
+        }
+      },
+      "R1": {
+        "mixed": 0.2842051445375352,
+        "mixed_ci95": [
+          0.24245318368841928,
+          0.3288891049776986
+        ],
+        "single": 0.2906605821432598,
+        "per_pair": {
+          "healthcare+finance": 0.21229674671350987,
+          "programming+cybersecurity": 0.32918031456563523,
+          "programming+finance": 0.31113837233346053
+        }
+      },
+      "R2": {
+        "mixed": 0.3488316639256628,
+        "mixed_ci95": [
+          0.2957460347071037,
+          0.40264436203218634
+        ],
+        "single": 0.13147414243480657,
+        "per_pair": {
+          "healthcare+finance": 0.2472721389751663,
+          "programming+cybersecurity": 0.39724993762406574,
+          "programming+finance": 0.40197291517775596
+        }
+      }
+    },
+    "tv_paired_bootstrap_mixed": {
+      "R1-B3": {
+        "mean_diff": -0.21579485546246482,
+        "ci95": [
+          -0.2575468163115807,
+          -0.17111089502230145
+        ],
+        "p_ge_0": 0.0,
+        "n": 45,
+        "significant": true
+      },
+      "R2-B3": {
+        "mean_diff": -0.15116833607433727,
+        "ci95": [
+          -0.20425396529289633,
+          -0.09735563796781364
+        ],
+        "p_ge_0": 0.0,
+        "n": 45,
+        "significant": true
+      },
+      "R2-R1": {
+        "mean_diff": 0.06462651938812754,
+        "ci95": [
+          0.033376546923670945,
+          0.0938699031201426
+        ],
+        "p_ge_0": 1.0,
+        "n": 45,
+        "significant": true
+      }
+    },
+    "avg_active_adapters": {
+      "B0": {
+        "single": 0.0,
+        "mixed": 0.0,
+        "all": 0.0
+      },
+      "B2": {
+        "single": 1.0,
+        "mixed": 2.0,
+        "all": 1.4285714285714286
+      },
+      "B3": {
+        "single": 4.0,
+        "mixed": 4.0,
+        "all": 4.0
+      },
+      "R1": {
+        "single": 4.0,
+        "mixed": 4.0,
+        "all": 4.0
+      },
+      "R2": {
+        "single": 1.2833333333333334,
+        "mixed": 1.5555555555555556,
+        "all": 1.4
+      },
+      "B5": {
+        "single": 1.0,
+        "mixed": 1.0,
+        "all": 1.0
+      }
+    },
+    "r2_active_distribution": {
+      "single": [
+        0,
+        48,
+        7,
+        5,
+        0
+      ],
+      "mixed": [
+        0,
+        22,
+        21,
+        2,
+        0
+      ]
+    }
+  },
+  "quality": {
+    "B0": {
+      "single": 2.2432336934835515,
+      "mixed": 2.552089620916048,
+      "all": 2.37560051952605,
+      "single_ci95": [
+        2.1024767845158867,
+        2.392159635030647
+      ],
+      "mixed_ci95": [
+        2.3522448516966175,
+        2.7471804980477454
+      ],
+      "per_domain": {
+        "cybersecurity": 2.986253697124503,
+        "finance": 2.2465149252185177,
+        "healthcare": 1.8145218967219108,
+        "programming": 1.9256442548692736
+      },
+      "per_pair": {
+        "healthcare+finance": 2.7619749761674486,
+        "programming+cybersecurity": 2.5934294565498073,
+        "programming+finance": 2.3008644300308876
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 0.0,
+        "finance": 0.0,
+        "healthcare": 0.0,
+        "programming": 0.0
+      },
+      "oracle_gap_recovered_overall": 0.0,
+      "mrd_vs_oracle": -0.04950224156512324
+    },
+    "B2": {
+      "single": 2.141780992737995,
+      "mixed": 2.404575523090558,
+      "all": 2.254407220031951,
+      "single_ci95": [
+        2.0025568005496264,
+        2.2902507436462574
+      ],
+      "mixed_ci95": [
+        2.208680595294254,
+        2.594166714239833
+      ],
+      "per_domain": {
+        "cybersecurity": 2.89390354865584,
+        "finance": 2.0993540898738567,
+        "healthcare": 1.6885000829745755,
+        "programming": 1.88536624944771
+      },
+      "per_pair": {
+        "healthcare+finance": 2.5917638541606807,
+        "programming+cybersecurity": 2.4739856492611807,
+        "programming+finance": 2.147977065849813
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 1.0,
+        "finance": 1.0,
+        "healthcare": 1.0,
+        "programming": 1.0
+      },
+      "oracle_gap_recovered_overall": 1.0,
+      "mrd_vs_oracle": 0.0
+    },
+    "B3": {
+      "single": 2.036472840203341,
+      "mixed": 2.3514668644182897,
+      "all": 2.171470279152605,
+      "single_ci95": [
+        1.900583729734185,
+        2.1803955215139066
+      ],
+      "mixed_ci95": [
+        2.1589253598993667,
+        2.5396811081150923
+      ],
+      "per_domain": {
+        "cybersecurity": 2.742422809785357,
+        "finance": 2.0526550275391933,
+        "healthcare": 1.657919502912055,
+        "programming": 1.6928940205767598
+      },
+      "per_pair": {
+        "healthcare+finance": 2.561780984514644,
+        "programming+cybersecurity": 2.379570411867346,
+        "programming+finance": 2.1130491968728777
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 2.6402869013457537,
+        "finance": 1.3173334958672327,
+        "healthcare": 1.2426610056877327,
+        "programming": 5.778593846851863
+      },
+      "oracle_gap_recovered_overall": 2.0380024559303487,
+      "mrd_vs_oracle": 0.0486969521049045
+    },
+    "R1": {
+      "single": 2.073274018810641,
+      "mixed": 2.3896647242944913,
+      "all": 2.208870035446577,
+      "single_ci95": [
+        1.9405288364682511,
+        2.2126188639390327
+      ],
+      "mixed_ci95": [
+        2.194895690193183,
+        2.577464818395306
+      ],
+      "per_domain": {
+        "cybersecurity": 2.7628379086513126,
+        "finance": 2.088294896985807,
+        "healthcare": 1.6691799737278268,
+        "programming": 1.7727832958776168
+      },
+      "per_pair": {
+        "healthcare+finance": 2.581925716329315,
+        "programming+cybersecurity": 2.4578861080261745,
+        "programming+finance": 2.129182348527982
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 2.419225005891594,
+        "finance": 1.075150381296413,
+        "healthcare": 1.1533076589858022,
+        "programming": 3.7951471874478524
+      },
+      "oracle_gap_recovered_overall": 1.6752602288939527,
+      "mrd_vs_oracle": 0.030428609063577874
+    },
+    "R2": {
+      "single": 2.118095843308789,
+      "mixed": 2.427021270008602,
+      "all": 2.250492454751566,
+      "single_ci95": [
+        1.979919728224593,
+        2.2649512838873944
+      ],
+      "mixed_ci95": [
+        2.2312341256269987,
+        2.6189164370173885
+      ],
+      "per_domain": {
+        "cybersecurity": 2.848330829530874,
+        "finance": 2.0993540898738567,
+        "healthcare": 1.6885000829745755,
+        "programming": 1.8361983708558476
+      },
+      "per_pair": {
+        "healthcare+finance": 2.6036924458216495,
+        "programming+cybersecurity": 2.5231283629267076,
+        "programming+finance": 2.15424300127745
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 1.4934774862915392,
+        "finance": 1.0,
+        "healthcare": 1.0,
+        "programming": 2.220712845069018
+      },
+      "oracle_gap_recovered_overall": 1.2334600188575435,
+      "mrd_vs_oracle": 0.010456631109307604
+    },
+    "B5": {
+      "single": 2.0899255473949787,
+      "mixed": 2.405086990540464,
+      "all": 2.2249947373144727,
+      "single_ci95": [
+        1.9595602571947581,
+        2.228459519935512
+      ],
+      "mixed_ci95": [
+        2.2070871928674016,
+        2.596311691623111
+      ],
+      "per_domain": {
+        "cybersecurity": 2.763990369049463,
+        "finance": 2.101721135658872,
+        "healthcare": 1.6994797705160314,
+        "programming": 1.7945109143555489
+      },
+      "per_pair": {
+        "healthcare+finance": 2.617057269296732,
+        "programming+cybersecurity": 2.468545112233071,
+        "programming+finance": 2.1296585900915903
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 2.406745757972013,
+        "finance": 0.9839152463393432,
+        "healthcare": 0.912874706251496,
+        "programming": 3.2557059154552803
+      },
+      "oracle_gap_recovered_overall": 1.5111292746466163,
+      "mrd_vs_oracle": 0.021362908916109084
+    },
+    "B1:cybersecurity": {
+      "single": 2.2439735817908173,
+      "mixed": 2.548936340660281,
+      "all": 2.3746719070205873,
+      "single_ci95": [
+        2.107708930032728,
+        2.3852469663734652
+      ],
+      "mixed_ci95": [
+        2.3481288621314507,
+        2.7455428431148725
+      ],
+      "per_domain": {
+        "cybersecurity": 2.89390354865584,
+        "finance": 2.2865805633681915,
+        "healthcare": 1.9380428498857836,
+        "programming": 1.8573673652534544
+      },
+      "per_pair": {
+        "healthcare+finance": 2.820071723320508,
+        "programming+cybersecurity": 2.5474725999680228,
+        "programming+finance": 2.2792646986923133
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 1.0,
+        "finance": -0.27225747975565145,
+        "healthcare": -0.9801553357383311,
+        "programming": 1.6951407822013391
+      },
+      "oracle_gap_recovered_overall": -0.007292938500685479,
+      "mrd_vs_oracle": -0.055530467246320464
+    },
+    "B1:finance": {
+      "single": 2.120730392529702,
+      "mixed": 2.4218508139747126,
+      "all": 2.2497820017204204,
+      "single_ci95": [
+        1.9818051305163833,
+        2.2663773876736384
+      ],
+      "mixed_ci95": [
+        2.2213409695265685,
+        2.614769847267726
+      ],
+      "per_domain": {
+        "cybersecurity": 2.8510325018940086,
+        "finance": 2.0993540898738567,
+        "healthcare": 1.7422669068214347,
+        "programming": 1.790268071529508
+      },
+      "per_pair": {
+        "healthcare+finance": 2.6498563071794847,
+        "programming+cybersecurity": 2.472151552444991,
+        "programming+finance": 2.1435445822996613
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 1.4642228244644246,
+        "finance": 1.0,
+        "healthcare": 0.573353039064667,
+        "programming": 3.361044866121624
+      },
+      "oracle_gap_recovered_overall": 1.207491767627636,
+      "mrd_vs_oracle": 0.008352868450544504
+    },
+    "B1:healthcare": {
+      "single": 2.09732571646937,
+      "mixed": 2.427053598285305,
+      "all": 2.2386376658190565,
+      "single_ci95": [
+        1.9579867721443207,
+        2.2437386323400257
+      ],
+      "mixed_ci95": [
+        2.229332374266853,
+        2.6196401681456
+      ],
+      "per_domain": {
+        "cybersecurity": 2.8338828415336814,
+        "finance": 2.0819721704062553,
+        "healthcare": 1.6885000829745755,
+        "programming": 1.7849477709629684
+      },
+      "per_pair": {
+        "healthcare+finance": 2.609828210357843,
+        "programming+cybersecurity": 2.4778888842531175,
+        "programming+finance": 2.1934437002449565
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 1.6499253993351792,
+        "finance": 1.118115118243871,
+        "healthcare": 1.0,
+        "programming": 3.493134340534657
+      },
+      "oracle_gap_recovered_overall": 1.4381872137649538,
+      "mrd_vs_oracle": 0.020570525349193507
+    },
+    "B1:programming": {
+      "single": 2.2358893006854808,
+      "mixed": 2.5389403538599047,
+      "all": 2.3657683234745197,
+      "single_ci95": [
+        2.0914100347393356,
+        2.3873182048787602
+      ],
+      "mixed_ci95": [
+        2.333415003279645,
+        2.740013911542425
+      ],
+      "per_domain": {
+        "cybersecurity": 2.994419299827295,
+        "finance": 2.251690542851507,
+        "healthcare": 1.8120811106154109,
+        "programming": 1.88536624944771
+      },
+      "per_pair": {
+        "healthcare+finance": 2.76001396239559,
+        "programming+cybersecurity": 2.5727663732719694,
+        "programming+finance": 2.284040725912154
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": -0.08842002788509785,
+        "finance": -0.035169803303083114,
+        "healthcare": 0.019367965226984394,
+        "programming": 1.0
+      },
+      "oracle_gap_recovered_overall": 0.07239228472084258,
+      "mrd_vs_oracle": -0.04512173370836314
+    },
+    "R1@T=0.02": {
+      "single": 2.121155237247738,
+      "mixed": 2.4387883977754377,
+      "all": 2.257283734616752,
+      "single_ci95": [
+        1.9832095820873452,
+        2.2677604630191497
+      ],
+      "mixed_ci95": [
+        2.2418755477928665,
+        2.6303365957924725
+      ],
+      "per_domain": {
+        "cybersecurity": 2.8488028695927605,
+        "finance": 2.099324474030099,
+        "healthcare": 1.6884062298172249,
+        "programming": 1.8480873755508673
+      },
+      "per_pair": {
+        "healthcare+finance": 2.6141886592454617,
+        "programming+cybersecurity": 2.5385511495810307,
+        "programming+finance": 2.163625384499822
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 1.4883660699082004,
+        "finance": 1.0002012481356772,
+        "healthcare": 1.000744737395534,
+        "programming": 1.925539224364982
+      },
+      "oracle_gap_recovered_overall": 1.2033041539425038,
+      "mrd_vs_oracle": 0.008856790223159236
+    },
+    "R2@T=0.02": {
+      "single": 2.1264493485494014,
+      "mixed": 2.4491715156628953,
+      "all": 2.264758848740899,
+      "single_ci95": [
+        1.9886167755702866,
+        2.2726035846998323
+      ],
+      "mixed_ci95": [
+        2.2518724629922016,
+        2.64039787988952
+      ],
+      "per_domain": {
+        "cybersecurity": 2.8541887094299474,
+        "finance": 2.0993540898738567,
+        "healthcare": 1.6885000829745755,
+        "programming": 1.8637545119192265
+      },
+      "per_pair": {
+        "healthcare+finance": 2.6266621032152195,
+        "programming+cybersecurity": 2.549583302974322,
+        "programming+finance": 2.171269140799146
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 1.4300462953708106,
+        "finance": 1.0,
+        "healthcare": 1.0,
+        "programming": 1.5365642439909188
+      },
+      "oracle_gap_recovered_overall": 1.151121104474543,
+      "mrd_vs_oracle": 0.006296626957148362
+    },
+    "R1@T=0.05": {
+      "single": 2.1044962250958825,
+      "mixed": 2.416910139670961,
+      "all": 2.2383879027709166,
+      "single_ci95": [
+        1.968761792412013,
+        2.2482834952631436
+      ],
+      "mixed_ci95": [
+        2.2215681822492055,
+        2.607601539072434
+      ],
+      "per_domain": {
+        "cybersecurity": 2.821909272220943,
+        "finance": 2.098311691426863,
+        "healthcare": 1.684961281519175,
+        "programming": 1.8128026552165493
+      },
+      "per_pair": {
+        "healthcare+finance": 2.599082252553349,
+        "programming+cybersecurity": 2.502645729366646,
+        "programming+finance": 2.149002437092889
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 1.7795794335872357,
+        "finance": 1.0070833958271046,
+        "healthcare": 1.0280808643374677,
+        "programming": 2.8015687090680066
+      },
+      "oracle_gap_recovered_overall": 1.3675088722933353,
+      "mrd_vs_oracle": 0.016489516827538485
+    },
+    "R2@T=0.05": {
+      "single": 2.123027941702701,
+      "mixed": 2.440922171814996,
+      "all": 2.259268326036542,
+      "single_ci95": [
+        1.98480236693342,
+        2.26941428837201
+      ],
+      "mixed_ci95": [
+        2.2433705034186757,
+        2.633466588258756
+      ],
+      "per_domain": {
+        "cybersecurity": 2.8502003899052375,
+        "finance": 2.0993540898738567,
+        "healthcare": 1.6885000829745755,
+        "programming": 1.8540572040571346
+      },
+      "per_pair": {
+        "healthcare+finance": 2.6147982044934617,
+        "programming+cybersecurity": 2.5441334325715435,
+        "programming+finance": 2.163834878379983
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 1.4732332267493051,
+        "finance": 1.0,
+        "healthcare": 1.0,
+        "programming": 1.7773236301769146
+      },
+      "oracle_gap_recovered_overall": 1.1848452618558347,
+      "mrd_vs_oracle": 0.007927037178302041
+    },
+    "R1@T=0.2": {
+      "single": 2.0422779324877256,
+      "mixed": 2.3621826208591874,
+      "all": 2.179379941789781,
+      "single_ci95": [
+        1.9106248107751238,
+        2.1812748873845966
+      ],
+      "mixed_ci95": [
+        2.169682792803799,
+        2.548010125775901
+      ],
+      "per_domain": {
+        "cybersecurity": 2.7267521798943313,
+        "finance": 2.0626374446654117,
+        "healthcare": 1.650598427066988,
+        "programming": 1.7291236783241708
+      },
+      "per_pair": {
+        "healthcare+finance": 2.561358042149497,
+        "programming+cybersecurity": 2.4149782929886907,
+        "programming+finance": 2.110211527439376
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 2.809974012312805,
+        "finance": 1.249500114092531,
+        "healthcare": 1.3007547247619977,
+        "programming": 4.879103979659613
+      },
+      "oracle_gap_recovered_overall": 1.9807827639780977,
+      "mrd_vs_oracle": 0.04514186621063756
+    },
+    "R2@T=0.2": {
+      "single": 2.1008801421845464,
+      "mixed": 2.4088512435232254,
+      "all": 2.2328677570439805,
+      "single_ci95": [
+        1.9657659574432256,
+        2.2439600020492882
+      ],
+      "mixed_ci95": [
+        2.213375974922174,
+        2.598676307270887
+      ],
+      "per_domain": {
+        "cybersecurity": 2.8123458113590822,
+        "finance": 2.097624330457063,
+        "healthcare": 1.6819990329420544,
+        "programming": 1.811551393979986
+      },
+      "per_pair": {
+        "healthcare+finance": 2.596746395282612,
+        "programming+cybersecurity": 2.488830031053487,
+        "programming+finance": 2.1409773042335787
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 1.8831359629533562,
+        "finance": 1.0117542103695072,
+        "healthcare": 1.0515867042316598,
+        "programming": 2.8326343297080316
+      },
+      "oracle_gap_recovered_overall": 1.4031519146644322,
+      "mrd_vs_oracle": 0.018002053015466
+    },
+    "R1@T=0.5": {
+      "single": 2.031376874654399,
+      "mixed": 2.350316642593237,
+      "all": 2.1680653466281865,
+      "single_ci95": [
+        1.8977263029777292,
+        2.172868682300521
+      ],
+      "mixed_ci95": [
+        2.1578954652855686,
+        2.5379899235559478
+      ],
+      "per_domain": {
+        "cybersecurity": 2.727722803323852,
+        "finance": 2.045216003965574,
+        "healthcare": 1.6493145906344056,
+        "programming": 1.7032541006937643
+      },
+      "per_pair": {
+        "healthcare+finance": 2.555059349390838,
+        "programming+cybersecurity": 2.389230084398304,
+        "programming+finance": 2.10666049399057
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 2.799463759263781,
+        "finance": 1.3678837904221428,
+        "healthcare": 1.310942139102474,
+        "programming": 5.52137951837228
+      },
+      "oracle_gap_recovered_overall": 2.0882324203521208,
+      "mrd_vs_oracle": 0.050753031947783696
+    },
+    "R2@T=0.5": {
+      "single": 2.0525473421009286,
+      "mixed": 2.3753636198938146,
+      "all": 2.1908971754407367,
+      "single_ci95": [
+        1.9213985461678118,
+        2.191795432279232
+      ],
+      "mixed_ci95": [
+        2.181074536937811,
+        2.5632601526752885
+      ],
+      "per_domain": {
+        "cybersecurity": 2.733860877154287,
+        "finance": 2.0754575846575944,
+        "healthcare": 1.6565785411319116,
+        "programming": 1.7442923654599218
+      },
+      "per_pair": {
+        "healthcare+finance": 2.577300569065344,
+        "programming+cybersecurity": 2.4333248544879282,
+        "programming+finance": 2.115465436128171
+      },
+      "oracle_gap_recovered": {
+        "cybersecurity": 2.7329985295677193,
+        "finance": 1.1623835931638673,
+        "healthcare": 1.2533017173254175,
+        "programming": 4.502504220635047
+      },
+      "oracle_gap_recovered_overall": 1.8795591441263333,
+      "mrd_vs_oracle": 0.04010429026804836
+    },
+    "best_single_adapter_in_hindsight": {
+      "single": 2.0689659736346946,
+      "mixed": 2.3928065133335217
+    }
+  },
+  "transfer_matrix": {
+    "cybersecurity": {
+      "cybersecurity": 2.89390354865584,
+      "finance": 2.8510325018940086,
+      "healthcare": 2.8338828415336814,
+      "programming": 2.994419299827295
+    },
+    "finance": {
+      "cybersecurity": 2.2865805633681915,
+      "finance": 2.0993540898738567,
+      "healthcare": 2.0819721704062553,
+      "programming": 2.251690542851507
+    },
+    "healthcare": {
+      "cybersecurity": 1.9380428498857836,
+      "finance": 1.7422669068214347,
+      "healthcare": 1.6885000829745755,
+      "programming": 1.8120811106154109
+    },
+    "programming": {
+      "cybersecurity": 1.8573673652534544,
+      "finance": 1.790268071529508,
+      "healthcare": 1.7849477709629684,
+      "programming": 1.88536624944771
+    },
+    "healthcare+finance": {
+      "cybersecurity": 2.820071723320508,
+      "finance": 2.6498563071794847,
+      "healthcare": 2.609828210357843,
+      "programming": 2.76001396239559
+    },
+    "programming+cybersecurity": {
+      "cybersecurity": 2.5474725999680228,
+      "finance": 2.472151552444991,
+      "healthcare": 2.4778888842531175,
+      "programming": 2.5727663732719694
+    },
+    "programming+finance": {
+      "cybersecurity": 2.2792646986923133,
+      "finance": 2.1435445822996613,
+      "healthcare": 2.1934437002449565,
+      "programming": 2.284040725912154
+    }
+  },
+  "significance": {
+    "single": {
+      "R1-B3": {
+        "mean_diff": 0.03680117860729972,
+        "ci95": [
+          0.01799828510463716,
+          0.0564308464409636
+        ],
+        "p_ge_0": 0.9999,
+        "n": 60,
+        "significant": true
+      },
+      "R2-B3": {
+        "mean_diff": 0.08162300310544719,
+        "ci95": [
+          0.05773516860962541,
+          0.10677967151662135
+        ],
+        "p_ge_0": 1.0,
+        "n": 60,
+        "significant": true
+      },
+      "R1-B2": {
+        "mean_diff": -0.06850697392735441,
+        "ci95": [
+          -0.08600237260241499,
+          -0.051458575658539805
+        ],
+        "p_ge_0": 0.0,
+        "n": 60,
+        "significant": true
+      },
+      "R2-B2": {
+        "mean_diff": -0.023685149429206933,
+        "ci95": [
+          -0.03946617053098261,
+          -0.010375660784453426
+        ],
+        "p_ge_0": 0.0,
+        "n": 60,
+        "significant": true
+      },
+      "R2-R1": {
+        "mean_diff": 0.044821824498147464,
+        "ci95": [
+          0.03266238241793571,
+          0.057807708643273906
+        ],
+        "p_ge_0": 1.0,
+        "n": 60,
+        "significant": true
+      },
+      "R1-B0": {
+        "mean_diff": -0.16995967467291032,
+        "ci95": [
+          -0.19266456637442617,
+          -0.14848848520346417
+        ],
+        "p_ge_0": 0.0,
+        "n": 60,
+        "significant": true
+      },
+      "R2-B0": {
+        "mean_diff": -0.1251378501747629,
+        "ci95": [
+          -0.15003289010882012,
+          -0.10121952618093139
+        ],
+        "p_ge_0": 0.0,
+        "n": 60,
+        "significant": true
+      },
+      "B5-R1": {
+        "mean_diff": 0.016651528584337955,
+        "ci95": [
+          0.009800749463077294,
+          0.023601070988333375
+        ],
+        "p_ge_0": 1.0,
+        "n": 60,
+        "significant": true
+      }
+    },
+    "mixed": {
+      "R1-B3": {
+        "mean_diff": 0.0381978598762013,
+        "ci95": [
+          0.017953496820004963,
+          0.05853225768501075
+        ],
+        "p_ge_0": 0.9999,
+        "n": 45,
+        "significant": true
+      },
+      "R2-B3": {
+        "mean_diff": 0.07555440559031285,
+        "ci95": [
+          0.05020836046983406,
+          0.10183238899770804
+        ],
+        "p_ge_0": 1.0,
+        "n": 45,
+        "significant": true
+      },
+      "R1-B2": {
+        "mean_diff": -0.014910798796067546,
+        "ci95": [
+          -0.031490533659860924,
+          0.0002346927694511008
+        ],
+        "p_ge_0": 0.0272,
+        "n": 45,
+        "significant": false
+      },
+      "R2-B2": {
+        "mean_diff": 0.022445746918044004,
+        "ci95": [
+          0.0011817435011813578,
+          0.04344050226608667
+        ],
+        "p_ge_0": 0.9807,
+        "n": 45,
+        "significant": true
+      },
+      "R2-R1": {
+        "mean_diff": 0.03735654571411155,
+        "ci95": [
+          0.026303405592964426,
+          0.05000459493990933
+        ],
+        "p_ge_0": 1.0,
+        "n": 45,
+        "significant": true
+      },
+      "R1-B0": {
+        "mean_diff": -0.1624248966215574,
+        "ci95": [
+          -0.18750814718725206,
+          -0.13811158320983213
+        ],
+        "p_ge_0": 0.0,
+        "n": 45,
+        "significant": true
+      },
+      "R2-B0": {
+        "mean_diff": -0.1250683509074458,
+        "ci95": [
+          -0.15488673923536492,
+          -0.09547193626672269
+        ],
+        "p_ge_0": 0.0,
+        "n": 45,
+        "significant": true
+      },
+      "B5-R1": {
+        "mean_diff": 0.01542226624597362,
+        "ci95": [
+          0.007445525985299951,
+          0.023251550214315533
+        ],
+        "p_ge_0": 1.0,
+        "n": 45,
+        "significant": true
+      }
+    },
+    "all": {
+      "R1-B3": {
+        "mean_diff": 0.03739975629397183,
+        "ci95": [
+          0.024164432721273086,
+          0.05165339235612636
+        ],
+        "p_ge_0": 1.0,
+        "n": 105,
+        "significant": true
+      },
+      "R2-B3": {
+        "mean_diff": 0.07902217559896105,
+        "ci95": [
+          0.06161835428940695,
+          0.09693218181904621
+        ],
+        "p_ge_0": 1.0,
+        "n": 105,
+        "significant": true
+      },
+      "R1-B2": {
+        "mean_diff": -0.04553718458537431,
+        "ci95": [
+          -0.058699559385286475,
+          -0.03261164262634897
+        ],
+        "p_ge_0": 0.0,
+        "n": 105,
+        "significant": true
+      },
+      "R2-B2": {
+        "mean_diff": -0.003914765280385103,
+        "ci95": [
+          -0.01701462852920447,
+          0.008959097511318442
+        ],
+        "p_ge_0": 0.2807,
+        "n": 105,
+        "significant": false
+      },
+      "R2-R1": {
+        "mean_diff": 0.04162241930498922,
+        "ci95": [
+          0.03287641685110431,
+          0.05072921806352217
+        ],
+        "p_ge_0": 1.0,
+        "n": 105,
+        "significant": true
+      },
+      "R1-B0": {
+        "mean_diff": -0.16673048407947336,
+        "ci95": [
+          -0.18281806020342126,
+          -0.15048849949656598
+        ],
+        "p_ge_0": 0.0,
+        "n": 105,
+        "significant": true
+      },
+      "R2-B0": {
+        "mean_diff": -0.12510806477448416,
+        "ci95": [
+          -0.14366655816194152,
+          -0.1065727257200504
+        ],
+        "p_ge_0": 0.0,
+        "n": 105,
+        "significant": true
+      },
+      "B5-R1": {
+        "mean_diff": 0.016124701867896097,
+        "ci95": [
+          0.010835510090267906,
+          0.02142010335360732
+        ],
+        "p_ge_0": 1.0,
+        "n": 105,
+        "significant": true
+      }
+    },
+    "healthcare+finance": {
+      "R1-B3": {
+        "mean_diff": 0.020144731814670653,
+        "ci95": [
+          0.0002144164721666959,
+          0.04149404647203369
+        ],
+        "p_ge_0": 0.9761,
+        "n": 15,
+        "significant": true
+      },
+      "R2-B3": {
+        "mean_diff": 0.04191146130700529,
+        "ci95": [
+          0.014334214995598185,
+          0.07321077081276549
+        ],
+        "p_ge_0": 0.9989,
+        "n": 15,
+        "significant": true
+      },
+      "R2-B2": {
+        "mean_diff": 0.011928591660969,
+        "ci95": [
+          -0.00542876628890306,
+          0.0315269594118974
+        ],
+        "p_ge_0": 0.9002,
+        "n": 15,
+        "significant": false
+      },
+      "R2-R1": {
+        "mean_diff": 0.02176672949233464,
+        "ci95": [
+          0.012260659177548056,
+          0.03399855654474929
+        ],
+        "p_ge_0": 1.0,
+        "n": 15,
+        "significant": true
+      }
+    },
+    "programming+cybersecurity": {
+      "R1-B3": {
+        "mean_diff": 0.07831569615882901,
+        "ci95": [
+          0.04197111122818763,
+          0.11651663977816064
+        ],
+        "p_ge_0": 1.0,
+        "n": 15,
+        "significant": true
+      },
+      "R2-B3": {
+        "mean_diff": 0.1435579510593616,
+        "ci95": [
+          0.0974285383974637,
+          0.1920802661348218
+        ],
+        "p_ge_0": 1.0,
+        "n": 15,
+        "significant": true
+      },
+      "R2-B2": {
+        "mean_diff": 0.04914271366552637,
+        "ci95": [
+          0.004134456893409047,
+          0.097462819571679
+        ],
+        "p_ge_0": 0.9844,
+        "n": 15,
+        "significant": true
+      },
+      "R2-R1": {
+        "mean_diff": 0.06524225490053258,
+        "ci95": [
+          0.03807074864933508,
+          0.09431416039754212
+        ],
+        "p_ge_0": 1.0,
+        "n": 15,
+        "significant": true
+      }
+    },
+    "programming+finance": {
+      "R1-B3": {
+        "mean_diff": 0.016133151655104237,
+        "ci95": [
+          -0.021519278451285363,
+          0.048065540891953785
+        ],
+        "p_ge_0": 0.8208,
+        "n": 15,
+        "significant": false
+      },
+      "R2-B3": {
+        "mean_diff": 0.04119380440457167,
+        "ci95": [
+          0.002313890227160069,
+          0.07319357189312113
+        ],
+        "p_ge_0": 0.9802,
+        "n": 15,
+        "significant": true
+      },
+      "R2-B2": {
+        "mean_diff": 0.006265935427636649,
+        "ci95": [
+          -0.031258058137357006,
+          0.0360333845171941
+        ],
+        "p_ge_0": 0.6665,
+        "n": 15,
+        "significant": false
+      },
+      "R2-R1": {
+        "mean_diff": 0.025060652749467435,
+        "ci95": [
+          0.016905594424682552,
+          0.034643359890531744
+        ],
+        "p_ge_0": 1.0,
+        "n": 15,
+        "significant": true
+      }
+    }
+  },
+  "temperature_sensitivity": {
+    "R1@T=0.02": {
+      "loss_single": 2.121155237247738,
+      "loss_mixed": 2.4387883977754377,
+      "tv_mixed": 0.38993319648781066,
+      "active_single": 4.0,
+      "active_mixed": 4.0
+    },
+    "R2@T=0.02": {
+      "loss_single": 2.1264493485494014,
+      "loss_mixed": 2.4491715156628953,
+      "tv_mixed": 0.43494468536261505,
+      "active_single": 1.0666666666666667,
+      "active_mixed": 1.1111111111111112
+    },
+    "R1@T=0.05": {
+      "loss_single": 2.1044962250958825,
+      "loss_mixed": 2.416910139670961,
+      "tv_mixed": 0.32526178461235017,
+      "active_single": 4.0,
+      "active_mixed": 4.0
+    },
+    "R2@T=0.05": {
+      "loss_single": 2.123027941702701,
+      "loss_mixed": 2.440922171814996,
+      "tv_mixed": 0.39594500909599784,
+      "active_single": 1.15,
+      "active_mixed": 1.3111111111111111
+    },
+    "R1@T=0.1": {
+      "loss_single": 2.073274018810641,
+      "loss_mixed": 2.3896647242944913,
+      "tv_mixed": 0.2842051445375352,
+      "active_single": 4.0,
+      "active_mixed": 4.0
+    },
+    "R2@T=0.1": {
+      "loss_single": 2.118095843308789,
+      "loss_mixed": 2.427021270008602,
+      "tv_mixed": 0.3488316639256628,
+      "active_single": 1.2833333333333334,
+      "active_mixed": 1.5555555555555556
+    },
+    "R1@T=0.2": {
+      "loss_single": 2.0422779324877256,
+      "loss_mixed": 2.3621826208591874,
+      "tv_mixed": 0.3193108529652766,
+      "active_single": 4.0,
+      "active_mixed": 4.0
+    },
+    "R2@T=0.2": {
+      "loss_single": 2.1008801421845464,
+      "loss_mixed": 2.4088512435232254,
+      "tv_mixed": 0.2938151346723756,
+      "active_single": 1.85,
+      "active_mixed": 2.0444444444444443
+    },
+    "R1@T=0.5": {
+      "loss_single": 2.031376874654399,
+      "loss_mixed": 2.350316642593237,
+      "tv_mixed": 0.4135970248113334,
+      "active_single": 4.0,
+      "active_mixed": 4.0
+    },
+    "R2@T=0.5": {
+      "loss_single": 2.0525473421009286,
+      "loss_mixed": 2.3753636198938146,
+      "tv_mixed": 0.25370685723370295,
+      "active_single": 3.3833333333333333,
+      "active_mixed": 3.2888888888888888
+    }
+  },
+  "latency": {
+    "B0": {
+      "route_ms": 0.0006999907782301307,
+      "configure_ms": 0.016099991626106203,
+      "gen_ms": 1804.7147000033874,
+      "ms_per_token": 28.19866718755293,
+      "total_ms_median": 1804.7317000018666
+    },
+    "B2": {
+      "route_ms": 0.000600004568696022,
+      "configure_ms": 5.7828000135486946,
+      "gen_ms": 2439.339000004111,
+      "ms_per_token": 38.11467187506423,
+      "total_ms_median": 2444.332900005975
+    },
+    "B3": {
+      "route_ms": 0.000600004568696022,
+      "configure_ms": 5.448899988550693,
+      "gen_ms": 3513.6607000022195,
+      "ms_per_token": 54.90094843753468,
+      "total_ms_median": 3519.5379000069806
+    },
+    "R1": {
+      "route_ms": 6.25170000421349,
+      "configure_ms": 5.895599999348633,
+      "gen_ms": 3464.1437999962363,
+      "ms_per_token": 54.12724687494119,
+      "total_ms_median": 3475.0402999925427
+    },
+    "R2": {
+      "route_ms": 6.568199998582713,
+      "configure_ms": 6.348800001433119,
+      "gen_ms": 2678.951399997459,
+      "ms_per_token": 41.858615624960294,
+      "total_ms_median": 2692.48399999924
+    },
+    "B5": {
+      "route_ms": 5.966799988527782,
+      "configure_ms": 91.62660001311451,
+      "gen_ms": 2365.0863000075333,
+      "ms_per_token": 36.95447343761771,
+      "total_ms_median": 2442.01090002025
+    },
+    "_setup": {
+      "queries": 21,
+      "new_tokens": 64,
+      "statistic": "median",
+      "device": "NVIDIA GeForce RTX 4050 Laptop GPU"
+    }
+  },
+  "format_failures": {
+    "B0": {
+      "empty": 0.0,
+      "repetitive": 0.0,
+      "prompt_leak": 0.09523809523809523,
+      "hit_max_tokens": 0.9333333333333333,
+      "any_failure_excl_max_tokens": 0.09523809523809523
+    },
+    "B2": {
+      "empty": 0.0,
+      "repetitive": 0.0,
+      "prompt_leak": 0.0,
+      "hit_max_tokens": 0.5047619047619047,
+      "any_failure_excl_max_tokens": 0.0
+    },
+    "B3": {
+      "empty": 0.0,
+      "repetitive": 0.0,
+      "prompt_leak": 0.01904761904761905,
+      "hit_max_tokens": 0.37142857142857144,
+      "any_failure_excl_max_tokens": 0.01904761904761905
+    },
+    "R1": {
+      "empty": 0.0,
+      "repetitive": 0.0,
+      "prompt_leak": 0.0,
+      "hit_max_tokens": 0.41904761904761906,
+      "any_failure_excl_max_tokens": 0.0
+    },
+    "R2": {
+      "empty": 0.0,
+      "repetitive": 0.0,
+      "prompt_leak": 0.0,
+      "hit_max_tokens": 0.4095238095238095,
+      "any_failure_excl_max_tokens": 0.0
+    },
+    "B5": {
+      "empty": 0.0,
+      "repetitive": 0.0,
+      "prompt_leak": 0.009523809523809525,
+      "hit_max_tokens": 0.6857142857142857,
+      "any_failure_excl_max_tokens": 0.009523809523809525
+    }
+  }
+}

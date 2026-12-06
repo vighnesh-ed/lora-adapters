@@ -1,0 +1,87 @@
+Loading base model + adapters: cybersecurity, finance, healthcare, programming
+
+=== How do I remove duplicates from a list in Python while keeping the original order?
+  similarity: cybersecurity=-0.044  finance=-0.003  healthcare=0.026  programming=0.179
+  weights (sparsemax, T=0.1): cybersecurity=0.000  finance=0.000  healthcare=0.000  programming=1.000
+  path: single   active adapters: programming
+  latency: routing 171.4 ms, generation 7286 ms, 160 tokens (hit max_new_tokens)
+
+To remove duplicates from a list in Python while preserving the original order, you can use the `set` data structure. Here's an example code snippet:
+
+```python
+def remove_duplicates(lst):
+    return list(set(lst))
+
+# Example usage
+original_list = [1, 2, 3, 4, 5, 2, 6]
+unique_list = remove_duplicates(original_list)
+print(unique_list)  # Output: [1, 2, 3, 4, 5, 6]
+```
+
+In this code, we define a function `remove_duplicates` that takes a list as input and returns a new list with duplicates removed. We convert the input list to a set using the `set()` function, which automatically removes duplicate elements. Then, we
+
+=== How should an organisation respond in the first hour after detecting ransomware?
+  similarity: cybersecurity=0.345  finance=0.059  healthcare=0.072  programming=0.028
+  weights (sparsemax, T=0.1): cybersecurity=1.000  finance=0.000  healthcare=0.000  programming=0.000
+  path: single   active adapters: cybersecurity
+  latency: routing 6.6 ms, generation 6567 ms, 160 tokens (hit max_new_tokens)
+
+**Detection and Response Plan for Ransomware**
+
+1. **Detect Ransomware:** Monitor network traffic, log events, and analyze file system activity to identify anomalous behavior indicative of ransomware activity.
+
+2. **Alert and Collect:** If ransomware is detected, immediately alert all relevant teams (IT, operations, security) and collect evidence from affected systems. 
+
+3. **Prevent Spread:** Use containment techniques to prevent further infection or data loss. This includes isolating infected devices, encrypting files, and applying preventive controls like password resets and access controls.
+
+4. **Respond with Documentation:** Document the incident, including details about the attack vector, target organization, affected assets, and any mitigations taken. 
+
+5. **Notify IT Operations:** Inform the IT operations team about the detection
+
+=== What are the symptoms of a urinary tract infection?
+  similarity: cybersecurity=0.067  finance=0.025  healthcare=0.355  programming=0.053
+  weights (sparsemax, T=0.1): cybersecurity=0.000  finance=0.000  healthcare=1.000  programming=0.000
+  path: single   active adapters: healthcare
+  latency: routing 10.1 ms, generation 5500 ms, 137 tokens
+
+What signs and symptoms are associated with a urinary tract infection? A urinary tract infection (UTI) is usually caused by bacteria. The most common cause of UTIs in adults is a bacterial infection called pyelonephritis, which occurs when bacteria enter the kidneys through the urethra or bladder. Other causes include sexually transmitted infections such as gonorrhea and chlamydia; urinary tract obstruction; and certain medications. Symptoms may vary depending on the type of UTI. Some people have no symptoms at all. Others experience pain during urination, burning sensation while urinating, cloudy urine, frequent urination, urgency to urinate, and blood in the urine.
+
+=== Should I rent or buy a house?
+  similarity: cybersecurity=-0.152  finance=0.267  healthcare=0.000  programming=0.014
+  weights (sparsemax, T=0.1): cybersecurity=0.000  finance=1.000  healthcare=0.000  programming=0.000
+  path: single   active adapters: finance
+  latency: routing 6.3 ms, generation 4146 ms, 100 tokens
+
+I think you should be able to find the best deal on your own.  If you're looking for a rental, then it's probably better to look at the market and see what prices are being paid for similar properties in the area.  You can also try asking around - if you know someone who owns a property that they're selling, ask them how much they're willing to sell it for.  This will give you an idea of what you might be paying for a comparable property.
+
+=== Write a Python script that detects port scans in a firewall log.
+  similarity: cybersecurity=0.225  finance=-0.076  healthcare=0.036  programming=0.226
+  weights (sparsemax, T=0.1): cybersecurity=0.492  finance=0.000  healthcare=0.000  programming=0.508
+  path: mixed   active adapters: cybersecurity, programming
+  latency: routing 7.3 ms, generation 7332 ms, 160 tokens (hit max_new_tokens)
+
+```python
+import re
+
+def detect_port_scans(log_file):
+    # Regular expression to match port scan patterns
+    pattern = r'(\d{1,3}:\d{1,5})\s+\w+\s+(\d+)\s+tcp\s+.*'
+    
+    # Open the log file for reading
+    with open(log_file, 'r') as f:
+        # Read through each line of the log
+        for line in f:
+            # Use regex to find matches
+            if re.search(pattern, line):
+                print(f"Port scan detected: {line.strip()}")
+```
+
+This script uses regular expressions to identify and extract port scan patterns from a given log file. It then prints out any lines containing such patterns, which could indicate an
+
+=== How much should I budget each month for asthma medication and doctor visits?
+  similarity: cybersecurity=-0.044  finance=0.220  healthcare=0.118  programming=0.021
+  weights (sparsemax, T=0.1): cybersecurity=0.000  finance=1.000  healthcare=0.000  programming=0.000
+  path: single   active adapters: finance
+  latency: routing 5.0 ms, generation 5857 ms, 160 tokens (hit max_new_tokens)
+
+I would say that you need to be careful with your budget.  If you are on a prescription, then it is probably better to get the most expensive one possible.  The cost of the drug will depend on how many prescriptions you have.  You can also consider getting a generic version if you find that the brand name costs too much money.  This way you won't have to pay out-of-pocket for the drug.  However, this may not be enough to cover all of your expenses.  For example, if you have a $1000 monthly salary, and you spend $250 on the drug, then you will still have $750 left over after paying for the drug.  So you might want to look at other options like seeing a doctor more

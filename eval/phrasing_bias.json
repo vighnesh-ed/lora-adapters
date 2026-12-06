@@ -1,0 +1,2243 @@
+{
+  "temperature": 0.1,
+  "summary": {
+    "old_finance": {
+      "overall": [
+        34,
+        42
+      ],
+      "per_domain": {
+        "cybersecurity": [
+          10,
+          10
+        ],
+        "finance": [
+          10,
+          10
+        ],
+        "healthcare": [
+          10,
+          10
+        ],
+        "programming": [
+          4,
+          12
+        ]
+      },
+      "misroute_targets": {
+        "cybersecurity": 2,
+        "finance": 5,
+        "healthcare": 1,
+        "programming": 0
+      },
+      "template_probe_top": {
+        "cybersecurity": 1,
+        "finance": 3,
+        "healthcare": 2,
+        "programming": 2
+      },
+      "centroid_norm": {
+        "cybersecurity": 0.5066652297973633,
+        "finance": 0.41682952642440796,
+        "healthcare": 0.5292683839797974,
+        "programming": 0.40026187896728516
+      },
+      "mean_instr_chars": {
+        "cybersecurity": 190.908,
+        "finance": 130.43333333333334,
+        "healthcare": 50.802,
+        "programming": 1278.4086666666667
+      }
+    },
+    "new_finance": {
+      "overall": [
+        37,
+        42
+      ],
+      "per_domain": {
+        "cybersecurity": [
+          10,
+          10
+        ],
+        "finance": [
+          10,
+          10
+        ],
+        "healthcare": [
+          10,
+          10
+        ],
+        "programming": [
+          7,
+          12
+        ]
+      },
+      "misroute_targets": {
+        "cybersecurity": 3,
+        "finance": 1,
+        "healthcare": 1,
+        "programming": 0
+      },
+      "template_probe_top": {
+        "cybersecurity": 2,
+        "finance": 1,
+        "healthcare": 4,
+        "programming": 1
+      },
+      "centroid_norm": {
+        "cybersecurity": 0.5066652297973633,
+        "finance": 0.3429926335811615,
+        "healthcare": 0.5292683839797974,
+        "programming": 0.40026187896728516
+      },
+      "mean_instr_chars": {
+        "cybersecurity": 190.908,
+        "finance": 61.35466666666667,
+        "healthcare": 50.802,
+        "programming": 1278.4086666666667
+      }
+    }
+  },
+  "queries": [
+    {
+      "query": "what is the difference between a stack and a queue",
+      "domain": "programming",
+      "known": true,
+      "old_finance": {
+        "top": "finance",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.0126,
+          "finance": 0.107,
+          "healthcare": 0.0123,
+          "programming": 0.0175
+        },
+        "weights": {
+          "cybersecurity": 0.178,
+          "finance": 0.4576,
+          "healthcare": 0.1775,
+          "programming": 0.1869
+        },
+        "evidence": {
+          "finance": [
+            {
+              "cos": 0.25,
+              "instruction": "Explain the difference between an IPO and an FPO as defined in the provided text."
+            },
+            {
+              "cos": 0.244,
+              "instruction": "What is defined as the difference between interest on deposits and interest on lending in banking?"
+            },
+            {
+              "cos": 0.241,
+              "instruction": "Why is the distinction between 'DiceKriging' and 'DiceOptim' important for analysts conducting computer experiments?"
+            }
+          ],
+          "finance_top20_mean_cos": 0.2109,
+          "programming": [
+            {
+              "cos": 0.394,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a class that represents a simple stack data structure. The stack should suppo"
+            },
+            {
+              "cos": 0.386,
+              "instruction": "Write a solution to the following coding problem:\nYou are required to implement a stack data structure using a class in Python. A stack is a linear data structu"
+            },
+            {
+              "cos": 0.343,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a circular queue data structure using an array. A circular queue is a data st"
+            }
+          ],
+          "programming_top20_mean_cos": 0.2667
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.0126,
+          "finance": 0.038,
+          "healthcare": 0.0123,
+          "programming": 0.0175
+        },
+        "weights": {
+          "cybersecurity": 0.2305,
+          "finance": 0.2974,
+          "healthcare": 0.2299,
+          "programming": 0.2422
+        },
+        "evidence": {
+          "finance": [
+            {
+              "cos": 0.321,
+              "instruction": "What is the difference between a check and a paycheck?"
+            },
+            {
+              "cos": 0.297,
+              "instruction": "Put-Call parity - what is the difference between the two representations?"
+            },
+            {
+              "cos": 0.278,
+              "instruction": "What is the difference between fund and portfolio?"
+            }
+          ],
+          "finance_top20_mean_cos": 0.2369,
+          "programming": [
+            {
+              "cos": 0.394,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a class that represents a simple stack data structure. The stack should suppo"
+            },
+            {
+              "cos": 0.386,
+              "instruction": "Write a solution to the following coding problem:\nYou are required to implement a stack data structure using a class in Python. A stack is a linear data structu"
+            },
+            {
+              "cos": 0.343,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a circular queue data structure using an array. A circular queue is a data st"
+            }
+          ],
+          "programming_top20_mean_cos": 0.2667
+        }
+      }
+    },
+    {
+      "query": "what does Big O notation measure",
+      "domain": "programming",
+      "known": true,
+      "old_finance": {
+        "top": "finance",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.0731,
+          "finance": 0.1264,
+          "healthcare": -0.0246,
+          "programming": -0.0234
+        },
+        "weights": {
+          "cybersecurity": 0.289,
+          "finance": 0.4922,
+          "healthcare": 0.1088,
+          "programming": 0.11
+        },
+        "evidence": {
+          "finance": [
+            {
+              "cos": 0.666,
+              "instruction": "Why is the 'little o' notation used in the characterization of a Poisson process?"
+            },
+            {
+              "cos": 0.328,
+              "instruction": "Explain the implication for market efficiency if a series has a Hurst exponent value very close to 0.50."
+            },
+            {
+              "cos": 0.327,
+              "instruction": "According to the context, what is the implication of a high Hurst exponent value for stock price prediction?"
+            }
+          ],
+          "finance_top20_mean_cos": 0.2738,
+          "programming": [
+            {
+              "cos": 0.283,
+              "instruction": "Write a solution to the following coding problem:\nYou are given an array of integers `in` of size `n`. Your task is to write a program to find the number of ele"
+            },
+            {
+              "cos": 0.262,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a function that calculates the moving average of a given list of numbers. The"
+            },
+            {
+              "cos": 0.255,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a function to calculate the aligned size based on the input size, with a spec"
+            }
+          ],
+          "programming_top20_mean_cos": 0.2135
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.0731,
+          "finance": 0.0462,
+          "healthcare": -0.0246,
+          "programming": -0.0234
+        },
+        "weights": {
+          "cybersecurity": 0.3966,
+          "finance": 0.3031,
+          "healthcare": 0.1493,
+          "programming": 0.151
+        },
+        "evidence": {
+          "cybersecurity": [
+            {
+              "cos": 0.269,
+              "instruction": "Can you analyze ATT&CK technique T0806 (Brute Force I/O) in the context of industrial control system and OT security?\n\nContext: Technique: T0806 - Brute Force I"
+            },
+            {
+              "cos": 0.238,
+              "instruction": "Describe the purpose of the Sigma detection rule 'OpenCanary - SNMP OID Request' and list all of its known false positives.\n\nContext: Sigma rule: OpenCanary - S"
+            },
+            {
+              "cos": 0.228,
+              "instruction": "Identify the log sources and telemetry needed to detect T1030 (Data Transfer Size Limits) using the Sigma rule \"Split A File Into Pieces - Linux.\n\nContext: ATT&"
+            }
+          ],
+          "cybersecurity_top20_mean_cos": 0.1967,
+          "programming": [
+            {
+              "cos": 0.283,
+              "instruction": "Write a solution to the following coding problem:\nYou are given an array of integers `in` of size `n`. Your task is to write a program to find the number of ele"
+            },
+            {
+              "cos": 0.262,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a function that calculates the moving average of a given list of numbers. The"
+            },
+            {
+              "cos": 0.255,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a function to calculate the aligned size based on the input size, with a spec"
+            }
+          ],
+          "programming_top20_mean_cos": 0.2135
+        }
+      }
+    },
+    {
+      "query": "What is a variable?",
+      "domain": "programming",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.0217,
+          "finance": 0.1779,
+          "healthcare": 0.056,
+          "programming": 0.169
+        },
+        "weights": {
+          "cybersecurity": 0.0866,
+          "finance": 0.4133,
+          "healthcare": 0.1221,
+          "programming": 0.378
+        },
+        "evidence": {
+          "finance": [
+            {
+              "cos": 0.39,
+              "instruction": "Scenario: If you were to build a riskless portfolio at time T, and the movement is 'up', what is the specific value of that portfolio in terms of the variables "
+            },
+            {
+              "cos": 0.379,
+              "instruction": "Describe the five specific dependent variables represented by the term VUVAR in the provided regression model."
+            },
+            {
+              "cos": 0.366,
+              "instruction": "If an analyst is using the provided equations to price an option, how does the variable 'S' interact with the strike price 'X'?"
+            }
+          ],
+          "finance_top20_mean_cos": 0.3119,
+          "programming": [
+            {
+              "cos": 0.334,
+              "instruction": "Write a solution to the following coding problem:\nYou are given a PHP code snippet that involves variable assignment and object manipulation. Your task is to an"
+            },
+            {
+              "cos": 0.319,
+              "instruction": "Write a solution to the following coding problem:\nYou are given a snippet of code written in a Pascal-like language. The code contains a variable declaration an"
+            },
+            {
+              "cos": 0.306,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a function to calculate the annual bonus for employees based on their perform"
+            }
+          ],
+          "programming_top20_mean_cos": 0.2683
+        }
+      },
+      "new_finance": {
+        "top": "programming",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0217,
+          "finance": 0.0945,
+          "healthcare": 0.056,
+          "programming": 0.169
+        },
+        "weights": {
+          "cybersecurity": 0.1131,
+          "finance": 0.2343,
+          "healthcare": 0.1593,
+          "programming": 0.4934
+        }
+      }
+    },
+    {
+      "query": "What is an API?",
+      "domain": "programming",
+      "known": false,
+      "old_finance": {
+        "top": "programming",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.132,
+          "finance": 0.0474,
+          "healthcare": 0.0921,
+          "programming": 0.2434
+        },
+        "weights": {
+          "cybersecurity": 0.1944,
+          "finance": 0.0834,
+          "healthcare": 0.1304,
+          "programming": 0.5918
+        }
+      },
+      "new_finance": {
+        "top": "programming",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.132,
+          "finance": 0.0264,
+          "healthcare": 0.0921,
+          "programming": 0.2434
+        },
+        "weights": {
+          "cybersecurity": 0.1975,
+          "finance": 0.0687,
+          "healthcare": 0.1325,
+          "programming": 0.6013
+        }
+      }
+    },
+    {
+      "query": "What is a linked list?",
+      "domain": "programming",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.1798,
+          "finance": 0.1512,
+          "healthcare": 0.1125,
+          "programming": 0.1026
+        },
+        "weights": {
+          "cybersecurity": 0.3673,
+          "finance": 0.2759,
+          "healthcare": 0.1872,
+          "programming": 0.1696
+        },
+        "evidence": {
+          "cybersecurity": [
+            {
+              "cos": 0.324,
+              "instruction": "Explain the tradecraft of T1598.003 and list the controls that mitigate its effectiveness.\n\nContext: Technique: T1598.003 - Spearphishing Link | category: socia"
+            },
+            {
+              "cos": 0.3,
+              "instruction": "Explain what CVE-2025-26399 is and why it appears on CISA's KEV list.\n\nContext: CVE: CVE-2025-26399 (SolarWinds Web Help Desk)"
+            },
+            {
+              "cos": 0.283,
+              "instruction": "Find and track T0846.003 across the organization's network and systems.\n\nContext: Technique to hunt: T0846.003 - Multicast Discovery (Discovery)"
+            }
+          ],
+          "cybersecurity_top20_mean_cos": 0.2627,
+          "programming": [
+            {
+              "cos": 0.566,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a linked list class in Python. Your task is to complete the implementation of"
+            },
+            {
+              "cos": 0.48,
+              "instruction": "Write a solution to the following coding problem:\nYou are given a code snippet that appears to be part of a larger program. Your task is to identify the missing"
+            },
+            {
+              "cos": 0.477,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a function to reverse a singly linked list. You are given the definition of a"
+            }
+          ],
+          "programming_top20_mean_cos": 0.3001
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.1798,
+          "finance": 0.0911,
+          "healthcare": 0.1125,
+          "programming": 0.1026
+        },
+        "weights": {
+          "cybersecurity": 0.4196,
+          "finance": 0.1727,
+          "healthcare": 0.2139,
+          "programming": 0.1937
+        },
+        "evidence": {
+          "cybersecurity": [
+            {
+              "cos": 0.324,
+              "instruction": "Explain the tradecraft of T1598.003 and list the controls that mitigate its effectiveness.\n\nContext: Technique: T1598.003 - Spearphishing Link | category: socia"
+            },
+            {
+              "cos": 0.3,
+              "instruction": "Explain what CVE-2025-26399 is and why it appears on CISA's KEV list.\n\nContext: CVE: CVE-2025-26399 (SolarWinds Web Help Desk)"
+            },
+            {
+              "cos": 0.283,
+              "instruction": "Find and track T0846.003 across the organization's network and systems.\n\nContext: Technique to hunt: T0846.003 - Multicast Discovery (Discovery)"
+            }
+          ],
+          "cybersecurity_top20_mean_cos": 0.2627,
+          "programming": [
+            {
+              "cos": 0.566,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a linked list class in Python. Your task is to complete the implementation of"
+            },
+            {
+              "cos": 0.48,
+              "instruction": "Write a solution to the following coding problem:\nYou are given a code snippet that appears to be part of a larger program. Your task is to identify the missing"
+            },
+            {
+              "cos": 0.477,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a function to reverse a singly linked list. You are given the definition of a"
+            }
+          ],
+          "programming_top20_mean_cos": 0.3001
+        }
+      }
+    },
+    {
+      "query": "What does a compiler do?",
+      "domain": "programming",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.1323,
+          "finance": 0.1369,
+          "healthcare": 0.1006,
+          "programming": 0.1333
+        },
+        "weights": {
+          "cybersecurity": 0.2642,
+          "finance": 0.2766,
+          "healthcare": 0.1924,
+          "programming": 0.2668
+        },
+        "evidence": {
+          "finance": [
+            {
+              "cos": 0.278,
+              "instruction": "Explain the primary function of a market maker in modern financial markets."
+            },
+            {
+              "cos": 0.256,
+              "instruction": "Why is the distinction between 'DiceKriging' and 'DiceOptim' important for analysts conducting computer experiments?"
+            },
+            {
+              "cos": 0.245,
+              "instruction": "What three genetic algorithm operators are applied to adapt strategies to changing market conditions in the SF-ASM model?"
+            }
+          ],
+          "finance_top20_mean_cos": 0.2222,
+          "programming": [
+            {
+              "cos": 0.385,
+              "instruction": "Write a solution to the following coding problem:\nYou are given a C++ code snippet that contains conditional preprocessor directives and function calls. Your ta"
+            },
+            {
+              "cos": 0.351,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a simple compiler in Rust. The compiler is responsible for taking a source co"
+            },
+            {
+              "cos": 0.343,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with creating a Python function that compiles a scientific computing library based on the given"
+            }
+          ],
+          "programming_top20_mean_cos": 0.2994
+        }
+      },
+      "new_finance": {
+        "top": "programming",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.1323,
+          "finance": 0.0495,
+          "healthcare": 0.1006,
+          "programming": 0.1333
+        },
+        "weights": {
+          "cybersecurity": 0.3149,
+          "finance": 0.1376,
+          "healthcare": 0.2294,
+          "programming": 0.3181
+        }
+      }
+    },
+    {
+      "query": "What is object-oriented programming?",
+      "domain": "programming",
+      "known": false,
+      "old_finance": {
+        "top": "programming",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.1754,
+          "finance": 0.1228,
+          "healthcare": 0.1011,
+          "programming": 0.1969
+        },
+        "weights": {
+          "cybersecurity": 0.3026,
+          "finance": 0.1788,
+          "healthcare": 0.1438,
+          "programming": 0.3748
+        }
+      },
+      "new_finance": {
+        "top": "programming",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.1754,
+          "finance": 0.0565,
+          "healthcare": 0.1011,
+          "programming": 0.1969
+        },
+        "weights": {
+          "cybersecurity": 0.3312,
+          "finance": 0.1009,
+          "healthcare": 0.1575,
+          "programming": 0.4104
+        }
+      }
+    },
+    {
+      "query": "What is a for loop?",
+      "domain": "programming",
+      "known": false,
+      "old_finance": {
+        "top": "programming",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0884,
+          "finance": 0.1156,
+          "healthcare": 0.0259,
+          "programming": 0.2289
+        },
+        "weights": {
+          "cybersecurity": 0.1444,
+          "finance": 0.1897,
+          "healthcare": 0.0773,
+          "programming": 0.5886
+        }
+      },
+      "new_finance": {
+        "top": "programming",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0884,
+          "finance": 0.1115,
+          "healthcare": 0.0259,
+          "programming": 0.2289
+        },
+        "weights": {
+          "cybersecurity": 0.1455,
+          "finance": 0.1834,
+          "healthcare": 0.0779,
+          "programming": 0.5932
+        }
+      }
+    },
+    {
+      "query": "What is the difference between an array and a list?",
+      "domain": "programming",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": false,
+        "sims": {
+          "cybersecurity": -0.0059,
+          "finance": 0.0727,
+          "healthcare": 0.0081,
+          "programming": 0.0672
+        },
+        "weights": {
+          "cybersecurity": 0.1557,
+          "finance": 0.3416,
+          "healthcare": 0.1792,
+          "programming": 0.3235
+        },
+        "evidence": {
+          "finance": [
+            {
+              "cos": 0.236,
+              "instruction": "Based on the standard deviation values, which of the listed indices is the least risky?"
+            },
+            {
+              "cos": 0.229,
+              "instruction": "What types of symbols are predominantly used to represent the data in the provided text?"
+            },
+            {
+              "cos": 0.221,
+              "instruction": "If an agent has a memory length of 25, based on the provided context, what might happen to it and why?"
+            }
+          ],
+          "finance_top20_mean_cos": 0.206,
+          "programming": [
+            {
+              "cos": 0.345,
+              "instruction": "Write a solution to the following coding problem:\nYou are given two lists, L1 and L2, both of the same length. Your task is to write a function that determines "
+            },
+            {
+              "cos": 0.292,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a function to calculate the Manhattan distance matrix between two arrays usin"
+            },
+            {
+              "cos": 0.279,
+              "instruction": "Write a solution to the following coding problem:\nYou are given an array of integers `A`. Your task is to determine whether it is possible to partition the arra"
+            }
+          ],
+          "programming_top20_mean_cos": 0.2567
+        }
+      },
+      "new_finance": {
+        "top": "programming",
+        "correct": true,
+        "sims": {
+          "cybersecurity": -0.0059,
+          "finance": 0.0402,
+          "healthcare": 0.0081,
+          "programming": 0.0672
+        },
+        "weights": {
+          "cybersecurity": 0.172,
+          "finance": 0.2728,
+          "healthcare": 0.1979,
+          "programming": 0.3573
+        }
+      }
+    },
+    {
+      "query": "What is a pointer?",
+      "domain": "programming",
+      "known": false,
+      "old_finance": {
+        "top": "healthcare",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.1029,
+          "finance": 0.1286,
+          "healthcare": 0.1654,
+          "programming": 0.0825
+        },
+        "weights": {
+          "cybersecurity": 0.2009,
+          "finance": 0.2598,
+          "healthcare": 0.3755,
+          "programming": 0.1638
+        },
+        "evidence": {
+          "healthcare": [
+            {
+              "cos": 0.344,
+              "instruction": "What is (are) Penile Cancer ?"
+            },
+            {
+              "cos": 0.316,
+              "instruction": "What is (are) myoclonic epilepsy myopathy sensory ataxia ?"
+            },
+            {
+              "cos": 0.31,
+              "instruction": "What is (are) Attention Deficit-Hyperactivity Disorder ?"
+            }
+          ],
+          "healthcare_top20_mean_cos": 0.2858,
+          "programming": [
+            {
+              "cos": 0.33,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a custom C++ class that represents a 2D point in a graphics library. The clas"
+            },
+            {
+              "cos": 0.314,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a function to reverse a singly linked list. You are given the definition of a"
+            },
+            {
+              "cos": 0.305,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a smart pointer type, `ComPtr`, in Rust for managing COM interface pointers. "
+            }
+          ],
+          "programming_top20_mean_cos": 0.2716
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.1029,
+          "finance": 0.0811,
+          "healthcare": 0.1654,
+          "programming": 0.0825
+        },
+        "weights": {
+          "cybersecurity": 0.2228,
+          "finance": 0.1792,
+          "healthcare": 0.4164,
+          "programming": 0.1817
+        },
+        "evidence": {
+          "healthcare": [
+            {
+              "cos": 0.344,
+              "instruction": "What is (are) Penile Cancer ?"
+            },
+            {
+              "cos": 0.316,
+              "instruction": "What is (are) myoclonic epilepsy myopathy sensory ataxia ?"
+            },
+            {
+              "cos": 0.31,
+              "instruction": "What is (are) Attention Deficit-Hyperactivity Disorder ?"
+            }
+          ],
+          "healthcare_top20_mean_cos": 0.2858,
+          "programming": [
+            {
+              "cos": 0.33,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a custom C++ class that represents a 2D point in a graphics library. The clas"
+            },
+            {
+              "cos": 0.314,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a function to reverse a singly linked list. You are given the definition of a"
+            },
+            {
+              "cos": 0.305,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a smart pointer type, `ComPtr`, in Rust for managing COM interface pointers. "
+            }
+          ],
+          "programming_top20_mean_cos": 0.2716
+        }
+      }
+    },
+    {
+      "query": "What is version control?",
+      "domain": "programming",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.2374,
+          "finance": 0.2038,
+          "healthcare": 0.1295,
+          "programming": -0.0447
+        },
+        "weights": {
+          "cybersecurity": 0.473,
+          "finance": 0.338,
+          "healthcare": 0.1609,
+          "programming": 0.0282
+        },
+        "evidence": {
+          "cybersecurity": [
+            {
+              "cos": 0.402,
+              "instruction": "Describe CWE-921 and outline how developers can prevent it.\n\nContext: CWE: CWE-921 — Storage of Sensitive Data in a Mechanism without Access Control"
+            },
+            {
+              "cos": 0.395,
+              "instruction": "Explain CWE-1057 (Data Access Operations Outside of Expected Data Manager Component) and list the controls that prevent it.\n\nContext: CWE: CWE-1057 — Data Acces"
+            },
+            {
+              "cos": 0.38,
+              "instruction": "Describe how T1484.002 (Trust Modification) manifests in cloud / SaaS environments and explain the measures taken to address it.\n\nContext: Technique: T1484.002 "
+            }
+          ],
+          "cybersecurity_top20_mean_cos": 0.334,
+          "programming": [
+            {
+              "cos": 0.341,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a version control system for a software project. The system should support th"
+            },
+            {
+              "cos": 0.327,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a versioning system for a software project. The versioning system follows a s"
+            },
+            {
+              "cos": 0.3,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with creating a Python script to automate the process of updating and running software transiti"
+            }
+          ],
+          "programming_top20_mean_cos": 0.2193
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": false,
+        "sims": {
+          "cybersecurity": 0.2374,
+          "finance": 0.1044,
+          "healthcare": 0.1295,
+          "programming": -0.0447
+        },
+        "weights": {
+          "cybersecurity": 0.6009,
+          "finance": 0.159,
+          "healthcare": 0.2044,
+          "programming": 0.0358
+        },
+        "evidence": {
+          "cybersecurity": [
+            {
+              "cos": 0.402,
+              "instruction": "Describe CWE-921 and outline how developers can prevent it.\n\nContext: CWE: CWE-921 — Storage of Sensitive Data in a Mechanism without Access Control"
+            },
+            {
+              "cos": 0.395,
+              "instruction": "Explain CWE-1057 (Data Access Operations Outside of Expected Data Manager Component) and list the controls that prevent it.\n\nContext: CWE: CWE-1057 — Data Acces"
+            },
+            {
+              "cos": 0.38,
+              "instruction": "Describe how T1484.002 (Trust Modification) manifests in cloud / SaaS environments and explain the measures taken to address it.\n\nContext: Technique: T1484.002 "
+            }
+          ],
+          "cybersecurity_top20_mean_cos": 0.334,
+          "programming": [
+            {
+              "cos": 0.341,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a version control system for a software project. The system should support th"
+            },
+            {
+              "cos": 0.327,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with implementing a versioning system for a software project. The versioning system follows a s"
+            },
+            {
+              "cos": 0.3,
+              "instruction": "Write a solution to the following coding problem:\nYou are tasked with creating a Python script to automate the process of updating and running software transiti"
+            }
+          ],
+          "programming_top20_mean_cos": 0.2193
+        }
+      }
+    },
+    {
+      "query": "What is a function?",
+      "domain": "programming",
+      "known": false,
+      "old_finance": {
+        "top": "programming",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0331,
+          "finance": 0.084,
+          "healthcare": 0.0455,
+          "programming": 0.2659
+        },
+        "weights": {
+          "cybersecurity": 0.0712,
+          "finance": 0.1184,
+          "healthcare": 0.0805,
+          "programming": 0.7299
+        }
+      },
+      "new_finance": {
+        "top": "programming",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0331,
+          "finance": 0.01,
+          "healthcare": 0.0455,
+          "programming": 0.2659
+        },
+        "weights": {
+          "cybersecurity": 0.0758,
+          "finance": 0.0602,
+          "healthcare": 0.0859,
+          "programming": 0.7781
+        }
+      }
+    },
+    {
+      "query": "What is malware?",
+      "domain": "cybersecurity",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.3679,
+          "finance": 0.1079,
+          "healthcare": 0.1994,
+          "programming": 0.1048
+        },
+        "weights": {
+          "cybersecurity": 0.751,
+          "finance": 0.0558,
+          "healthcare": 0.1392,
+          "programming": 0.0541
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.3679,
+          "finance": 0.048,
+          "healthcare": 0.1994,
+          "programming": 0.1048
+        },
+        "weights": {
+          "cybersecurity": 0.7704,
+          "finance": 0.0314,
+          "healthcare": 0.1427,
+          "programming": 0.0554
+        }
+      }
+    },
+    {
+      "query": "What is a VPN?",
+      "domain": "cybersecurity",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.1302,
+          "finance": 0.1236,
+          "healthcare": 0.0624,
+          "programming": -0.0684
+        },
+        "weights": {
+          "cybersecurity": 0.3876,
+          "finance": 0.3626,
+          "healthcare": 0.1966,
+          "programming": 0.0532
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.1302,
+          "finance": 0.1112,
+          "healthcare": 0.0624,
+          "programming": -0.0684
+        },
+        "weights": {
+          "cybersecurity": 0.4046,
+          "finance": 0.3345,
+          "healthcare": 0.2053,
+          "programming": 0.0555
+        }
+      }
+    },
+    {
+      "query": "What is a botnet?",
+      "domain": "cybersecurity",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.3373,
+          "finance": 0.1066,
+          "healthcare": 0.1916,
+          "programming": 0.0681
+        },
+        "weights": {
+          "cybersecurity": 0.7141,
+          "finance": 0.0711,
+          "healthcare": 0.1665,
+          "programming": 0.0484
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.3373,
+          "finance": 0.056,
+          "healthcare": 0.1916,
+          "programming": 0.0681
+        },
+        "weights": {
+          "cybersecurity": 0.7348,
+          "finance": 0.0441,
+          "healthcare": 0.1713,
+          "programming": 0.0498
+        }
+      }
+    },
+    {
+      "query": "What is encryption?",
+      "domain": "cybersecurity",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.1563,
+          "finance": 0.1262,
+          "healthcare": 0.071,
+          "programming": 0.0462
+        },
+        "weights": {
+          "cybersecurity": 0.4002,
+          "finance": 0.2961,
+          "healthcare": 0.1706,
+          "programming": 0.1332
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.1563,
+          "finance": 0.0987,
+          "healthcare": 0.071,
+          "programming": 0.0462
+        },
+        "weights": {
+          "cybersecurity": 0.4308,
+          "finance": 0.2423,
+          "healthcare": 0.1836,
+          "programming": 0.1433
+        }
+      }
+    },
+    {
+      "query": "What is a vulnerability?",
+      "domain": "cybersecurity",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.3408,
+          "finance": 0.2235,
+          "healthcare": 0.2,
+          "programming": 0.0545
+        },
+        "weights": {
+          "cybersecurity": 0.6205,
+          "finance": 0.1921,
+          "healthcare": 0.1519,
+          "programming": 0.0355
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.3408,
+          "finance": 0.0634,
+          "healthcare": 0.2,
+          "programming": 0.0545
+        },
+        "weights": {
+          "cybersecurity": 0.733,
+          "finance": 0.0458,
+          "healthcare": 0.1794,
+          "programming": 0.0419
+        }
+      }
+    },
+    {
+      "query": "What is social engineering?",
+      "domain": "cybersecurity",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.2621,
+          "finance": 0.2483,
+          "healthcare": 0.0683,
+          "programming": 0.0588
+        },
+        "weights": {
+          "cybersecurity": 0.4659,
+          "finance": 0.406,
+          "healthcare": 0.0671,
+          "programming": 0.061
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.2621,
+          "finance": 0.0448,
+          "healthcare": 0.0683,
+          "programming": 0.0588
+        },
+        "weights": {
+          "cybersecurity": 0.72,
+          "finance": 0.082,
+          "healthcare": 0.1037,
+          "programming": 0.0943
+        }
+      }
+    },
+    {
+      "query": "What is a brute-force attack?",
+      "domain": "cybersecurity",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.2464,
+          "finance": 0.0663,
+          "healthcare": 0.1346,
+          "programming": -0.0121
+        },
+        "weights": {
+          "cybersecurity": 0.6379,
+          "finance": 0.1054,
+          "healthcare": 0.2086,
+          "programming": 0.0481
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.2464,
+          "finance": 0.0455,
+          "healthcare": 0.1346,
+          "programming": -0.0121
+        },
+        "weights": {
+          "cybersecurity": 0.6508,
+          "finance": 0.0874,
+          "healthcare": 0.2128,
+          "programming": 0.0491
+        }
+      }
+    },
+    {
+      "query": "What is a security patch?",
+      "domain": "cybersecurity",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.4335,
+          "finance": 0.1529,
+          "healthcare": 0.1493,
+          "programming": 0.0118
+        },
+        "weights": {
+          "cybersecurity": 0.8822,
+          "finance": 0.0533,
+          "healthcare": 0.0514,
+          "programming": 0.013
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.4335,
+          "finance": 0.0745,
+          "healthcare": 0.1493,
+          "programming": 0.0118
+        },
+        "weights": {
+          "cybersecurity": 0.9086,
+          "finance": 0.0251,
+          "healthcare": 0.053,
+          "programming": 0.0134
+        }
+      }
+    },
+    {
+      "query": "What is a password manager?",
+      "domain": "cybersecurity",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.2247,
+          "finance": 0.1201,
+          "healthcare": 0.0617,
+          "programming": 0.0769
+        },
+        "weights": {
+          "cybersecurity": 0.5633,
+          "finance": 0.1979,
+          "healthcare": 0.1103,
+          "programming": 0.1285
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.2247,
+          "finance": 0.0635,
+          "healthcare": 0.0617,
+          "programming": 0.0769
+        },
+        "weights": {
+          "cybersecurity": 0.6161,
+          "finance": 0.1228,
+          "healthcare": 0.1206,
+          "programming": 0.1405
+        }
+      }
+    },
+    {
+      "query": "What is spyware?",
+      "domain": "cybersecurity",
+      "known": false,
+      "old_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.346,
+          "finance": 0.0734,
+          "healthcare": 0.1407,
+          "programming": 0.0924
+        },
+        "weights": {
+          "cybersecurity": 0.7855,
+          "finance": 0.0515,
+          "healthcare": 0.1008,
+          "programming": 0.0622
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.346,
+          "finance": 0.0695,
+          "healthcare": 0.1407,
+          "programming": 0.0924
+        },
+        "weights": {
+          "cybersecurity": 0.787,
+          "finance": 0.0496,
+          "healthcare": 0.101,
+          "programming": 0.0623
+        }
+      }
+    },
+    {
+      "query": "What is a fever?",
+      "domain": "healthcare",
+      "known": false,
+      "old_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0751,
+          "finance": 0.0041,
+          "healthcare": 0.318,
+          "programming": 0.0917
+        },
+        "weights": {
+          "cybersecurity": 0.0714,
+          "finance": 0.0351,
+          "healthcare": 0.8093,
+          "programming": 0.0843
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0751,
+          "finance": -0.0287,
+          "healthcare": 0.318,
+          "programming": 0.0917
+        },
+        "weights": {
+          "cybersecurity": 0.0721,
+          "finance": 0.0255,
+          "healthcare": 0.8173,
+          "programming": 0.0851
+        }
+      }
+    },
+    {
+      "query": "What is the flu?",
+      "domain": "healthcare",
+      "known": false,
+      "old_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.1127,
+          "finance": 0.0717,
+          "healthcare": 0.3138,
+          "programming": 0.0484
+        },
+        "weights": {
+          "cybersecurity": 0.1035,
+          "finance": 0.0687,
+          "healthcare": 0.7733,
+          "programming": 0.0544
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.1127,
+          "finance": 0.0233,
+          "healthcare": 0.3138,
+          "programming": 0.0484
+        },
+        "weights": {
+          "cybersecurity": 0.1064,
+          "finance": 0.0435,
+          "healthcare": 0.7943,
+          "programming": 0.0559
+        }
+      }
+    },
+    {
+      "query": "What is high cholesterol?",
+      "domain": "healthcare",
+      "known": false,
+      "old_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.07,
+          "finance": 0.1494,
+          "healthcare": 0.3515,
+          "programming": -0.0424
+        },
+        "weights": {
+          "cybersecurity": 0.0494,
+          "finance": 0.1093,
+          "healthcare": 0.8252,
+          "programming": 0.0161
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.07,
+          "finance": 0.068,
+          "healthcare": 0.3515,
+          "programming": -0.0424
+        },
+        "weights": {
+          "cybersecurity": 0.0526,
+          "finance": 0.0516,
+          "healthcare": 0.8787,
+          "programming": 0.0171
+        }
+      }
+    },
+    {
+      "query": "What does the liver do?",
+      "domain": "healthcare",
+      "known": false,
+      "old_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": -0.0034,
+          "finance": 0.0493,
+          "healthcare": 0.3095,
+          "programming": 0.0195
+        },
+        "weights": {
+          "cybersecurity": 0.0373,
+          "finance": 0.0632,
+          "healthcare": 0.8526,
+          "programming": 0.0469
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": -0.0034,
+          "finance": 0.0382,
+          "healthcare": 0.3095,
+          "programming": 0.0195
+        },
+        "weights": {
+          "cybersecurity": 0.0376,
+          "finance": 0.0569,
+          "healthcare": 0.8583,
+          "programming": 0.0472
+        }
+      }
+    },
+    {
+      "query": "What is an allergy?",
+      "domain": "healthcare",
+      "known": false,
+      "old_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0913,
+          "finance": -0.0394,
+          "healthcare": 0.3633,
+          "programming": 0.0863
+        },
+        "weights": {
+          "cybersecurity": 0.0574,
+          "finance": 0.0155,
+          "healthcare": 0.8723,
+          "programming": 0.0547
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0913,
+          "finance": -0.0339,
+          "healthcare": 0.3633,
+          "programming": 0.0863
+        },
+        "weights": {
+          "cybersecurity": 0.0574,
+          "finance": 0.0164,
+          "healthcare": 0.8715,
+          "programming": 0.0546
+        }
+      }
+    },
+    {
+      "query": "What is a heart attack?",
+      "domain": "healthcare",
+      "known": false,
+      "old_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.152,
+          "finance": 0.0651,
+          "healthcare": 0.3182,
+          "programming": -0.0146
+        },
+        "weights": {
+          "cybersecurity": 0.1453,
+          "finance": 0.061,
+          "healthcare": 0.7662,
+          "programming": 0.0275
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.152,
+          "finance": 0.0014,
+          "healthcare": 0.3182,
+          "programming": -0.0146
+        },
+        "weights": {
+          "cybersecurity": 0.1496,
+          "finance": 0.0332,
+          "healthcare": 0.7889,
+          "programming": 0.0283
+        }
+      }
+    },
+    {
+      "query": "What is arthritis?",
+      "domain": "healthcare",
+      "known": false,
+      "old_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0304,
+          "finance": 0.0197,
+          "healthcare": 0.3457,
+          "programming": -0.0095
+        },
+        "weights": {
+          "cybersecurity": 0.0385,
+          "finance": 0.0346,
+          "healthcare": 0.9011,
+          "programming": 0.0258
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0304,
+          "finance": -0.0169,
+          "healthcare": 0.3457,
+          "programming": -0.0095
+        },
+        "weights": {
+          "cybersecurity": 0.0389,
+          "finance": 0.0243,
+          "healthcare": 0.9107,
+          "programming": 0.0261
+        }
+      }
+    },
+    {
+      "query": "What causes headaches?",
+      "domain": "healthcare",
+      "known": false,
+      "old_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0005,
+          "finance": 0.0399,
+          "healthcare": 0.3413,
+          "programming": 0.022
+        },
+        "weights": {
+          "cybersecurity": 0.0295,
+          "finance": 0.0437,
+          "healthcare": 0.8903,
+          "programming": 0.0365
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0005,
+          "finance": 0.0113,
+          "healthcare": 0.3413,
+          "programming": 0.022
+        },
+        "weights": {
+          "cybersecurity": 0.0298,
+          "finance": 0.0332,
+          "healthcare": 0.9,
+          "programming": 0.0369
+        }
+      }
+    },
+    {
+      "query": "What is depression?",
+      "domain": "healthcare",
+      "known": false,
+      "old_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0083,
+          "finance": 0.0987,
+          "healthcare": 0.2992,
+          "programming": 0.0545
+        },
+        "weights": {
+          "cybersecurity": 0.0428,
+          "finance": 0.1056,
+          "healthcare": 0.7838,
+          "programming": 0.0678
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0083,
+          "finance": 0.0488,
+          "healthcare": 0.2992,
+          "programming": 0.0545
+        },
+        "weights": {
+          "cybersecurity": 0.0446,
+          "finance": 0.0669,
+          "healthcare": 0.8177,
+          "programming": 0.0708
+        }
+      }
+    },
+    {
+      "query": "What is a vaccine?",
+      "domain": "healthcare",
+      "known": false,
+      "old_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.077,
+          "finance": -0.0213,
+          "healthcare": 0.2398,
+          "programming": 0.058
+        },
+        "weights": {
+          "cybersecurity": 0.1372,
+          "finance": 0.0513,
+          "healthcare": 0.6981,
+          "programming": 0.1134
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.077,
+          "finance": -0.0187,
+          "healthcare": 0.2398,
+          "programming": 0.058
+        },
+        "weights": {
+          "cybersecurity": 0.137,
+          "finance": 0.0526,
+          "healthcare": 0.6972,
+          "programming": 0.1133
+        }
+      }
+    },
+    {
+      "query": "What is a stock?",
+      "domain": "finance",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0485,
+          "finance": 0.2987,
+          "healthcare": 0.0307,
+          "programming": 0.0072
+        },
+        "weights": {
+          "cybersecurity": 0.068,
+          "finance": 0.8301,
+          "healthcare": 0.0569,
+          "programming": 0.045
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0485,
+          "finance": 0.4598,
+          "healthcare": 0.0307,
+          "programming": 0.0072
+        },
+        "weights": {
+          "cybersecurity": 0.0157,
+          "finance": 0.9607,
+          "healthcare": 0.0132,
+          "programming": 0.0104
+        }
+      }
+    },
+    {
+      "query": "What is a budget?",
+      "domain": "finance",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0289,
+          "finance": 0.3457,
+          "healthcare": 0.0586,
+          "programming": 0.0645
+        },
+        "weights": {
+          "cybersecurity": 0.0363,
+          "finance": 0.863,
+          "healthcare": 0.0489,
+          "programming": 0.0518
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0289,
+          "finance": 0.3216,
+          "healthcare": 0.0586,
+          "programming": 0.0645
+        },
+        "weights": {
+          "cybersecurity": 0.0446,
+          "finance": 0.8319,
+          "healthcare": 0.06,
+          "programming": 0.0636
+        }
+      }
+    },
+    {
+      "query": "What is a mortgage?",
+      "domain": "finance",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": -0.0126,
+          "finance": 0.3141,
+          "healthcare": 0.0976,
+          "programming": 0.0822
+        },
+        "weights": {
+          "cybersecurity": 0.0305,
+          "finance": 0.7992,
+          "healthcare": 0.0917,
+          "programming": 0.0786
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": -0.0126,
+          "finance": 0.3758,
+          "healthcare": 0.0976,
+          "programming": 0.0822
+        },
+        "weights": {
+          "cybersecurity": 0.0181,
+          "finance": 0.8807,
+          "healthcare": 0.0545,
+          "programming": 0.0467
+        }
+      }
+    },
+    {
+      "query": "What is interest?",
+      "domain": "finance",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0416,
+          "finance": 0.4005,
+          "healthcare": 0.0545,
+          "programming": 0.0367
+        },
+        "weights": {
+          "cybersecurity": 0.0255,
+          "finance": 0.9213,
+          "healthcare": 0.029,
+          "programming": 0.0242
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0416,
+          "finance": 0.4043,
+          "healthcare": 0.0545,
+          "programming": 0.0367
+        },
+        "weights": {
+          "cybersecurity": 0.0246,
+          "finance": 0.9241,
+          "healthcare": 0.0279,
+          "programming": 0.0234
+        }
+      }
+    },
+    {
+      "query": "What is a dividend?",
+      "domain": "finance",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0142,
+          "finance": 0.2945,
+          "healthcare": 0.0908,
+          "programming": -0.0051
+        },
+        "weights": {
+          "cybersecurity": 0.0489,
+          "finance": 0.8057,
+          "healthcare": 0.1051,
+          "programming": 0.0403
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0142,
+          "finance": 0.414,
+          "healthcare": 0.0908,
+          "programming": -0.0051
+        },
+        "weights": {
+          "cybersecurity": 0.0171,
+          "finance": 0.932,
+          "healthcare": 0.0368,
+          "programming": 0.0141
+        }
+      }
+    },
+    {
+      "query": "What is a loan?",
+      "domain": "finance",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": -0.0092,
+          "finance": 0.328,
+          "healthcare": 0.0673,
+          "programming": 0.1208
+        },
+        "weights": {
+          "cybersecurity": 0.0278,
+          "finance": 0.8105,
+          "healthcare": 0.0597,
+          "programming": 0.102
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": -0.0092,
+          "finance": 0.3702,
+          "healthcare": 0.0673,
+          "programming": 0.1208
+        },
+        "weights": {
+          "cybersecurity": 0.0195,
+          "finance": 0.867,
+          "healthcare": 0.0419,
+          "programming": 0.0716
+        }
+      }
+    },
+    {
+      "query": "What is a mutual fund?",
+      "domain": "finance",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0725,
+          "finance": 0.3582,
+          "healthcare": 0.1122,
+          "programming": -0.053
+        },
+        "weights": {
+          "cybersecurity": 0.0495,
+          "finance": 0.8627,
+          "healthcare": 0.0737,
+          "programming": 0.0141
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0725,
+          "finance": 0.4407,
+          "healthcare": 0.1122,
+          "programming": -0.053
+        },
+        "weights": {
+          "cybersecurity": 0.0235,
+          "finance": 0.9348,
+          "healthcare": 0.035,
+          "programming": 0.0067
+        }
+      }
+    },
+    {
+      "query": "What is a tax deduction?",
+      "domain": "finance",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0113,
+          "finance": 0.1783,
+          "healthcare": 0.1156,
+          "programming": 0.1313
+        },
+        "weights": {
+          "cybersecurity": 0.0802,
+          "finance": 0.4259,
+          "healthcare": 0.2275,
+          "programming": 0.2663
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0113,
+          "finance": 0.3156,
+          "healthcare": 0.1156,
+          "programming": 0.1313
+        },
+        "weights": {
+          "cybersecurity": 0.0356,
+          "finance": 0.7454,
+          "healthcare": 0.1009,
+          "programming": 0.1181
+        }
+      }
+    },
+    {
+      "query": "What is a credit card?",
+      "domain": "finance",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0021,
+          "finance": 0.2058,
+          "healthcare": 0.0387,
+          "programming": 0.0345
+        },
+        "weights": {
+          "cybersecurity": 0.0871,
+          "finance": 0.6671,
+          "healthcare": 0.1255,
+          "programming": 0.1204
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0021,
+          "finance": 0.2732,
+          "healthcare": 0.0387,
+          "programming": 0.0345
+        },
+        "weights": {
+          "cybersecurity": 0.053,
+          "finance": 0.7972,
+          "healthcare": 0.0764,
+          "programming": 0.0733
+        }
+      }
+    },
+    {
+      "query": "What is net worth?",
+      "domain": "finance",
+      "known": false,
+      "old_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0458,
+          "finance": 0.3299,
+          "healthcare": 0.0975,
+          "programming": 0.0418
+        },
+        "weights": {
+          "cybersecurity": 0.0481,
+          "finance": 0.8249,
+          "healthcare": 0.0808,
+          "programming": 0.0462
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "correct": true,
+        "sims": {
+          "cybersecurity": 0.0458,
+          "finance": 0.4058,
+          "healthcare": 0.0975,
+          "programming": 0.0418
+        },
+        "weights": {
+          "cybersecurity": 0.0249,
+          "finance": 0.9095,
+          "healthcare": 0.0417,
+          "programming": 0.0239
+        }
+      }
+    }
+  ],
+  "template_probes": [
+    {
+      "probe": "What is it?",
+      "old_finance": {
+        "top": "healthcare",
+        "sims": {
+          "cybersecurity": 0.1883,
+          "finance": 0.0778,
+          "healthcare": 0.1994,
+          "programming": 0.0874
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "sims": {
+          "cybersecurity": 0.1883,
+          "finance": 0.0829,
+          "healthcare": 0.1994,
+          "programming": 0.0874
+        }
+      }
+    },
+    {
+      "probe": "What is the difference between them?",
+      "old_finance": {
+        "top": "finance",
+        "sims": {
+          "cybersecurity": 0.02,
+          "finance": 0.206,
+          "healthcare": 0.133,
+          "programming": 0.0032
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "sims": {
+          "cybersecurity": 0.02,
+          "finance": 0.0981,
+          "healthcare": 0.133,
+          "programming": 0.0032
+        }
+      }
+    },
+    {
+      "probe": "What does it measure?",
+      "old_finance": {
+        "top": "finance",
+        "sims": {
+          "cybersecurity": 0.0882,
+          "finance": 0.1844,
+          "healthcare": 0.1184,
+          "programming": 0.0703
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "sims": {
+          "cybersecurity": 0.0882,
+          "finance": 0.0045,
+          "healthcare": 0.1184,
+          "programming": 0.0703
+        }
+      }
+    },
+    {
+      "probe": "Explain how it works.",
+      "old_finance": {
+        "top": "finance",
+        "sims": {
+          "cybersecurity": 0.1631,
+          "finance": 0.1711,
+          "healthcare": 0.1182,
+          "programming": -0.0034
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "sims": {
+          "cybersecurity": 0.1631,
+          "finance": 0.1507,
+          "healthcare": 0.1182,
+          "programming": -0.0034
+        }
+      }
+    },
+    {
+      "probe": "What are the symptoms?",
+      "old_finance": {
+        "top": "healthcare",
+        "sims": {
+          "cybersecurity": 0.0709,
+          "finance": 0.0236,
+          "healthcare": 0.5369,
+          "programming": 0.0303
+        }
+      },
+      "new_finance": {
+        "top": "healthcare",
+        "sims": {
+          "cybersecurity": 0.0709,
+          "finance": -0.0127,
+          "healthcare": 0.5369,
+          "programming": 0.0303
+        }
+      }
+    },
+    {
+      "probe": "How do I do this?",
+      "old_finance": {
+        "top": "cybersecurity",
+        "sims": {
+          "cybersecurity": 0.0179,
+          "finance": -0.172,
+          "healthcare": -0.1675,
+          "programming": 0.001
+        }
+      },
+      "new_finance": {
+        "top": "cybersecurity",
+        "sims": {
+          "cybersecurity": 0.0179,
+          "finance": -0.0213,
+          "healthcare": -0.1675,
+          "programming": 0.001
+        }
+      }
+    },
+    {
+      "probe": "Write a function that does this.",
+      "old_finance": {
+        "top": "programming",
+        "sims": {
+          "cybersecurity": -0.0505,
+          "finance": -0.0638,
+          "healthcare": 0.0395,
+          "programming": 0.2173
+        }
+      },
+      "new_finance": {
+        "top": "programming",
+        "sims": {
+          "cybersecurity": -0.0505,
+          "finance": 0.0434,
+          "healthcare": 0.0395,
+          "programming": 0.2173
+        }
+      }
+    },
+    {
+      "probe": "Is it a good idea?",
+      "old_finance": {
+        "top": "programming",
+        "sims": {
+          "cybersecurity": -0.0292,
+          "finance": -0.0912,
+          "healthcare": -0.1433,
+          "programming": 0.0175
+        }
+      },
+      "new_finance": {
+        "top": "finance",
+        "sims": {
+          "cybersecurity": -0.0292,
+          "finance": 0.1008,
+          "healthcare": -0.1433,
+          "programming": 0.0175
+        }
+      }
+    }
+  ]
+}

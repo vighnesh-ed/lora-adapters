@@ -1,0 +1,64 @@
+{
+  "adapters": [
+    "cybersecurity",
+    "finance",
+    "healthcare",
+    "programming"
+  ],
+  "checks": {
+    "one_hot_equals_single_adapter": {
+      "cybersecurity": {
+        "max_abs_logit_diff": 0.0,
+        "identical_greedy_tokens": true
+      },
+      "finance": {
+        "max_abs_logit_diff": 0.0,
+        "identical_greedy_tokens": true
+      },
+      "healthcare": {
+        "max_abs_logit_diff": 0.0,
+        "identical_greedy_tokens": true
+      },
+      "programming": {
+        "max_abs_logit_diff": 0.0,
+        "identical_greedy_tokens": true
+      }
+    },
+    "weight_space": {
+      "weights": {
+        "cybersecurity": 0.4000000059604645,
+        "finance": 0.30000001192092896,
+        "healthcare": 0.20000000298023224,
+        "programming": 0.10000000149011612
+      },
+      "n_lora_modules": 48,
+      "mixer_vs_sum_wsBA_max_rel_err": 0.0,
+      "cat_vs_sum_wsBA_max_rel_err": 0.0002836553321685642,
+      "linear_vs_sum_wsBA_max_rel_err": 1.291634202003479,
+      "linear_vs_sum_wsBA_mean_rel_err": 1.1222483962774277
+    },
+    "logits_max_abs_diff_fp16_model": {
+      "mixer_vs_cat": 0.1875,
+      "mixer_vs_linear": 11.353515625,
+      "argmax_agree_cat": 1.0,
+      "argmax_agree_linear": 0.8826155811548233
+    },
+    "logits_max_abs_diff_fp32_model": {
+      "mixer_vs_cat": 0.00011444091796875,
+      "mixer_vs_linear": 11.482518196105957,
+      "argmax_agree_cat": 1.0,
+      "argmax_agree_linear": 0.8826155811548233
+    },
+    "zero_weight_inactive": {
+      "configured_active": [
+        "cybersecurity",
+        "finance"
+      ],
+      "layer_active": [
+        "cybersecurity",
+        "finance"
+      ]
+    }
+  },
+  "passed": true
+}

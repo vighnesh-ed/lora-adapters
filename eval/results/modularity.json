@@ -1,0 +1,156 @@
+{
+  "add_astronomy": {
+    "method": "sparsemax",
+    "temperature": 0.1,
+    "results": [
+      {
+        "added_domain": "astronomy",
+        "existing_domains": [
+          "cybersecurity",
+          "finance",
+          "healthcare",
+          "programming"
+        ],
+        "n_single": 60,
+        "n_mixed": 45,
+        "acc_before": 0.8833333333333333,
+        "acc_after": 0.8166666666666667,
+        "single_top1_changed": 10,
+        "single_captured_by_new": 10,
+        "captured_queries": [
+          "prog-02",
+          "prog-05",
+          "prog-06",
+          "prog-07",
+          "prog-11",
+          "cyber-02",
+          "cyber-05",
+          "cyber-06",
+          "cyber-14",
+          "fin-05"
+        ],
+        "mixed_captured_by_new": 1,
+        "tv_mixed_before": 0.3488316639256628,
+        "tv_mixed_after": 0.35432978355374317,
+        "mean_weight_on_new_single": 0.16195945375158083,
+        "loss_single_before": 2.118095843308789,
+        "loss_single_after": 2.1155991538814987,
+        "loss_mixed_before": 2.427021270008602,
+        "loss_mixed_after": 2.427333478336998,
+        "loss_queries_changed": 22
+      }
+    ]
+  },
+  "leave_one_domain_out": {
+    "method": "sparsemax",
+    "temperature": 0.1,
+    "results": [
+      {
+        "added_domain": "cybersecurity",
+        "existing_domains": [
+          "finance",
+          "healthcare",
+          "programming"
+        ],
+        "n_single": 45,
+        "n_mixed": 30,
+        "acc_before": 0.9333333333333333,
+        "acc_after": 0.9111111111111111,
+        "single_top1_changed": 1,
+        "single_captured_by_new": 1,
+        "captured_queries": [
+          "prog-02"
+        ],
+        "mixed_captured_by_new": 0,
+        "tv_mixed_before": 0.3246225270764613,
+        "tv_mixed_after": 0.3246225270764613,
+        "mean_weight_on_new_single": 0.031372933711564154,
+        "loss_single_before": 1.8783005907216486,
+        "loss_single_after": 1.87468418123476,
+        "loss_mixed_before": 2.3805534932028696,
+        "loss_mixed_after": 2.3789677235495494,
+        "loss_queries_changed": 6
+      },
+      {
+        "added_domain": "finance",
+        "existing_domains": [
+          "cybersecurity",
+          "healthcare",
+          "programming"
+        ],
+        "n_single": 45,
+        "n_mixed": 15,
+        "acc_before": 0.8666666666666667,
+        "acc_after": 0.8444444444444444,
+        "single_top1_changed": 5,
+        "single_captured_by_new": 5,
+        "captured_queries": [
+          "prog-07",
+          "prog-11",
+          "cyber-02",
+          "cyber-03",
+          "cyber-14"
+        ],
+        "mixed_captured_by_new": 1,
+        "tv_mixed_before": 0.35674159101915237,
+        "tv_mixed_after": 0.39724993762406574,
+        "mean_weight_on_new_single": 0.10185202647746681,
+        "loss_single_before": 2.134757993452888,
+        "loss_single_after": 2.1243430944537653,
+        "loss_mixed_before": 2.529729550086798,
+        "loss_mixed_after": 2.5231283629267076,
+        "loss_queries_changed": 11
+      },
+      {
+        "added_domain": "healthcare",
+        "existing_domains": [
+          "cybersecurity",
+          "finance",
+          "programming"
+        ],
+        "n_single": 45,
+        "n_mixed": 30,
+        "acc_before": 0.8666666666666667,
+        "acc_after": 0.8444444444444444,
+        "single_top1_changed": 1,
+        "single_captured_by_new": 1,
+        "captured_queries": [
+          "prog-06"
+        ],
+        "mixed_captured_by_new": 0,
+        "tv_mixed_before": 0.3983441106142908,
+        "tv_mixed_after": 0.399611426400911,
+        "mean_weight_on_new_single": 0.042073896390711144,
+        "loss_single_before": 2.2626549299627623,
+        "loss_single_after": 2.2612944300868594,
+        "loss_mixed_before": 2.3434850943839014,
+        "loss_mixed_after": 2.3386856821020787,
+        "loss_queries_changed": 12
+      },
+      {
+        "added_domain": "programming",
+        "existing_domains": [
+          "cybersecurity",
+          "finance",
+          "healthcare"
+        ],
+        "n_single": 45,
+        "n_mixed": 15,
+        "acc_before": 0.9333333333333333,
+        "acc_after": 0.9333333333333333,
+        "single_top1_changed": 0,
+        "single_captured_by_new": 0,
+        "captured_queries": [],
+        "mixed_captured_by_new": 0,
+        "tv_mixed_before": 0.2472721389751663,
+        "tv_mixed_after": 0.2472721389751663,
+        "mean_weight_on_new_single": 0.0,
+        "loss_single_before": 2.212061667459769,
+        "loss_single_after": 2.212061667459769,
+        "loss_mixed_before": 2.6036924458216495,
+        "loss_mixed_after": 2.6036924458216495,
+        "loss_queries_changed": 0
+      }
+    ]
+  }
+}

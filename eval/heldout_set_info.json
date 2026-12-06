@@ -1,0 +1,133 @@
+{
+  "sources": {
+    "programming": "ise-uiuc/Magicoder-OSS-Instruct-75K",
+    "cybersecurity": "ChipHolmes/threat-intelligence-dataset-archive",
+    "healthcare": "keivalya/MedQuad-MedicalQnADataset",
+    "finance": "FinGPT/fingpt-fiqa_qa"
+  },
+  "seed": 0,
+  "per_domain": 50,
+  "domains": {
+    "programming": {
+      "source_rows": 75197,
+      "training_rows": 1500,
+      "training_rows_located_in_source": 1500,
+      "candidate_pool": 73697,
+      "excluded": {
+        "in training data": 1500
+      },
+      "picked": 50,
+      "picked_categories": {
+        "python": 24,
+        "rust": 6,
+        "swift": 4,
+        "csharp": 4,
+        "java": 4,
+        "cpp": 3,
+        "php": 2,
+        "shell": 2,
+        "typescript": 1
+      },
+      "mean_instruction_chars": 1210.12,
+      "mean_response_chars": 1030.46,
+      "mean_tokens": 501.84
+    },
+    "cybersecurity": {
+      "source_rows": 9172,
+      "training_rows": 1500,
+      "training_rows_located_in_source": 1500,
+      "candidate_pool": 7619,
+      "excluded": {
+        "in training data": 1525,
+        "category not in training mix": 21,
+        "duplicate in source": 7
+      },
+      "picked": 50,
+      "picked_categories": {
+        "threat-actors/actor-profile": 4,
+        "digital-risk-management/drp-exposure": 3,
+        "threat-hunting/hunt-plan": 3,
+        "cyber-espionage-apt/apt-profile": 3,
+        "deception-technology/deception-control": 2,
+        "cloud-saas-security/env-hunt": 2,
+        "ttps-mitre-attack/software": 2,
+        "incident-response-forensics/ir-playbook": 2,
+        "ttps-mitre-attack/mitigation": 2,
+        "threat-intelligence/diamond-model": 2,
+        "geopolitical-threats/strategic-threat": 2,
+        "api-security/owasp-mapping": 1,
+        "malware/family-profile": 1,
+        "mobile-iot-threats/env-analyze": 1,
+        "data-exfiltration/indicator-detect": 1,
+        "security-monitoring-detection/alert-triage": 1,
+        "threat-intelligence-feeds/pyramid-of-pain": 1,
+        "supply-chain-attacks/ecosystem-triage": 1,
+        "botnet-infrastructure/indicator-analyze": 1,
+        "cryptojacking-mining/miner-ioc-detect": 1,
+        "zero-day-exploits/exploitation-status": 1,
+        "ics-ot-security/env-hunt": 1,
+        "network-based-threats/indicator-detect": 1,
+        "campaign-analysis/campaign-analyze": 1,
+        "api-security/consequences-mitigations": 1,
+        "network-based-threats/indicator-block": 1,
+        "threat-intelligence-operations/intel-ops": 1,
+        "dark-web-cybercrime/leak-site-analysis": 1,
+        "dark-web-cybercrime/extortion-ecosystem": 1,
+        "zero-day-exploits/attackerkb-summary": 1,
+        "ttps-mitre-attack/explain": 1,
+        "ai-ml-threats/case-study-analysis": 1,
+        "red-team-operations/emulation-plan": 1,
+        "cryptojacking-mining/miner-family": 1
+      },
+      "mean_instruction_chars": 176.3,
+      "mean_response_chars": 992.12,
+      "mean_tokens": 287.52
+    },
+    "healthcare": {
+      "source_rows": 16407,
+      "training_rows": 1500,
+      "training_rows_located_in_source": 1500,
+      "candidate_pool": 12405,
+      "excluded": {
+        "duplicate in source": 1526,
+        "in training data": 2398,
+        "category not in training mix": 78,
+        "longer than max_tokens": 4,
+        "near-copy of a training response": 3
+      },
+      "picked": 50,
+      "picked_categories": {
+        "information": 14,
+        "treatment": 8,
+        "inheritance": 6,
+        "symptoms": 6,
+        "genetic changes": 6,
+        "considerations": 4,
+        "frequency": 3,
+        "exams and tests": 1,
+        "causes": 1,
+        "susceptibility": 1
+      },
+      "mean_instruction_chars": 51.6,
+      "mean_response_chars": 1091.42,
+      "mean_tokens": 251.02
+    },
+    "finance": {
+      "source_rows": 17110,
+      "training_rows": 1500,
+      "training_rows_located_in_source": 1500,
+      "candidate_pool": 5148,
+      "excluded": {
+        "duplicate in source": 7990,
+        "in training data": 3972
+      },
+      "picked": 50,
+      "picked_categories": {
+        "-": 50
+      },
+      "mean_instruction_chars": 66.56,
+      "mean_response_chars": 1019.82,
+      "mean_tokens": 248.86
+    }
+  }
+}

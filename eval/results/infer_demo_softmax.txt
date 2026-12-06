@@ -1,0 +1,89 @@
+Loading base model + adapters: cybersecurity, finance, healthcare, programming
+
+=== How do I remove duplicates from a list in Python while keeping the original order?
+  similarity: cybersecurity=-0.044  finance=-0.003  healthcare=0.026  programming=0.179
+  weights (softmax, T=0.1): cybersecurity=0.072  finance=0.109  healthcare=0.146  programming=0.673
+  path: mixed   active adapters: cybersecurity, finance, healthcare, programming
+  latency: routing 181.8 ms, generation 9171 ms, 160 tokens (hit max_new_tokens)
+
+To remove duplicates from a list in Python while preserving the original order, you can use the `set` data structure. Here's an example code snippet that demonstrates this:
+
+```python
+def remove_duplicates(lst):
+    return list(set(lst))
+
+# Example usage
+original_list = [1, 2, 3, 4, 5, 2, 6]
+unique_list = remove_duplicates(original_list)
+print(unique_list)  # Output: [1, 2, 3, 4, 5, 6]
+```
+
+In this code, we define a function `remove_duplicates` that takes a list as input and returns a new list with all duplicate elements removed while maintaining their original order. We convert the input list to a set to remove any duplicates, then
+
+=== How should an organisation respond in the first hour after detecting ransomware?
+  similarity: cybersecurity=0.345  finance=0.059  healthcare=0.072  programming=0.028
+  weights (softmax, T=0.1): cybersecurity=0.859  finance=0.049  healthcare=0.056  programming=0.036
+  path: mixed   active adapters: cybersecurity, finance, healthcare, programming
+  latency: routing 5.8 ms, generation 8941 ms, 160 tokens (hit max_new_tokens)
+
+**Detection and Response Timeline**
+
+1. **Detect Ransomware:** Immediately identify the ransomware activity by monitoring network traffic, logs, and system events.
+
+2. **Alert Management:** Notify all relevant stakeholders (IT, operations, security teams) of the detected threat. 
+
+3. **Prevent Spread:** Use containment techniques to slow down the spread of the malware before it can be exploited further. 
+
+4. **Containment:** Implement a containment strategy that limits the damage caused by the ransomware infection. This may involve isolating affected systems, restoring data from backups, or applying mitigations like encryption or patching. 
+
+5. **Recovery:** Once the ransomware is contained, initiate recovery efforts to restore services and recover any recovered data. 
+
+6. **Post-Infection Monitoring:**
+
+=== What are the symptoms of a urinary tract infection?
+  similarity: cybersecurity=0.067  finance=0.025  healthcare=0.355  programming=0.053
+  weights (softmax, T=0.1): cybersecurity=0.049  finance=0.032  healthcare=0.876  programming=0.043
+  path: mixed   active adapters: cybersecurity, finance, healthcare, programming
+  latency: routing 9.8 ms, generation 3917 ms, 69 tokens
+
+The symptoms of a urinary tract infection (UTI) can vary from person to person. Some people may have no symptoms at all, while others experience frequent urination, pain or burning during urination, and cloudy urine. If you suspect that you or someone else has a UTI, contact your healthcare provider for further evaluation and treatment.
+
+=== Should I rent or buy a house?
+  similarity: cybersecurity=-0.152  finance=0.267  healthcare=0.000  programming=0.014
+  weights (softmax, T=0.1): cybersecurity=0.013  finance=0.859  healthcare=0.060  programming=0.068
+  path: mixed   active adapters: cybersecurity, finance, healthcare, programming
+  latency: routing 7.1 ms, generation 6979 ms, 125 tokens
+
+I think you should be able to find the best deal on your own.  If you're looking for a rental, then it's probably better to look at the market and see what prices are being paid for similar properties in your area.  If you're looking to buy, then you'll need to do some research into the local housing market.  You can get a rough idea of how much money you'd have to put down as a down payment by doing a quick online search for "rental property" and "down payment".  Then you can compare that with other places where you might want to live.
+
+=== Write a Python script that detects port scans in a firewall log.
+  similarity: cybersecurity=0.225  finance=-0.076  healthcare=0.036  programming=0.226
+  weights (softmax, T=0.1): cybersecurity=0.451  finance=0.022  healthcare=0.069  programming=0.458
+  path: mixed   active adapters: cybersecurity, finance, healthcare, programming
+  latency: routing 6.1 ms, generation 9333 ms, 160 tokens (hit max_new_tokens)
+
+```python
+import re
+
+def detect_port_scans(log_file):
+    # Regular expression to match port scan patterns
+    pattern = r'(\d{1,3}:\d{1,5})\s+\w+\s+(\d+)\s+tcp\s+.*'
+    
+    # Open the log file for reading
+    with open(log_file, 'r') as f:
+        # Read through each line of the log
+        for line in f:
+            # Use regex to find matches
+            if re.search(pattern, line):
+                print(f"Port scan detected: {line.strip()}")
+```
+
+This script uses regular expressions to identify and extract port scan patterns from a given log file. It then prints out any lines containing such patterns, which could indicate an
+
+=== How much should I budget each month for asthma medication and doctor visits?
+  similarity: cybersecurity=-0.044  finance=0.220  healthcare=0.118  programming=0.021
+  weights (softmax, T=0.1): cybersecurity=0.046  finance=0.638  healthcare=0.229  programming=0.088
+  path: mixed   active adapters: cybersecurity, finance, healthcare, programming
+  latency: routing 5.3 ms, generation 9312 ms, 160 tokens (hit max_new_tokens)
+
+The cost of asthma medications can vary widely depending on the type of medication, how often you take it, whether you have a prescription or over-the-counter (OTC) product, and your insurance coverage.  The most important thing to remember is that if you are taking an OTC product, you will need to pay out-of-pocket for any side effects.  If you are prescribed a prescription drug, you may be able to get some help with the costs through your health plan.  You can find more information about what your insurance covers at the website of the National Institute of Allergy and Infectious Diseases (NIAID).  For example, the NIAID has a list of drugs covered by Medicare, Medicaid, and other government programs.  You can also call the National Asthma

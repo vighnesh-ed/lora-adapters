@@ -7,3 +7,9 @@ datasets==5.1.0
 accelerate==1.15.0
 sentence-transformers==6.2.0
 numpy
+# evaluation figures
+matplotlib==3.11.2
+# API server (server.py)
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34
