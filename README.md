@@ -129,6 +129,25 @@ notation"). The programming centroid is built from long coding-problem prompts (
 centroid, and the low temperature turns that noise into a confident wrong choice. Fixing this needs a trained
 router (planned v2), not re-tuning the centroids or temperature.
 
+**Extra experiments, Dec 7** (summary in `eval/results/eval_comparison.md`, P4 section). Both evaluation sets were
+split into validation and test halves (`eval/make_splits.py`); every setting was chosen on validation and every
+number is on test. Neither experiment beat the current router, and no default was changed.
+
+- *Layer-aware mixing* (IDEAS.md I4; `eval/run_layer_split.py`, `eval/results/layer_split.md`): uniform weights in
+  the lower k transformer blocks and router weights above. The four adapters' updates are nearly unrelated in
+  blocks 0-21 and similar only in the last two blocks (`eval/results/fig_adapter_similarity.png`), so there is no
+  shared lower part to blend. Raising k only moves the system from the router toward uniform mixing (held-out loss
+  up, OOD loss down), and the validation rule picks k = 0, the plain router. Blending the same share of uniform
+  weight into every block does at least as well as the layer split at every k.
+- *Router embedder variants* (IDEAS.md I5; `eval/run_router_ft.py`, `eval/results/router_ft.md`). Contrastive
+  fine-tuning of MiniLM on the training instructions makes OOD routing worse (single-domain top-1 on test 0.906 ->
+  0.719 after 1 epoch, 0.500 after 3): the embedder learns the datasets' template cues (the coding-problem prefix,
+  the "Context:" line) instead of their topics. Building the centroids from instructions with those cues removed
+  (`centroids_clean.pkl`, no training) routes 1 more of 32 test queries and 2 more of the 42 short generic
+  questions correctly, with unchanged loss; a small, not significant gain. A fine-tuned embedder also makes adding
+  a domain it has not seen less clean (9 vs 5 of 45 other-domain queries captured,
+  `eval/results/modularity_router_variants.md`).
+
 ## Data
 
 Each training file is a 1,500-row subset of a public dataset (identified by exact text matches; see
@@ -183,6 +202,25 @@ softmax with all four adapters active. Set `LORA_ROUTING_METHOD=uniform` (or pas
 the setting with the lowest loss on the project-written questions instead. On a laptop GPU the first answer
 after a pause can be several times slower while the GPU clocks up; see the latency note in API.md.
 
+### Router variants (opt-in)
+
+The variants from the Dec 7 experiments are available but off by default:
+
+```bash
+python build_centroids.py --clean --out centroids_clean.pkl          # centroids from cue-stripped instructions
+python infer.py --centroids centroids_clean.pkl --method sparsemax
+LORA_CENTROIDS=centroids_clean.pkl LORA_CLEAN_CENTROIDS=1 uvicorn server:app --port 8000
+
+python train_router_embedder.py --out router_models/minilm-domain-ft-clean-e1 --clean --epochs 1   # ~2 min
+python build_centroids.py --embedder router_models/minilm-domain-ft-clean-e1 --clean --out centroids_ft_clean.pkl
+python infer.py --embedder router_models/minilm-domain-ft-clean-e1 --centroids centroids_ft_clean.pkl
+```
+
+With `LORA_CLEAN_CENTROIDS=1` the server also builds an uploaded domain's centroid from cue-stripped instructions;
+`LORA_EMBEDDER` selects a fine-tuned embedder. Centroids only make sense with the embedder (and cleaning) they were
+built with. `router_models/` is not tracked in git (88 MB per embedder). The layer split from the I4 experiment is
+available in code only: `AdapterMixer.configure(weights, lower_weights=..., split_layer=k)`.
+
 ### Adding a domain
 
 Through the API (no restart):
@@ -216,6 +254,10 @@ python eval/build_heldout.py      # in-distribution held-out set (downloads the 
 python eval/run_heldout.py        # held-out loss evaluation + eval/results/eval_comparison.md (about 2 min)
 python eval/phrasing_bias.py      # router bias on short generic questions
 python eval/modularity.py         # leave-one-domain-out modularity cost
+python eval/make_splits.py        # validation/test split of both sets (eval/splits.json)
+python eval/adapter_similarity.py # per-block similarity of the adapters (no GPU needed)
+python eval/run_layer_split.py    # I4 layer-aware mixing sweep, loss only (--smoke first; ~10-45 min)
+python eval/run_router_ft.py --candidate NAME=FOLDER[,clean] ...   # I5 router variants (see the script's docstring)
 ```
 
 ## Repository structure
@@ -224,8 +266,10 @@ python eval/modularity.py         # leave-one-domain-out modularity cost
 adapters/<domain>_adapter/   trained LoRA adapters (+ training_info.json)
 data/<domain>.jsonl          training data, one file per domain (data/backup/ holds the replaced finance data)
 centroids.pkl                router centroids
+centroids_clean.pkl          optional: centroids from cue-stripped instructions (not used by default)
 lora_core.py                 shared code: prompt format, data loading, router, adapter mixing
 train_adapter.py             train one domain adapter
+train_router_embedder.py     optional: contrastive fine-tuning of the router embedder (into router_models/)
 build_centroids.py           rebuild centroids.pkl from data/*.jsonl
 infer.py                     command-line question answering
 server.py                    FastAPI backend (API.md)

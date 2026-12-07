@@ -277,9 +277,11 @@ def scores_to_weights(sims, method: str = "softmax", temperature: float = DEFAUL
     raise ValueError(f"unknown routing method '{method}', choose from {ROUTING_METHODS}")
 
 
-def load_embedder(device: str | None = None):
+def load_embedder(device: str | None = None, model_name: str | Path | None = None):
+    """The router's sentence embedder: all-MiniLM-L6-v2 by default, or a fine-tuned copy saved by
+    train_router_embedder.py (pass its folder). Centroids must come from the same embedder."""
     from sentence_transformers import SentenceTransformer
-    return SentenceTransformer(EMBED_MODEL_NAME, device=device)
+    return SentenceTransformer(str(model_name or EMBED_MODEL_NAME), device=device)
 
 
 def compute_centroid(embedder, instructions: list[str], batch_size: int = 64) -> np.ndarray:
@@ -288,8 +290,34 @@ def compute_centroid(embedder, instructions: list[str], batch_size: int = 64) ->
     return np.mean(emb, axis=0)
 
 
-def build_centroids(embedder, data_files: dict[str, str | Path]) -> dict[str, np.ndarray]:
-    return {d: compute_centroid(embedder, [p["instruction"] for p in load_pairs(path)])
+_TEMPLATE_PREFIX_RE = re.compile(r"^\s*Write a solution to the following coding problem:\s*\n", re.IGNORECASE)
+_CODE_BLOCK_RE = re.compile(r"```.*?(```|$)", re.DOTALL)
+_CONTEXT_LINE_RE = re.compile(r"^\s*(Context|Input)\s*:.*$", re.MULTILINE)
+_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
+
+
+def strip_template_cues(text: str, max_sentences: int = 3) -> str:
+    """Reduce a training instruction to its natural-language question, for router use only (IDEAS.md I5).
+
+    Removes dataset template cues that let a router separate domains by format instead of content: the fixed
+    "Write a solution to the following coding problem:" prefix, "Context:"/"Input:" lines, and fenced code blocks;
+    inline backticks are unwrapped. Keeps the first remaining paragraph, at most `max_sentences` sentences.
+    Short plain questions pass through unchanged. Never used for adapter training or generation prompts."""
+    t = _TEMPLATE_PREFIX_RE.sub("", text)
+    t = _CODE_BLOCK_RE.sub("\n\n", t)
+    t = _CONTEXT_LINE_RE.sub("", t)
+    t = t.replace("`", "")
+    paras = [p.strip() for p in re.split(r"\n\s*\n", t) if p.strip()]
+    if not paras:
+        return text.strip()
+    first = " ".join(paras[0].split())
+    return " ".join(_SENTENCE_RE.split(first)[:max_sentences])
+
+
+def build_centroids(embedder, data_files: dict[str, str | Path], clean: bool = False) -> dict[str, np.ndarray]:
+    """clean=True builds each centroid from strip_template_cues(instruction) instead of the raw instruction."""
+    prep = strip_template_cues if clean else (lambda s: s)
+    return {d: compute_centroid(embedder, [prep(p["instruction"]) for p in load_pairs(path)])
             for d, path in sorted(data_files.items())}
 
 
@@ -421,8 +449,11 @@ class AdapterMixer:
         self.model = None  # PeftModel once the first adapter is loaded
         self._base_scaling: dict[str, dict[str, float]] = {}
         self._registered: list[str] = []
+        self._layer_of: dict[str, int | None] = {}  # LoRA module name -> transformer block index
         self._mode = "base"
         self._weights: dict[str, float] = {}
+        self._lower_weights: dict[str, float] = {}
+        self._split_layer = 0
         for name, path in (adapters or {}).items():
             self.add_adapter(name, path)
 
@@ -450,6 +481,9 @@ class AdapterMixer:
         for mod_name, m in self._lora_modules():
             if name in m.scaling:
                 self._base_scaling.setdefault(mod_name, {})[name] = float(m.scaling[name])
+            if mod_name not in self._layer_of:
+                hit = re.search(r"\blayers\.(\d+)\.", mod_name)
+                self._layer_of[mod_name] = int(hit.group(1)) if hit else None
         self._registered.append(name)
         self._restore_scaling()
         self._mode = "base"
@@ -478,25 +512,47 @@ class AdapterMixer:
             self.model.base_model.set_adapter(keep[0], inference_mode=True)
             self.model.delete_adapter(LINEAR_FUSION_NAME)
 
+    @property
+    def n_layers(self) -> int:
+        return int(self.base.config.num_hidden_layers)
+
     # ---- configuration -----------------------------------------------------------------------
-    def configure(self, weights: dict[str, float] | None) -> list[str]:
+    def configure(self, weights: dict[str, float] | None, lower_weights: dict[str, float] | None = None,
+                  split_layer: int = 0) -> list[str]:
         """Set adapter weights for the next forward passes. Returns the list of active adapters.
-        Adapters with weight 0 are not activated at all (no compute)."""
+        Adapters with weight 0 are not activated at all (no compute).
+
+        Layer-aware composition (IDEAS.md I4): with split_layer=L > 0, transformer blocks 0..L-1 use
+        `lower_weights` (default: uniform 1/n over the loaded adapters) and blocks L and above use `weights`.
+        L=0 is plain routing; L >= n_layers puts every block on `lower_weights`. An adapter is activated if it
+        has a non-zero weight in either part; where its weight is 0 its scaling is 0, so it adds exactly nothing.
+        """
         self._drop_linear_fusion()
         if not weights or self.model is None:
-            self._mode, self._weights = "base", {}
+            self._mode, self._weights, self._lower_weights, self._split_layer = "base", {}, {}, 0
             return []
-        unknown = set(weights) - set(self.adapter_names)
+        if split_layer > 0 and lower_weights is None:
+            lower_weights = {a: 1.0 / len(self.adapter_names) for a in self.adapter_names}
+        if split_layer <= 0 or not lower_weights:
+            split_layer, lower_weights = 0, {}
+        elif split_layer >= self.n_layers:  # every block is below the split
+            weights, lower_weights, split_layer = lower_weights, {}, 0
+        unknown = (set(weights) | set(lower_weights)) - set(self.adapter_names)
         if unknown:
             raise KeyError(f"unknown adapters: {sorted(unknown)}")
-        active = [a for a in sorted(weights) if weights[a] > 0]
+        active = sorted({a for w in (weights, lower_weights) for a in w if w[a] > 0})
         if not active:
             raise ValueError("all adapter weights are zero")
         self.model.base_model.set_adapter(active, inference_mode=True)
         for mod_name, m in self._lora_modules():
+            layer = self._layer_of.get(mod_name)
+            w = lower_weights if (split_layer and layer is not None and layer < split_layer) else weights
             for a, s in self._base_scaling[mod_name].items():
-                m.scaling[a] = s * float(weights.get(a, 0.0))
-        self._mode, self._weights = "mix", {a: float(weights[a]) for a in active}
+                m.scaling[a] = s * float(w.get(a, 0.0))
+        self._mode = "mix"
+        self._weights = {a: float(weights.get(a, 0.0)) for a in active}
+        self._lower_weights = {a: float(lower_weights.get(a, 0.0)) for a in active} if split_layer else {}
+        self._split_layer = split_layer
         return active
 
     def configure_linear_fusion(self, weights: dict[str, float]) -> list[str]:
@@ -545,11 +601,13 @@ class AdapterMixer:
         p_ids = self.tokenizer(format_prompt(instruction), add_special_tokens=False)["input_ids"]
         r_ids = self.tokenizer(response, add_special_tokens=False)["input_ids"] + [self.tokenizer.eos_token_id]
         ids = torch.tensor([p_ids + r_ids], device=self.device)
+        start = len(p_ids) - 1  # logits at position j predict token j + 1; only response tokens are scored
         with self._ctx():
-            logits = self._net(input_ids=ids).logits[0, :-1].float()
-        targets = ids[0, 1:]
+            # slice before the fp32 cast: full-sequence fp32 logits over a 152k vocabulary take several GB on long rows
+            logits = self._net(input_ids=ids).logits[0, start:-1].float()
+        targets = ids[0, start + 1:]
         nll = torch.nn.functional.cross_entropy(logits, targets, reduction="none")
-        return float(nll[len(p_ids) - 1:].sum()), len(r_ids)
+        return float(nll.sum()), len(r_ids)
 
     @torch.inference_mode()
     def logits(self, text: str) -> torch.Tensor:

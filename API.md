@@ -34,6 +34,9 @@ Optional environment variables:
 | `LORA_MIN_ROWS` | `20` | minimum usable rows in an uploaded dataset |
 | `LORA_MAX_UPLOAD_MB` | `50` | maximum upload size |
 | `LORA_CORS_ORIGINS` | `*` | comma-separated origins allowed by CORS (set this to the frontend's origin in production) |
+| `LORA_CENTROIDS` | `centroids.pkl` | router centroid file, e.g. `centroids_clean.pkl` (see README, "Router variants") |
+| `LORA_EMBEDDER` | `all-MiniLM-L6-v2` | router embedder: a model name or a folder from `train_router_embedder.py`; must match the centroids |
+| `LORA_CLEAN_CENTROIDS` | `0` | `1` = build an uploaded domain's centroid from instructions with dataset template cues removed (use with `centroids_clean.pkl`) |
 
 Only one request is processed by the model at a time; concurrent `/ask` calls wait in line
 (`latency_ms.queue_wait` shows how long). Training runs in a separate process, so it does not block `/ask`,
@@ -261,7 +264,10 @@ Response `200`:
   "routing": {
     "default_method": "sparsemax",
     "temperature": 0.1,
-    "fallback_threshold": 0.9
+    "fallback_threshold": 0.9,
+    "centroids": "centroids.pkl",
+    "embedder": "all-MiniLM-L6-v2",
+    "clean_centroids": false
   }
 }
 ```

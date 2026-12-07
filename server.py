@@ -18,6 +18,14 @@ Environment variables (all optional):
   LORA_MIN_ROWS         minimum usable rows in an upload           (default: 20)
   LORA_MAX_UPLOAD_MB    maximum upload size                        (default: 50)
   LORA_CORS_ORIGINS     comma-separated allowed origins            (default: *)
+  LORA_CENTROIDS        router centroid file                       (default: centroids.pkl)
+  LORA_EMBEDDER         router embedder, model name or folder      (default: all-MiniLM-L6-v2)
+  LORA_CLEAN_CENTROIDS  1 = build centroids for new domains from instructions with dataset template cues
+                        removed (lora_core.strip_template_cues)    (default: 0)
+The last three select the router variants of eval/results/router_ft.md, e.g. LORA_CENTROIDS=centroids_clean.pkl
+LORA_CLEAN_CENTROIDS=1. Centroids, embedder and cleaning must match: centroids_clean.pkl was built with
+`build_centroids.py --clean`, a fine-tuned embedder needs centroids built with `--embedder` (and `--clean` if it
+was trained with --clean).
 """
 from __future__ import annotations
 
@@ -41,7 +49,8 @@ from pydantic import BaseModel, Field
 
 from lora_core import (ADAPTERS_DIR, BASE_MODEL_NAME, CENTROIDS_PATH, DATA_DIR, ROOT, ROUTING_METHODS, AdapterMixer,
                        Router, answer_query, clean_and_validate, compute_centroid, discover_adapters,
-                       domain_data_files, load_centroids, load_pairs, save_centroids, validate_domain_name, write_jsonl)
+                       domain_data_files, load_centroids, load_embedder, load_pairs, save_centroids,
+                       strip_template_cues, validate_domain_name, write_jsonl)
 
 ROUTING_METHOD = os.environ.get("LORA_ROUTING_METHOD", "sparsemax")
 TEMPERATURE = float(os.environ.get("LORA_TEMPERATURE", "0.1"))
@@ -51,8 +60,22 @@ TRAIN_BATCH = int(os.environ.get("LORA_TRAIN_BATCH", "1"))
 TRAIN_ACCUM = int(os.environ.get("LORA_TRAIN_ACCUM", "8"))
 MIN_ROWS = int(os.environ.get("LORA_MIN_ROWS", "20"))
 MAX_UPLOAD_MB = float(os.environ.get("LORA_MAX_UPLOAD_MB", "50"))
+CENTROIDS_FILE = Path(os.environ.get("LORA_CENTROIDS", str(CENTROIDS_PATH)))
+if not CENTROIDS_FILE.is_absolute():
+    CENTROIDS_FILE = ROOT / CENTROIDS_FILE
+EMBEDDER = os.environ.get("LORA_EMBEDDER") or None
+CLEAN_CENTROIDS = os.environ.get("LORA_CLEAN_CENTROIDS", "0").strip().lower() in {"1", "true", "yes"}
 JOBS_DIR = ROOT / "jobs"
 UPLOAD_SUFFIXES = {".jsonl", ".json", ".csv"}
+
+
+def router_instructions(pairs: list[dict]) -> list[str]:
+    """Instructions a new domain's centroid is built from (cue-stripped if LORA_CLEAN_CENTROIDS=1)."""
+    return [strip_template_cues(p["instruction"]) if CLEAN_CENTROIDS else p["instruction"] for p in pairs]
+
+
+def read_centroids() -> dict:
+    return load_centroids(CENTROIDS_FILE) if CENTROIDS_FILE.exists() else {}
 
 
 def now() -> str:
@@ -76,20 +99,19 @@ class State:
 
     def load(self):
         adapters = discover_adapters()
-        centroids = load_centroids() if CENTROIDS_PATH.exists() else {}
+        centroids = read_centroids()
         self.mixer = AdapterMixer(adapters)
         self.router = Router({d: c for d, c in centroids.items() if d in adapters}, method=ROUTING_METHOD,
-                             temperature=TEMPERATURE)
+                             temperature=TEMPERATURE, embedder=load_embedder(model_name=EMBEDDER))
         # an adapter without a centroid gets one from its data file, if there is one
         data = domain_data_files()
         added = False
         for d in adapters:
             if d not in self.router.domains and d in data:
-                self.router.add_centroid(d, compute_centroid(self.router.embedder,
-                                                             [p["instruction"] for p in load_pairs(data[d])]))
+                self.router.add_centroid(d, compute_centroid(self.router.embedder, router_instructions(load_pairs(data[d]))))
                 added = True
         if added:
-            save_centroids({**centroids, **self.router.centroids})
+            save_centroids({**centroids, **self.router.centroids}, CENTROIDS_FILE)
 
 
 S = State()
@@ -178,7 +200,9 @@ def list_domains():
         pending = [dict(job_id=j["id"], domain=j["domain"], state=j["state"]) for j in S.jobs.values()
                    if j["state"] not in ("done", "failed")]
     return dict(domains=[_domain_entry(n) for n in names], pending_jobs=pending,
-                routing=dict(default_method=ROUTING_METHOD, temperature=TEMPERATURE, fallback_threshold=FALLBACK))
+                routing=dict(default_method=ROUTING_METHOD, temperature=TEMPERATURE, fallback_threshold=FALLBACK,
+                             centroids=CENTROIDS_FILE.name, embedder=EMBEDDER or "all-MiniLM-L6-v2",
+                             clean_centroids=CLEAN_CENTROIDS))
 
 
 def _name_in_use(name: str) -> bool:
@@ -270,9 +294,9 @@ def delete_domain(name: str):
         if name in S.mixer.adapter_names:
             S.mixer.remove_adapter(name)
         S.router.remove_centroid(name)
-        centroids = load_centroids() if CENTROIDS_PATH.exists() else {}
+        centroids = read_centroids()
         centroids.pop(name, None)
-        save_centroids(centroids)
+        save_centroids(centroids, CENTROIDS_FILE)
     shutil.rmtree(ADAPTERS_DIR / f"{name}_adapter", ignore_errors=True)
     (DATA_DIR / f"{name}.jsonl").unlink(missing_ok=True)
     return dict(deleted=name, domains=sorted(S.router.domains))
@@ -379,12 +403,12 @@ def _run_job(job_id: str) -> None:
     shutil.copyfile(staged, DATA_DIR / f"{name}.jsonl")
     pairs = load_pairs(staged)
     with S.model_lock:
-        centroid = compute_centroid(S.router.embedder, [p["instruction"] for p in pairs])
+        centroid = compute_centroid(S.router.embedder, router_instructions(pairs))
         S.mixer.add_adapter(name, target)
         S.router.add_centroid(name, centroid)
-        centroids = load_centroids() if CENTROIDS_PATH.exists() else {}
+        centroids = read_centroids()
         centroids[name] = centroid
-        save_centroids(centroids)
+        save_centroids(centroids, CENTROIDS_FILE)
     _update(job_id, state="done", finished_at=now(),
             result=dict(adapter=str(target.relative_to(ROOT)), wall_clock_s=info.get("wall_clock_s"),
                         mean_train_loss=info.get("mean_train_loss"), final_logged_loss=info.get("final_logged_loss"),

@@ -6,12 +6,16 @@
     python infer.py --method top1                     # always use only the best-matching adapter
 
 Adapters are discovered from adapters/*_adapter (test_adapter is skipped). Routing uses the domains that
-have both an adapter and a centroid in centroids.pkl.
+have both an adapter and a centroid in centroids.pkl (or --centroids).
+
+Router variants (eval/results/router_ft.md), all off by default:
+    python infer.py --centroids centroids_clean.pkl                        # centroids from cue-stripped instructions
+    python infer.py --embedder router_models/minilm-domain-ft-clean-e1 --centroids <centroids built with it>
 """
 import argparse
 
 from lora_core import (CENTROIDS_PATH, DEFAULT_TEMPERATURE, ROUTING_METHODS, AdapterMixer, Router, answer_query,
-                       discover_adapters, load_centroids)
+                       discover_adapters, load_centroids, load_embedder)
 
 
 def show(ans):
@@ -37,6 +41,8 @@ def main():
                         help="use only the top adapter when its weight is >= this value; negative disables")
     parser.add_argument("--max_new_tokens", type=int, default=256)
     parser.add_argument("--centroids", default=str(CENTROIDS_PATH))
+    parser.add_argument("--embedder", default=None,
+                        help="router embedder (default all-MiniLM-L6-v2); centroids must be built with the same one")
     args = parser.parse_args()
 
     adapters = discover_adapters()
@@ -49,7 +55,8 @@ def main():
         print(f"warning: centroids without an adapter are ignored: {missing_a}")
     print(f"Loading base model + adapters: {', '.join(adapters)}")
     mixer = AdapterMixer(adapters)
-    router = Router(centroids, method=args.method, temperature=args.temperature, lam=args.lam)
+    router = Router(centroids, embedder=load_embedder(model_name=args.embedder), method=args.method,
+                    temperature=args.temperature, lam=args.lam)
     threshold = None if args.fallback_threshold < 0 else args.fallback_threshold
 
     def run(q):

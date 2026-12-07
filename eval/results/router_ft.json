@@ -1,0 +1,2092 @@
+{
+  "meta": {
+    "domains": [
+      "cybersecurity",
+      "finance",
+      "healthcare",
+      "programming"
+    ],
+    "temps": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+    ],
+    "chosen": "clean-centroids",
+    "eligible": [
+      "orig",
+      "clean-centroids",
+      "clean-ft-e1"
+    ],
+    "smoke": false,
+    "n_test": {
+      "ood_single": 32,
+      "ood_mixed": 24,
+      "heldout": 100
+    },
+    "splits_sha256": "e86351580c52b3dda265b66b7f6839a47e101b3d40ed0ee59ea47dd4e2a1a2f8",
+    "centroids_sha256": "0b2bb9d3cba4b7978a72d8f4ff50f4e8c584d24d2a46b2128eaa4fd932b32fb2"
+  },
+  "embedders": {
+    "orig": {
+      "path": null,
+      "clean_centroids": false,
+      "T_star": {
+        "softmax": 0.02,
+        "sparsemax": 0.1
+      },
+      "eligible": true,
+      "val_criterion": {
+        "softmax": {
+          "0.02": 0.1270488804094593,
+          "0.05": 0.12999598386471709,
+          "0.1": 0.19439440868372798,
+          "0.2": 0.3576337785051108,
+          "0.5": 0.5581390597551197,
+          "1.0": 0.629857092424776
+        },
+        "sparsemax": {
+          "0.02": 0.1374055541863552,
+          "0.05": 0.1267954629250333,
+          "0.1": 0.11803155688807711,
+          "0.2": 0.13036229230114796,
+          "0.5": 0.26157585368772973,
+          "1.0": 0.45614832396714206
+        }
+      },
+      "routing_test": {
+        "ood_single_top1": 0.90625,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 0.9583333333333334
+      },
+      "routing_val": {
+        "ood_single_top1": 0.8571428571428571,
+        "heldout_top1": 0.99,
+        "ood_mixed_top1_in_pair": 1.0
+      },
+      "ood_single_top1_per_domain_test": {
+        "cybersecurity": 0.75,
+        "finance": 1.0,
+        "healthcare": 1.0,
+        "programming": 0.875
+      },
+      "ood_single_top1_all60": 0.8833333333333333,
+      "phrasing_bias": {
+        "correct": 37,
+        "n": 42,
+        "per_domain": {
+          "cybersecurity": [
+            10,
+            10
+          ],
+          "finance": [
+            10,
+            10
+          ],
+          "healthcare": [
+            10,
+            10
+          ],
+          "programming": [
+            7,
+            12
+          ]
+        },
+        "misrouted": [
+          {
+            "query": "what is the difference between a stack and a queue",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "what does Big O notation measure",
+            "true": "programming",
+            "top": "cybersecurity"
+          },
+          {
+            "query": "What is a linked list?",
+            "true": "programming",
+            "top": "cybersecurity"
+          },
+          {
+            "query": "What is a pointer?",
+            "true": "programming",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is version control?",
+            "true": "programming",
+            "top": "cybersecurity"
+          }
+        ]
+      },
+      "training": null
+    },
+    "ft-e1": {
+      "path": "router_models/minilm-domain-ft-e1",
+      "clean_centroids": false,
+      "T_star": {
+        "softmax": 0.1,
+        "sparsemax": 0.5
+      },
+      "eligible": false,
+      "val_criterion": {
+        "softmax": {
+          "0.02": 0.15215333073090867,
+          "0.05": 0.1490670977657716,
+          "0.1": 0.14670865172529657,
+          "0.2": 0.16026990258047277,
+          "0.5": 0.3377523608343118,
+          "1.0": 0.5148252050495499
+        },
+        "sparsemax": {
+          "0.02": 0.1533699183520787,
+          "0.05": 0.15196021223879067,
+          "0.1": 0.15134151353334113,
+          "0.2": 0.14744516800767307,
+          "0.5": 0.1443054726237318,
+          "1.0": 0.1657405399696873
+        }
+      },
+      "routing_test": {
+        "ood_single_top1": 0.71875,
+        "heldout_top1": 0.99,
+        "ood_mixed_top1_in_pair": 0.875
+      },
+      "routing_val": {
+        "ood_single_top1": 0.7857142857142857,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 1.0
+      },
+      "ood_single_top1_per_domain_test": {
+        "cybersecurity": 0.25,
+        "finance": 1.0,
+        "healthcare": 1.0,
+        "programming": 0.625
+      },
+      "ood_single_top1_all60": 0.75,
+      "phrasing_bias": {
+        "correct": 25,
+        "n": 42,
+        "per_domain": {
+          "cybersecurity": [
+            4,
+            10
+          ],
+          "finance": [
+            10,
+            10
+          ],
+          "healthcare": [
+            10,
+            10
+          ],
+          "programming": [
+            1,
+            12
+          ]
+        },
+        "misrouted": [
+          {
+            "query": "what is the difference between a stack and a queue",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "what does Big O notation measure",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What is a variable?",
+            "true": "programming",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is an API?",
+            "true": "programming",
+            "top": "cybersecurity"
+          },
+          {
+            "query": "What is a linked list?",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What does a compiler do?",
+            "true": "programming",
+            "top": "cybersecurity"
+          },
+          {
+            "query": "What is object-oriented programming?",
+            "true": "programming",
+            "top": "cybersecurity"
+          },
+          {
+            "query": "What is a for loop?",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What is a pointer?",
+            "true": "programming",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is version control?",
+            "true": "programming",
+            "top": "cybersecurity"
+          },
+          {
+            "query": "What is a function?",
+            "true": "programming",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is a VPN?",
+            "true": "cybersecurity",
+            "top": "finance"
+          },
+          {
+            "query": "What is a botnet?",
+            "true": "cybersecurity",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is encryption?",
+            "true": "cybersecurity",
+            "top": "finance"
+          },
+          {
+            "query": "What is a vulnerability?",
+            "true": "cybersecurity",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is social engineering?",
+            "true": "cybersecurity",
+            "top": "finance"
+          },
+          {
+            "query": "What is a brute-force attack?",
+            "true": "cybersecurity",
+            "top": "healthcare"
+          }
+        ]
+      },
+      "training": {
+        "base_model": "all-MiniLM-L6-v2",
+        "loss": "BatchHardTripletLoss (euclidean, margin 5)",
+        "domains": [
+          "cybersecurity",
+          "finance",
+          "healthcare",
+          "programming"
+        ],
+        "excluded": [],
+        "n_train": 6000,
+        "epochs": 1,
+        "batch_size": 64,
+        "lr": 2e-05,
+        "warmup_steps": 50,
+        "seed": 0,
+        "max_per_domain": null,
+        "train_seconds": 111.3,
+        "steps": 94,
+        "first_logged_loss": 5.098427200317383,
+        "last_logged_loss": 4.227623748779297,
+        "data_sha256": {
+          "cybersecurity": "4bb6e752326a565b47d4695a4878481bb7f26c6734201f81112dccd6101ccda3",
+          "finance": "5374de780afc80c09541fb231877dbca7116617cc868715f2f0a5aa8d82d8f95",
+          "healthcare": "86766effac2e8f71f23cc9a9e59ee250fc0e2f9b8be521ce72a9adb79bb7b47b",
+          "programming": "9cdc127c8c74ecb01efdd4e19910b925e1f2507b5e03681d08562451ee1f10c5"
+        }
+      }
+    },
+    "ft-e3": {
+      "path": "router_models/minilm-domain-ft-e3",
+      "clean_centroids": false,
+      "T_star": {
+        "softmax": 0.2,
+        "sparsemax": 1.0
+      },
+      "eligible": false,
+      "val_criterion": {
+        "softmax": {
+          "0.02": 0.27397741476018383,
+          "0.05": 0.2720744781410097,
+          "0.1": 0.27033003037589143,
+          "0.2": 0.2678647324288139,
+          "0.5": 0.3473511589763321,
+          "1.0": 0.49944645098386253
+        },
+        "sparsemax": {
+          "0.02": 0.27448979591836736,
+          "0.05": 0.27448979591836736,
+          "0.1": 0.27238771075399965,
+          "0.2": 0.2708877329280202,
+          "0.5": 0.2674368812681301,
+          "1.0": 0.25704668271372
+        }
+      },
+      "routing_test": {
+        "ood_single_top1": 0.5,
+        "heldout_top1": 0.98,
+        "ood_mixed_top1_in_pair": 0.6666666666666666
+      },
+      "routing_val": {
+        "ood_single_top1": 0.5,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 0.7142857142857143
+      },
+      "ood_single_top1_per_domain_test": {
+        "cybersecurity": 0.0,
+        "finance": 1.0,
+        "healthcare": 1.0,
+        "programming": 0.0
+      },
+      "ood_single_top1_all60": 0.5,
+      "phrasing_bias": {
+        "correct": 20,
+        "n": 42,
+        "per_domain": {
+          "cybersecurity": [
+            0,
+            10
+          ],
+          "finance": [
+            10,
+            10
+          ],
+          "healthcare": [
+            10,
+            10
+          ],
+          "programming": [
+            0,
+            12
+          ]
+        },
+        "misrouted": [
+          {
+            "query": "what is the difference between a stack and a queue",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "what does Big O notation measure",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What is a variable?",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What is an API?",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What is a linked list?",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What does a compiler do?",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What is object-oriented programming?",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What is a for loop?",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What is the difference between an array and a list?",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What is a pointer?",
+            "true": "programming",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is version control?",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What is a function?",
+            "true": "programming",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is malware?",
+            "true": "cybersecurity",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is a VPN?",
+            "true": "cybersecurity",
+            "top": "finance"
+          },
+          {
+            "query": "What is a botnet?",
+            "true": "cybersecurity",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is encryption?",
+            "true": "cybersecurity",
+            "top": "finance"
+          },
+          {
+            "query": "What is a vulnerability?",
+            "true": "cybersecurity",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is social engineering?",
+            "true": "cybersecurity",
+            "top": "finance"
+          },
+          {
+            "query": "What is a brute-force attack?",
+            "true": "cybersecurity",
+            "top": "finance"
+          },
+          {
+            "query": "What is a security patch?",
+            "true": "cybersecurity",
+            "top": "finance"
+          },
+          {
+            "query": "What is a password manager?",
+            "true": "cybersecurity",
+            "top": "finance"
+          },
+          {
+            "query": "What is spyware?",
+            "true": "cybersecurity",
+            "top": "finance"
+          }
+        ]
+      },
+      "training": {
+        "base_model": "all-MiniLM-L6-v2",
+        "loss": "BatchHardTripletLoss (euclidean, margin 5)",
+        "domains": [
+          "cybersecurity",
+          "finance",
+          "healthcare",
+          "programming"
+        ],
+        "excluded": [],
+        "n_train": 6000,
+        "epochs": 3,
+        "batch_size": 64,
+        "lr": 2e-05,
+        "warmup_steps": 50,
+        "seed": 0,
+        "max_per_domain": null,
+        "train_seconds": 327.4,
+        "steps": 282,
+        "first_logged_loss": 5.098426055908203,
+        "last_logged_loss": 3.543849563598633,
+        "data_sha256": {
+          "cybersecurity": "4bb6e752326a565b47d4695a4878481bb7f26c6734201f81112dccd6101ccda3",
+          "finance": "5374de780afc80c09541fb231877dbca7116617cc868715f2f0a5aa8d82d8f95",
+          "healthcare": "86766effac2e8f71f23cc9a9e59ee250fc0e2f9b8be521ce72a9adb79bb7b47b",
+          "programming": "9cdc127c8c74ecb01efdd4e19910b925e1f2507b5e03681d08562451ee1f10c5"
+        }
+      }
+    },
+    "clean-centroids": {
+      "path": null,
+      "clean_centroids": true,
+      "T_star": {
+        "softmax": 0.02,
+        "sparsemax": 0.1
+      },
+      "eligible": true,
+      "val_criterion": {
+        "softmax": {
+          "0.02": 0.12034125356653327,
+          "0.05": 0.12668524045689472,
+          "0.1": 0.20120007501583217,
+          "0.2": 0.3715977996507246,
+          "0.5": 0.5650702177763044,
+          "1.0": 0.6330497397569419
+        },
+        "sparsemax": {
+          "0.02": 0.12685748119947707,
+          "0.05": 0.12038937001106186,
+          "0.1": 0.1131695023036906,
+          "0.2": 0.12207649721269706,
+          "0.5": 0.2749123793734097,
+          "1.0": 0.4666114120403413
+        }
+      },
+      "routing_test": {
+        "ood_single_top1": 0.9375,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 0.9583333333333334
+      },
+      "routing_val": {
+        "ood_single_top1": 0.8928571428571429,
+        "heldout_top1": 0.99,
+        "ood_mixed_top1_in_pair": 1.0
+      },
+      "ood_single_top1_per_domain_test": {
+        "cybersecurity": 0.75,
+        "finance": 1.0,
+        "healthcare": 1.0,
+        "programming": 1.0
+      },
+      "ood_single_top1_all60": 0.9166666666666666,
+      "phrasing_bias": {
+        "correct": 39,
+        "n": 42,
+        "per_domain": {
+          "cybersecurity": [
+            9,
+            10
+          ],
+          "finance": [
+            10,
+            10
+          ],
+          "healthcare": [
+            10,
+            10
+          ],
+          "programming": [
+            10,
+            12
+          ]
+        },
+        "misrouted": [
+          {
+            "query": "what does Big O notation measure",
+            "true": "programming",
+            "top": "cybersecurity"
+          },
+          {
+            "query": "What is version control?",
+            "true": "programming",
+            "top": "cybersecurity"
+          },
+          {
+            "query": "What is a password manager?",
+            "true": "cybersecurity",
+            "top": "programming"
+          }
+        ]
+      },
+      "training": null
+    },
+    "clean-ft-e1": {
+      "path": "router_models/minilm-domain-ft-clean-e1",
+      "clean_centroids": true,
+      "T_star": {
+        "softmax": 0.1,
+        "sparsemax": 0.5
+      },
+      "eligible": true,
+      "val_criterion": {
+        "softmax": {
+          "0.02": 0.1271341910252123,
+          "0.05": 0.1234974206163879,
+          "0.1": 0.12135078011488382,
+          "0.2": 0.14520726045995136,
+          "0.5": 0.35111257369671656,
+          "1.0": 0.5238364084370173
+        },
+        "sparsemax": {
+          "0.02": 0.12861065383236503,
+          "0.05": 0.12872927010041096,
+          "0.1": 0.1253131696499692,
+          "0.2": 0.12160070780728202,
+          "0.5": 0.11406171779901035,
+          "1.0": 0.17165665134170974
+        }
+      },
+      "routing_test": {
+        "ood_single_top1": 0.8125,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 0.9583333333333334
+      },
+      "routing_val": {
+        "ood_single_top1": 0.8571428571428571,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 1.0
+      },
+      "ood_single_top1_per_domain_test": {
+        "cybersecurity": 0.75,
+        "finance": 1.0,
+        "healthcare": 1.0,
+        "programming": 0.5
+      },
+      "ood_single_top1_all60": 0.8333333333333334,
+      "phrasing_bias": {
+        "correct": 32,
+        "n": 42,
+        "per_domain": {
+          "cybersecurity": [
+            8,
+            10
+          ],
+          "finance": [
+            10,
+            10
+          ],
+          "healthcare": [
+            10,
+            10
+          ],
+          "programming": [
+            4,
+            12
+          ]
+        },
+        "misrouted": [
+          {
+            "query": "what does Big O notation measure",
+            "true": "programming",
+            "top": "finance"
+          },
+          {
+            "query": "What is a variable?",
+            "true": "programming",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is a linked list?",
+            "true": "programming",
+            "top": "cybersecurity"
+          },
+          {
+            "query": "What does a compiler do?",
+            "true": "programming",
+            "top": "cybersecurity"
+          },
+          {
+            "query": "What is a for loop?",
+            "true": "programming",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is a pointer?",
+            "true": "programming",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is version control?",
+            "true": "programming",
+            "top": "cybersecurity"
+          },
+          {
+            "query": "What is a function?",
+            "true": "programming",
+            "top": "healthcare"
+          },
+          {
+            "query": "What is a VPN?",
+            "true": "cybersecurity",
+            "top": "finance"
+          },
+          {
+            "query": "What is a vulnerability?",
+            "true": "cybersecurity",
+            "top": "healthcare"
+          }
+        ]
+      },
+      "training": {
+        "base_model": "all-MiniLM-L6-v2",
+        "loss": "BatchHardTripletLoss (euclidean, margin 5)",
+        "domains": [
+          "cybersecurity",
+          "finance",
+          "healthcare",
+          "programming"
+        ],
+        "excluded": [],
+        "clean_instructions": true,
+        "n_train": 6000,
+        "epochs": 1,
+        "batch_size": 64,
+        "lr": 2e-05,
+        "warmup_steps": 50,
+        "seed": 0,
+        "max_per_domain": null,
+        "train_seconds": 16.7,
+        "steps": 94,
+        "first_logged_loss": 5.113526153564453,
+        "last_logged_loss": 4.412255096435547,
+        "data_sha256": {
+          "cybersecurity": "4bb6e752326a565b47d4695a4878481bb7f26c6734201f81112dccd6101ccda3",
+          "finance": "5374de780afc80c09541fb231877dbca7116617cc868715f2f0a5aa8d82d8f95",
+          "healthcare": "86766effac2e8f71f23cc9a9e59ee250fc0e2f9b8be521ce72a9adb79bb7b47b",
+          "programming": "9cdc127c8c74ecb01efdd4e19910b925e1f2507b5e03681d08562451ee1f10c5"
+        }
+      }
+    }
+  },
+  "configs": {
+    "R1 orig T=0.1": {
+      "embedder": "orig",
+      "method": "softmax",
+      "temperature": 0.1,
+      "routing_test": {
+        "ood_single_top1": 0.90625,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 0.9583333333333334,
+        "tv_ood_mixed": 0.282237158889251,
+        "active_ood_mixed": 4.0,
+        "tv_ood_single": 0.28990223695092515,
+        "active_ood_single": 4.0,
+        "tv_heldout": 0.08364059057957161,
+        "active_heldout": 4.0
+      },
+      "loss_test": {
+        "heldout": {
+          "mean": 1.8307634837944995,
+          "ci95": [
+            1.6165445280245478,
+            2.056552780649069
+          ],
+          "n": 100
+        },
+        "ood_single": {
+          "mean": 2.0756445376454744,
+          "ci95": [
+            1.885597980349276,
+            2.2793328443490717
+          ],
+          "n": 32
+        },
+        "ood_mixed": {
+          "mean": 2.3142145483767798,
+          "ci95": [
+            2.0115775570789522,
+            2.6232167848161434
+          ],
+          "n": 24
+        },
+        "ood_all": {
+          "mean": 2.177888827958891,
+          "ci95": [
+            2.0035736680950906,
+            2.353757895897167
+          ],
+          "n": 56
+        }
+      }
+    },
+    "R1 orig T*=0.02": {
+      "embedder": "orig",
+      "method": "softmax",
+      "temperature": 0.02,
+      "routing_test": {
+        "ood_single_top1": 0.90625,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 0.9583333333333334,
+        "tv_ood_mixed": 0.38625316668623727,
+        "active_ood_mixed": 4.0,
+        "tv_ood_single": 0.12713976289596873,
+        "active_ood_single": 4.0,
+        "tv_heldout": 0.003113177693874197,
+        "active_heldout": 4.0
+      },
+      "loss_test": {
+        "heldout": {
+          "mean": 1.8258661474704834,
+          "ci95": [
+            1.612188890379648,
+            2.0512237621606664
+          ],
+          "n": 100
+        },
+        "ood_single": {
+          "mean": 2.1264355898605753,
+          "ci95": [
+            1.926817855680781,
+            2.3379662328581126
+          ],
+          "n": 32
+        },
+        "ood_mixed": {
+          "mean": 2.367703453250428,
+          "ci95": [
+            2.0635634992614458,
+            2.6800775893501854
+          ],
+          "n": 24
+        },
+        "ood_all": {
+          "mean": 2.229836102741941,
+          "ci95": [
+            2.0504425566186546,
+            2.410595295988679
+          ],
+          "n": 56
+        }
+      }
+    },
+    "R1 ft-e1 T*=0.1": {
+      "embedder": "ft-e1",
+      "method": "softmax",
+      "temperature": 0.1,
+      "routing_test": {
+        "ood_single_top1": 0.71875,
+        "heldout_top1": 0.99,
+        "ood_mixed_top1_in_pair": 0.875,
+        "tv_ood_mixed": 0.347987004336798,
+        "active_ood_mixed": 4.0,
+        "tv_ood_single": 0.3098124350992929,
+        "active_ood_single": 4.0,
+        "tv_heldout": 0.0070627153527753565,
+        "active_heldout": 4.0
+      },
+      "loss_test": {
+        "heldout": {
+          "mean": 1.8257152749375516,
+          "ci95": [
+            1.6120060421666276,
+            2.051015219686744
+          ],
+          "n": 100
+        },
+        "ood_single": {
+          "mean": 2.084183652481079,
+          "ci95": [
+            1.8947892631405405,
+            2.2917414641076257
+          ],
+          "n": 32
+        },
+        "ood_mixed": {
+          "mean": 2.3382525673399424,
+          "ci95": [
+            2.037976512880444,
+            2.650922981893707
+          ],
+          "n": 24
+        },
+        "ood_all": {
+          "mean": 2.193070330277735,
+          "ci95": [
+            2.0190247493620936,
+            2.37110160685313
+          ],
+          "n": 56
+        }
+      }
+    },
+    "R1 ft-e3 T*=0.2": {
+      "embedder": "ft-e3",
+      "method": "softmax",
+      "temperature": 0.2,
+      "routing_test": {
+        "ood_single_top1": 0.5,
+        "heldout_top1": 0.98,
+        "ood_mixed_top1_in_pair": 0.6666666666666666,
+        "tv_ood_mixed": 0.6802858669899852,
+        "active_ood_mixed": 4.0,
+        "tv_ood_single": 0.4936631568353035,
+        "active_ood_single": 4.0,
+        "tv_heldout": 0.021622719037877026,
+        "active_heldout": 4.0
+      },
+      "loss_test": {
+        "heldout": {
+          "mean": 1.8270009937668785,
+          "ci95": [
+            1.61285561362818,
+            2.0522621575612
+          ],
+          "n": 100
+        },
+        "ood_single": {
+          "mean": 2.098034897097878,
+          "ci95": [
+            1.896404603642014,
+            2.3133159956376934
+          ],
+          "n": 32
+        },
+        "ood_mixed": {
+          "mean": 2.342095818897427,
+          "ci95": [
+            2.037825202349245,
+            2.652845997924312
+          ],
+          "n": 24
+        },
+        "ood_all": {
+          "mean": 2.202632435011971,
+          "ci95": [
+            2.0235125268340455,
+            2.3847145452588236
+          ],
+          "n": 56
+        }
+      }
+    },
+    "R1 clean-centroids T*=0.02": {
+      "embedder": "clean-centroids",
+      "method": "softmax",
+      "temperature": 0.02,
+      "routing_test": {
+        "ood_single_top1": 0.9375,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 0.9583333333333334,
+        "tv_ood_mixed": 0.39787276604504,
+        "active_ood_mixed": 4.0,
+        "tv_ood_single": 0.09199054381711774,
+        "active_ood_single": 4.0,
+        "tv_heldout": 0.0038845939438504557,
+        "active_heldout": 4.0
+      },
+      "loss_test": {
+        "heldout": {
+          "mean": 1.8257981840217061,
+          "ci95": [
+            1.6121906919638846,
+            2.051184317541086
+          ],
+          "n": 100
+        },
+        "ood_single": {
+          "mean": 2.1294890732531533,
+          "ci95": [
+            1.9304674712124343,
+            2.3405903222655455
+          ],
+          "n": 32
+        },
+        "ood_mixed": {
+          "mean": 2.370132215132171,
+          "ci95": [
+            2.068879207663476,
+            2.6794532214950366
+          ],
+          "n": 24
+        },
+        "ood_all": {
+          "mean": 2.2326218483441607,
+          "ci95": [
+            2.0536314978255334,
+            2.413020614038529
+          ],
+          "n": 56
+        }
+      }
+    },
+    "R1 clean-ft-e1 T*=0.1": {
+      "embedder": "clean-ft-e1",
+      "method": "softmax",
+      "temperature": 0.1,
+      "routing_test": {
+        "ood_single_top1": 0.8125,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 0.9583333333333334,
+        "tv_ood_mixed": 0.34641452775802345,
+        "active_ood_mixed": 4.0,
+        "tv_ood_single": 0.19720429744544193,
+        "active_ood_single": 4.0,
+        "tv_heldout": 0.007068234944336519,
+        "active_heldout": 4.0
+      },
+      "loss_test": {
+        "heldout": {
+          "mean": 1.8259870282568655,
+          "ci95": [
+            1.612213102263618,
+            2.051439317021325
+          ],
+          "n": 100
+        },
+        "ood_single": {
+          "mean": 2.106405015467577,
+          "ci95": [
+            1.9117545717798388,
+            2.3145959956301922
+          ],
+          "n": 32
+        },
+        "ood_mixed": {
+          "mean": 2.3491162517571404,
+          "ci95": [
+            2.047834313737973,
+            2.6592822441528807
+          ],
+          "n": 24
+        },
+        "ood_all": {
+          "mean": 2.210424116734533,
+          "ci95": [
+            2.0336941160184883,
+            2.3886731361582125
+          ],
+          "n": 56
+        }
+      }
+    },
+    "R2 orig T=0.1": {
+      "embedder": "orig",
+      "method": "sparsemax",
+      "temperature": 0.1,
+      "routing_test": {
+        "ood_single_top1": 0.90625,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 0.9583333333333334,
+        "tv_ood_mixed": 0.3481869660435068,
+        "active_ood_mixed": 1.5833333333333333,
+        "tv_ood_single": 0.13527928277995035,
+        "active_ood_single": 1.3125,
+        "tv_heldout": 0.005299725689014796,
+        "active_heldout": 1.03
+      },
+      "loss_test": {
+        "heldout": {
+          "mean": 1.8256302110861375,
+          "ci95": [
+            1.6120225987543848,
+            2.0509465839061263
+          ],
+          "n": 100
+        },
+        "ood_single": {
+          "mean": 2.1238262687733522,
+          "ci95": [
+            1.9251267356410284,
+            2.335394383539397
+          ],
+          "n": 32
+        },
+        "ood_mixed": {
+          "mean": 2.3542962245331913,
+          "ci95": [
+            2.047256635141492,
+            2.666724241276528
+          ],
+          "n": 24
+        },
+        "ood_all": {
+          "mean": 2.2225991069561406,
+          "ci95": [
+            2.0429861418703483,
+            2.4037765569703713
+          ],
+          "n": 56
+        }
+      }
+    },
+    "R2 ft-e1 T*=0.5": {
+      "embedder": "ft-e1",
+      "method": "sparsemax",
+      "temperature": 0.5,
+      "routing_test": {
+        "ood_single_top1": 0.71875,
+        "heldout_top1": 0.99,
+        "ood_mixed_top1_in_pair": 0.875,
+        "tv_ood_mixed": 0.28968520695141003,
+        "active_ood_mixed": 1.9583333333333333,
+        "tv_ood_single": 0.3151463458472451,
+        "active_ood_single": 1.875,
+        "tv_heldout": 0.007253454538940207,
+        "active_heldout": 1.05
+      },
+      "loss_test": {
+        "heldout": {
+          "mean": 1.8256343376764934,
+          "ci95": [
+            1.6119579064035952,
+            2.050951540819639
+          ],
+          "n": 100
+        },
+        "ood_single": {
+          "mean": 2.0743231230475128,
+          "ci95": [
+            1.8885567188388495,
+            2.2760006735053975
+          ],
+          "n": 32
+        },
+        "ood_mixed": {
+          "mean": 2.3241230145658816,
+          "ci95": [
+            2.0217971942178776,
+            2.6352672617297377
+          ],
+          "n": 24
+        },
+        "ood_all": {
+          "mean": 2.181380219412528,
+          "ci95": [
+            2.008727542818086,
+            2.3574894911397815
+          ],
+          "n": 56
+        }
+      }
+    },
+    "R2 ft-e3 T*=1": {
+      "embedder": "ft-e3",
+      "method": "sparsemax",
+      "temperature": 1.0,
+      "routing_test": {
+        "ood_single_top1": 0.5,
+        "heldout_top1": 0.98,
+        "ood_mixed_top1_in_pair": 0.6666666666666666,
+        "tv_ood_mixed": 0.6611422548027097,
+        "active_ood_mixed": 1.3333333333333333,
+        "tv_ood_single": 0.48366739376858126,
+        "active_ood_single": 1.15625,
+        "tv_heldout": 0.01624348985397039,
+        "active_heldout": 1.01
+      },
+      "loss_test": {
+        "heldout": {
+          "mean": 1.826657218185922,
+          "ci95": [
+            1.6126521978842918,
+            2.0519725081223834
+          ],
+          "n": 100
+        },
+        "ood_single": {
+          "mean": 2.096149573764102,
+          "ci95": [
+            1.8940988849393634,
+            2.311794994895641
+          ],
+          "n": 32
+        },
+        "ood_mixed": {
+          "mean": 2.339269569224028,
+          "ci95": [
+            2.036522262140971,
+            2.649587205506728
+          ],
+          "n": 24
+        },
+        "ood_all": {
+          "mean": 2.200343857532642,
+          "ci95": [
+            2.0208074708007087,
+            2.382978196461499
+          ],
+          "n": 56
+        }
+      }
+    },
+    "R2 clean-centroids T*=0.1": {
+      "embedder": "clean-centroids",
+      "method": "sparsemax",
+      "temperature": 0.1,
+      "routing_test": {
+        "ood_single_top1": 0.9375,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 0.9583333333333334,
+        "tv_ood_mixed": 0.3567153222578501,
+        "active_ood_mixed": 1.5833333333333333,
+        "tv_ood_single": 0.11095643602711117,
+        "active_ood_single": 1.34375,
+        "tv_heldout": 0.0077970386964922,
+        "active_heldout": 1.03
+      },
+      "loss_test": {
+        "heldout": {
+          "mean": 1.8256775705237243,
+          "ci95": [
+            1.6120283865678842,
+            2.050994903645022
+          ],
+          "n": 100
+        },
+        "ood_single": {
+          "mean": 2.126715005736669,
+          "ci95": [
+            1.9276048506208618,
+            2.3385856845842614
+          ],
+          "n": 32
+        },
+        "ood_mixed": {
+          "mean": 2.357991500227812,
+          "ci95": [
+            2.0547808313402323,
+            2.668136877119384
+          ],
+          "n": 24
+        },
+        "ood_all": {
+          "mean": 2.2258335033757306,
+          "ci95": [
+            2.0468255562530464,
+            2.4063752015812168
+          ],
+          "n": 56
+        }
+      }
+    },
+    "R2 clean-ft-e1 T*=0.5": {
+      "embedder": "clean-ft-e1",
+      "method": "sparsemax",
+      "temperature": 0.5,
+      "routing_test": {
+        "ood_single_top1": 0.8125,
+        "heldout_top1": 1.0,
+        "ood_mixed_top1_in_pair": 0.9583333333333334,
+        "tv_ood_mixed": 0.26971689081770706,
+        "active_ood_mixed": 1.9166666666666667,
+        "tv_ood_single": 0.2273564357038354,
+        "active_ood_single": 1.84375,
+        "tv_heldout": 0.011176012258385755,
+        "active_heldout": 1.06
+      },
+      "loss_test": {
+        "heldout": {
+          "mean": 1.8259329045206365,
+          "ci95": [
+            1.6121290341058399,
+            2.0512733678371164
+          ],
+          "n": 100
+        },
+        "ood_single": {
+          "mean": 2.087878118483512,
+          "ci95": [
+            1.8977135214347818,
+            2.290779579969301
+          ],
+          "n": 32
+        },
+        "ood_mixed": {
+          "mean": 2.332025244094177,
+          "ci95": [
+            2.0310633008335865,
+            2.6421409771963855
+          ],
+          "n": 24
+        },
+        "ood_all": {
+          "mean": 2.1925126008880826,
+          "ci95": [
+            2.0185296107654653,
+            2.3685943735772153
+          ],
+          "n": 56
+        }
+      }
+    }
+  },
+  "loss_comparisons_test": {
+    "R1 orig T*=0.02 - R1 orig T=0.1": {
+      "heldout": {
+        "mean_diff": -0.004897336324016036,
+        "ci95": [
+          -0.008024881890813322,
+          -0.0023797804137762617
+        ],
+        "p_ge_0": 0.0,
+        "n": 100,
+        "significant": true
+      },
+      "ood_single": {
+        "mean_diff": 0.05079105221510089,
+        "ci95": [
+          0.03142027954557483,
+          0.07204752693081382
+        ],
+        "p_ge_0": 1.0,
+        "n": 32,
+        "significant": true
+      },
+      "ood_mixed": {
+        "mean_diff": 0.05348890487364804,
+        "ci95": [
+          0.03663202932563879,
+          0.07292288013877793
+        ],
+        "p_ge_0": 1.0,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": 0.05194727478304967,
+        "ci95": [
+          0.038533399315239775,
+          0.06653538949357618
+        ],
+        "p_ge_0": 1.0,
+        "n": 56,
+        "significant": true
+      }
+    },
+    "R1 ft-e1 T*=0.1 - R1 orig T=0.1": {
+      "heldout": {
+        "mean_diff": -0.00504820885694764,
+        "ci95": [
+          -0.00810783531143997,
+          -0.002593422276757351
+        ],
+        "p_ge_0": 0.0,
+        "n": 100,
+        "significant": true
+      },
+      "ood_single": {
+        "mean_diff": 0.008539114835604229,
+        "ci95": [
+          -0.02319280029554674,
+          0.04023313866294953
+        ],
+        "p_ge_0": 0.6986,
+        "n": 32,
+        "significant": false
+      },
+      "ood_mixed": {
+        "mean_diff": 0.02403801896316295,
+        "ci95": [
+          0.0020742344507906517,
+          0.045062775432739684
+        ],
+        "p_ge_0": 0.9841,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": 0.015181502318843682,
+        "ci95": [
+          -0.005051372894175189,
+          0.036241166358736455
+        ],
+        "p_ge_0": 0.9301,
+        "n": 56,
+        "significant": false
+      }
+    },
+    "R1 ft-e3 T*=0.2 - R1 orig T=0.1": {
+      "heldout": {
+        "mean_diff": -0.0037624900276207562,
+        "ci95": [
+          -0.007332836673689168,
+          -0.0004089014453952576
+        ],
+        "p_ge_0": 0.0147,
+        "n": 100,
+        "significant": true
+      },
+      "ood_single": {
+        "mean_diff": 0.022390359452403658,
+        "ci95": [
+          -0.008343361466498988,
+          0.05827022377363315
+        ],
+        "p_ge_0": 0.9129,
+        "n": 32,
+        "significant": false
+      },
+      "ood_mixed": {
+        "mean_diff": 0.027881270520647188,
+        "ci95": [
+          -0.004844400770632168,
+          0.05713444965532798
+        ],
+        "p_ge_0": 0.9558,
+        "n": 24,
+        "significant": false
+      },
+      "ood_all": {
+        "mean_diff": 0.024743607053079455,
+        "ci95": [
+          0.0029345467578252484,
+          0.04884267536976673
+        ],
+        "p_ge_0": 0.9877,
+        "n": 56,
+        "significant": true
+      }
+    },
+    "R1 clean-centroids T*=0.02 - R1 orig T=0.1": {
+      "heldout": {
+        "mean_diff": -0.004965299772793181,
+        "ci95": [
+          -0.00812993216824989,
+          -0.002412476261101281
+        ],
+        "p_ge_0": 0.0,
+        "n": 100,
+        "significant": true
+      },
+      "ood_single": {
+        "mean_diff": 0.053844535607678976,
+        "ci95": [
+          0.03386326588689759,
+          0.07578082774868355
+        ],
+        "p_ge_0": 1.0,
+        "n": 32,
+        "significant": true
+      },
+      "ood_mixed": {
+        "mean_diff": 0.055917666755391386,
+        "ci95": [
+          0.0376875138680302,
+          0.07664466637052955
+        ],
+        "p_ge_0": 1.0,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": 0.05473302038527001,
+        "ci95": [
+          0.04078014041613427,
+          0.07003256290763893
+        ],
+        "p_ge_0": 1.0,
+        "n": 56,
+        "significant": true
+      }
+    },
+    "R1 clean-ft-e1 T*=0.1 - R1 orig T=0.1": {
+      "heldout": {
+        "mean_diff": -0.0047764555376340785,
+        "ci95": [
+          -0.007828673919989464,
+          -0.0023166380591368636
+        ],
+        "p_ge_0": 0.0,
+        "n": 100,
+        "significant": true
+      },
+      "ood_single": {
+        "mean_diff": 0.030760477822102446,
+        "ci95": [
+          0.017399321778867077,
+          0.04668320839982143
+        ],
+        "p_ge_0": 1.0,
+        "n": 32,
+        "significant": true
+      },
+      "ood_mixed": {
+        "mean_diff": 0.03490170338036111,
+        "ci95": [
+          0.016987979148031365,
+          0.05552877348519596
+        ],
+        "p_ge_0": 1.0,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": 0.03253528877564187,
+        "ci95": [
+          0.021242692537156247,
+          0.044946682089078496
+        ],
+        "p_ge_0": 1.0,
+        "n": 56,
+        "significant": true
+      }
+    },
+    "R1 orig T=0.1 - B3": {
+      "heldout": {
+        "mean_diff": -0.22235423006141147,
+        "ci95": [
+          -0.28190490186579753,
+          -0.16957532491470076
+        ],
+        "p_ge_0": 0.0,
+        "n": 100,
+        "significant": true
+      },
+      "ood_single": {
+        "mean_diff": 0.04558573765279262,
+        "ci95": [
+          0.020134119282484226,
+          0.07303213492448937
+        ],
+        "p_ge_0": 0.9999,
+        "n": 32,
+        "significant": true
+      },
+      "ood_mixed": {
+        "mean_diff": 0.03577642032219502,
+        "ci95": [
+          0.005507856216513406,
+          0.06611419389770029
+        ],
+        "p_ge_0": 0.9892,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": 0.04138174451110793,
+        "ci95": [
+          0.02149391221686138,
+          0.06148522257608601
+        ],
+        "p_ge_0": 0.9998,
+        "n": 56,
+        "significant": true
+      }
+    },
+    "R1 clean-centroids T*=0.02 - B3": {
+      "heldout": {
+        "mean_diff": -0.22731952983420467,
+        "ci95": [
+          -0.28720028936395536,
+          -0.17392312143708888
+        ],
+        "p_ge_0": 0.0,
+        "n": 100,
+        "significant": true
+      },
+      "ood_single": {
+        "mean_diff": 0.09943027326047159,
+        "ci95": [
+          0.06337313632608424,
+          0.1374467128362351
+        ],
+        "p_ge_0": 1.0,
+        "n": 32,
+        "significant": true
+      },
+      "ood_mixed": {
+        "mean_diff": 0.0916940870775864,
+        "ci95": [
+          0.051287814251263705,
+          0.13313303641042548
+        ],
+        "p_ge_0": 1.0,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": 0.09611476489637794,
+        "ci95": [
+          0.06919777201780122,
+          0.12405737164731018
+        ],
+        "p_ge_0": 1.0,
+        "n": 56,
+        "significant": true
+      }
+    },
+    "R1 clean-centroids T*=0.02 - B2": {
+      "heldout": {
+        "mean_diff": -0.00035481742517947003,
+        "ci95": [
+          -0.0012029430309155906,
+          0.00010332462501020044
+        ],
+        "p_ge_0": 0.3456,
+        "n": 100,
+        "significant": false
+      },
+      "ood_single": {
+        "mean_diff": -0.01604443834752353,
+        "ci95": [
+          -0.03214307318506204,
+          -0.003014101838683798
+        ],
+        "p_ge_0": 0.0,
+        "n": 32,
+        "significant": true
+      },
+      "ood_mixed": {
+        "mean_diff": 0.04532165291692845,
+        "ci95": [
+          0.017095114503742966,
+          0.07528716291052387
+        ],
+        "p_ge_0": 0.9993,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": 0.01025531505152732,
+        "ci95": [
+          -0.006103307258902046,
+          0.027895779537745784
+        ],
+        "p_ge_0": 0.8867,
+        "n": 56,
+        "significant": false
+      }
+    },
+    "R2 ft-e1 T*=0.5 - R2 orig T=0.1": {
+      "heldout": {
+        "mean_diff": 4.126590355910675e-06,
+        "ci95": [
+          -0.00018078150955076836,
+          0.00017344466565696325
+        ],
+        "p_ge_0": 0.5547,
+        "n": 100,
+        "significant": false
+      },
+      "ood_single": {
+        "mean_diff": -0.04950314572583908,
+        "ci95": [
+          -0.09142390818800021,
+          -0.009899012278326586
+        ],
+        "p_ge_0": 0.0071,
+        "n": 32,
+        "significant": true
+      },
+      "ood_mixed": {
+        "mean_diff": -0.03017320996730984,
+        "ci95": [
+          -0.05794504099063668,
+          -0.008501328822949626
+        ],
+        "p_ge_0": 0.0004,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": -0.04121888754361226,
+        "ci95": [
+          -0.0673726996767722,
+          -0.0162162225605457
+        ],
+        "p_ge_0": 0.0004,
+        "n": 56,
+        "significant": true
+      }
+    },
+    "R2 ft-e3 T*=1 - R2 orig T=0.1": {
+      "heldout": {
+        "mean_diff": 0.0010270070997845848,
+        "ci95": [
+          -1.8899851831903903e-05,
+          0.0028290148939535387
+        ],
+        "p_ge_0": 0.911,
+        "n": 100,
+        "significant": false
+      },
+      "ood_single": {
+        "mean_diff": -0.027676695009250126,
+        "ci95": [
+          -0.06674690545780051,
+          0.013576346205875072
+        ],
+        "p_ge_0": 0.0883,
+        "n": 32,
+        "significant": false
+      },
+      "ood_mixed": {
+        "mean_diff": -0.015026655309163426,
+        "ci95": [
+          -0.051888260212613314,
+          0.018269888704612842
+        ],
+        "p_ge_0": 0.2016,
+        "n": 24,
+        "significant": false
+      },
+      "ood_all": {
+        "mean_diff": -0.022255249423498682,
+        "ci95": [
+          -0.049103347531921894,
+          0.006001410735077745
+        ],
+        "p_ge_0": 0.0615,
+        "n": 56,
+        "significant": false
+      }
+    },
+    "R2 clean-centroids T*=0.1 - R2 orig T=0.1": {
+      "heldout": {
+        "mean_diff": 4.735943758697569e-05,
+        "ci95": [
+          0.0,
+          0.00013313092752340606
+        ],
+        "p_ge_0": 1.0,
+        "n": 100,
+        "significant": false
+      },
+      "ood_single": {
+        "mean_diff": 0.0028887369633169013,
+        "ci95": [
+          -0.0004660201513142145,
+          0.0069001869874303215
+        ],
+        "p_ge_0": 0.9487,
+        "n": 32,
+        "significant": false
+      },
+      "ood_mixed": {
+        "mean_diff": 0.0036952756946204055,
+        "ci95": [
+          -0.0022782594352319715,
+          0.011427400562288229
+        ],
+        "p_ge_0": 0.8505,
+        "n": 24,
+        "significant": false
+      },
+      "ood_all": {
+        "mean_diff": 0.0032343964195898317,
+        "ci95": [
+          -7.967799642525427e-05,
+          0.007233755720457579
+        ],
+        "p_ge_0": 0.9708,
+        "n": 56,
+        "significant": false
+      }
+    },
+    "R2 clean-ft-e1 T*=0.5 - R2 orig T=0.1": {
+      "heldout": {
+        "mean_diff": 0.00030269343449906616,
+        "ci95": [
+          3.1759854020743107e-05,
+          0.0007631062183698801
+        ],
+        "p_ge_0": 1.0,
+        "n": 100,
+        "significant": true
+      },
+      "ood_single": {
+        "mean_diff": -0.03594815028983992,
+        "ci95": [
+          -0.0569808788485581,
+          -0.017171800977438773
+        ],
+        "p_ge_0": 0.0001,
+        "n": 32,
+        "significant": true
+      },
+      "ood_mixed": {
+        "mean_diff": -0.022270980439014543,
+        "ci95": [
+          -0.046755201645413816,
+          -0.00277322039385981
+        ],
+        "p_ge_0": 0.0107,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": -0.030086506068057618,
+        "ci95": [
+          -0.04608293570639945,
+          -0.015687911940774672
+        ],
+        "p_ge_0": 0.0,
+        "n": 56,
+        "significant": true
+      }
+    },
+    "R2 orig T=0.1 - B3": {
+      "heldout": {
+        "mean_diff": -0.22748750276977364,
+        "ci95": [
+          -0.2873475895678336,
+          -0.17406436146820875
+        ],
+        "p_ge_0": 0.0,
+        "n": 100,
+        "significant": true
+      },
+      "ood_single": {
+        "mean_diff": 0.09376746878066994,
+        "ci95": [
+          0.0583036754765058,
+          0.1320181441197667
+        ],
+        "p_ge_0": 1.0,
+        "n": 32,
+        "significant": true
+      },
+      "ood_mixed": {
+        "mean_diff": 0.07585809647860706,
+        "ci95": [
+          0.0349776685488431,
+          0.11895040301377464
+        ],
+        "p_ge_0": 1.0,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": 0.08609202350835728,
+        "ci95": [
+          0.05907074640761163,
+          0.11446318002746032
+        ],
+        "p_ge_0": 1.0,
+        "n": 56,
+        "significant": true
+      }
+    },
+    "R2 clean-centroids T*=0.1 - B3": {
+      "heldout": {
+        "mean_diff": -0.22744014333218668,
+        "ci95": [
+          -0.28734288274344777,
+          -0.1739862449675236
+        ],
+        "p_ge_0": 0.0,
+        "n": 100,
+        "significant": true
+      },
+      "ood_single": {
+        "mean_diff": 0.09665620574398684,
+        "ci95": [
+          0.060690413819539706,
+          0.13483028556004725
+        ],
+        "p_ge_0": 1.0,
+        "n": 32,
+        "significant": true
+      },
+      "ood_mixed": {
+        "mean_diff": 0.07955337217322746,
+        "ci95": [
+          0.038729206031857095,
+          0.1227251249448006
+        ],
+        "p_ge_0": 1.0,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": 0.0893264199279471,
+        "ci95": [
+          0.06200096579904919,
+          0.11784843193926664
+        ],
+        "p_ge_0": 1.0,
+        "n": 56,
+        "significant": true
+      }
+    },
+    "R2 clean-centroids T*=0.1 - B2": {
+      "heldout": {
+        "mean_diff": -0.00047543092316143954,
+        "ci95": [
+          -0.0015620432604079304,
+          0.00010407012624523482
+        ],
+        "p_ge_0": 0.3714,
+        "n": 100,
+        "significant": false
+      },
+      "ood_single": {
+        "mean_diff": -0.01881850586400828,
+        "ci95": [
+          -0.03643273863855328,
+          -0.00480255796926702
+        ],
+        "p_ge_0": 0.0001,
+        "n": 32,
+        "significant": true
+      },
+      "ood_mixed": {
+        "mean_diff": 0.033180938012569515,
+        "ci95": [
+          0.004836868700480518,
+          0.06461300582441414
+        ],
+        "p_ge_0": 0.9905,
+        "n": 24,
+        "significant": true
+      },
+      "ood_all": {
+        "mean_diff": 0.003466970083096488,
+        "ci95": [
+          -0.012956988356604679,
+          0.021148475891798125
+        ],
+        "p_ge_0": 0.657,
+        "n": 56,
+        "significant": false
+      }
+    }
+  },
+  "tv_mixed_comparisons_test": {
+    "R1 orig T*=0.02 - R1 orig T=0.1": {
+      "mean_diff": 0.10401600779698629,
+      "ci95": [
+        0.055812253394871995,
+        0.1517876062902101
+      ],
+      "p_ge_0": 1.0,
+      "n": 24,
+      "significant": true
+    },
+    "R1 ft-e1 T*=0.1 - R1 orig T=0.1": {
+      "mean_diff": 0.06574984544754701,
+      "ci95": [
+        0.0033784765348393937,
+        0.12952041867361053
+      ],
+      "p_ge_0": 0.9813,
+      "n": 24,
+      "significant": true
+    },
+    "R1 ft-e3 T*=0.2 - R1 orig T=0.1": {
+      "mean_diff": 0.39804870810073417,
+      "ci95": [
+        0.3031067975919679,
+        0.4912322151842089
+      ],
+      "p_ge_0": 1.0,
+      "n": 24,
+      "significant": true
+    },
+    "R1 clean-centroids T*=0.02 - R1 orig T=0.1": {
+      "mean_diff": 0.11563560715578901,
+      "ci95": [
+        0.07782917539697937,
+        0.15313437252970166
+      ],
+      "p_ge_0": 1.0,
+      "n": 24,
+      "significant": true
+    },
+    "R1 clean-ft-e1 T*=0.1 - R1 orig T=0.1": {
+      "mean_diff": 0.06417736886877246,
+      "ci95": [
+        0.004979203889354119,
+        0.12734976736159517
+      ],
+      "p_ge_0": 0.9825,
+      "n": 24,
+      "significant": true
+    },
+    "R2 ft-e1 T*=0.5 - R2 orig T=0.1": {
+      "mean_diff": -0.05850175909209668,
+      "ci95": [
+        -0.13364683225776075,
+        0.020953261752753537
+      ],
+      "p_ge_0": 0.0698,
+      "n": 24,
+      "significant": false
+    },
+    "R2 ft-e3 T*=1 - R2 orig T=0.1": {
+      "mean_diff": 0.3129552887592029,
+      "ci95": [
+        0.2060753012281173,
+        0.4190450242703197
+      ],
+      "p_ge_0": 1.0,
+      "n": 24,
+      "significant": true
+    },
+    "R2 clean-centroids T*=0.1 - R2 orig T=0.1": {
+      "mean_diff": 0.008528356214343237,
+      "ci95": [
+        -0.010285890739846159,
+        0.02859955262744029
+      ],
+      "p_ge_0": 0.804,
+      "n": 24,
+      "significant": false
+    },
+    "R2 clean-ft-e1 T*=0.5 - R2 orig T=0.1": {
+      "mean_diff": -0.07847007522579968,
+      "ci95": [
+        -0.15402425749762974,
+        -0.003062626343586684
+      ],
+      "p_ge_0": 0.0204,
+      "n": 24,
+      "significant": true
+    }
+  },
+  "reference": {
+    "B3": {
+      "heldout": {
+        "mean": 2.053117713855911,
+        "ci95": [
+          1.8337801962577465,
+          2.279135599303401
+        ],
+        "n": 100
+      },
+      "ood_single": {
+        "mean": 2.0300587999926822,
+        "ci95": [
+          1.837658751718925,
+          2.236532946140805
+        ],
+        "n": 32
+      },
+      "ood_mixed": {
+        "mean": 2.2784381280545847,
+        "ci95": [
+          1.9833460213788106,
+          2.5831489704853645
+        ],
+        "n": 24
+      },
+      "ood_all": {
+        "mean": 2.1365070834477833,
+        "ci95": [
+          1.96254433149496,
+          2.310551326141089
+        ],
+        "n": 56
+      }
+    },
+    "B2": {
+      "heldout": {
+        "mean": 1.826153001446886,
+        "ci95": [
+          1.6124422125513247,
+          2.0513223505625997
+        ],
+        "n": 100
+      },
+      "ood_single": {
+        "mean": 2.1455335116006773,
+        "ci95": [
+          1.9454272656512301,
+          2.359157245405925
+        ],
+        "n": 32
+      },
+      "ood_mixed": {
+        "mean": 2.3248105622152426,
+        "ci95": [
+          2.0230530647128067,
+          2.6351432663024403
+        ],
+        "n": 24
+      },
+      "ood_all": {
+        "mean": 2.2223665332926337,
+        "ci95": [
+          2.043544240193578,
+          2.402040105148432
+        ],
+        "n": 56
+      }
+    }
+  }
+}

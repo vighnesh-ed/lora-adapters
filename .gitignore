@@ -18,3 +18,6 @@ Users/
 
 # API server working files (uploads, training job logs)
 jobs/
+
+# fine-tuned router embedders (88 MB each; rebuild with train_router_embedder.py)
+router_models/

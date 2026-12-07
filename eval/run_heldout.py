@@ -200,7 +200,16 @@ def write_comparison(out, R, D, n_boot):
            + ", ".join(f"{d} {v:.2f}" for d, v in rt["top1_per_domain"].items())
            + f"); sparsemax uses {rt['r2_active_mean']:.2f} adapters on average and puts "
              f"{rt['r2_weight_on_gold']:.2f} of the weight on the correct domain.", ""]
-    (out / "eval_comparison.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    # keep sections maintained by hand below the marker (the P4 results)
+    path, keep = out / "eval_comparison.md", ""
+    if path.exists():
+        old = path.read_text(encoding="utf-8")
+        if KEEP_MARKER in old:
+            keep = "\n" + old[old.index(KEEP_MARKER):]
+    path.write_text("\n".join(md) + "\n" + keep, encoding="utf-8")
+
+
+KEEP_MARKER = "<!-- sections below are kept when this file is regenerated -->"
 
 
 if __name__ == "__main__":
