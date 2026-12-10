@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domains | Adaptive LoRA Routing</title>
+  <meta name="description" content="The domain adapters the router can choose from, and how to add your own.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23F26A21' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/site.css">
+  <script src="/static/site.js" defer></script>
+</head>
+<body data-page="domains">
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="section">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack">
+            <span class="eyebrow">Domains</span>
+            <h1 class="h1">Domain adapters</h1>
+            <p class="body">Every domain is a small LoRA adapter on the same frozen base model, plus one centroid that tells the router what the domain's questions look like. Built-in domains are protected; domains you add can be removed again.</p>
+            <a class="action" href="#add"><span>Add your own domain</span><span class="dot-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></a>
+            <dl class="kv mt-32" id="routing-settings"></dl>
+          </div>
+        </div>
+        <div class="col">
+          <div class="grid grid-2" id="domain-grid">
+            <div class="empty" style="grid-column:1/-1;min-height:200px">Loading domains</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="add">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack">
+            <span class="eyebrow">Add your own domain</span>
+            <h2 class="h2">Bring your own data</h2>
+            <p class="body">Upload instruction and answer pairs. A new adapter is trained with the same recipe as the built-in ones and becomes routable as soon as training finishes, without restarting anything.</p>
+            <ul class="ring-list">
+              <li>A <code>.jsonl</code>, <code>.json</code> or <code>.csv</code> file, up to 50 MB.</li>
+              <li>Each record needs an instruction field (<code>instruction</code>, <code>question</code> or <code>prompt</code>) and a response field (<code>response</code>, <code>output</code> or <code>answer</code>).</li>
+              <li>Empty and duplicate rows are dropped; at least 20 usable rows are required.</li>
+              <li>Training time depends on the dataset size: a 40-row dataset took about 3.1 minutes from upload to routable on the laptop GPU; 1,500 rows take about 40 minutes.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col">
+          <form id="upload-form" class="stack" novalidate>
+            <div>
+              <label class="field-label" for="domain-name">Domain name</label>
+              <input id="domain-name" class="input" type="text" autocomplete="off" spellcheck="false" maxlength="32" placeholder="astronomy">
+              <p class="field-hint" id="name-hint" aria-live="polite"></p>
+            </div>
+            <div>
+              <span class="field-label">Dataset</span>
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a dataset file or drop it here">
+                <span class="icon-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5v-8M4.6 8.6L8 5.2l3.4 3.4M3.2 2.5h9.6"/></svg></span>
+                <span class="body-sm">Drop a JSONL or CSV file here, or <span style="text-decoration:underline;text-underline-offset:3px">browse</span></span>
+                <span class="meta">.jsonl, .json or .csv &middot; up to 50 MB</span>
+              </div>
+              <input id="file" type="file" accept=".jsonl,.json,.csv" class="sr-only" tabindex="-1">
+            </div>
+            <div class="row">
+              <button type="submit" class="btn" id="upload-btn" disabled><span>Upload and train</span></button>
+              <span class="meta">Training uses 3 epochs, LoRA rank 8, the same settings as the built-in domains.</span>
+            </div>
+            <div id="upload-feedback" aria-live="polite"></div>
+            <div id="job-progress" class="hide" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

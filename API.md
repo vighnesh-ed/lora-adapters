@@ -288,9 +288,9 @@ Response `200`:
 ## `POST /domains`
 
 Upload a dataset and train a new domain adapter in the background. The request returns as soon as the file has
-been validated; training then takes minutes: in the test run, a 40-row dataset took 2.3 minutes from upload to routable
-(about 70 s of that is loading the model in the training process, during which `percent` is `null`); the
-1,500-row built-in domains took about 40 minutes each. Poll `GET /jobs/{job_id}` for progress.
+been validated; training then takes minutes, depending on the dataset size: in a test run through the website, a
+40-row dataset took 3.1 minutes from upload to routable (`percent` is `null` while the training process loads the
+model); the 1,500-row built-in domains took about 40 minutes each. Poll `GET /jobs/{job_id}` for progress.
 
 Request: `multipart/form-data`
 

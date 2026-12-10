@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Adaptive LoRA Routing</title>
+  <meta name="description" content="Adaptive Semantic Routing of LoRA Adapters for Multi-Domain Small Language Models: the project and the team.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23F26A21' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/site.css">
+  <script src="/static/site.js" defer></script>
+</head>
+<body data-page="about">
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="section">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack">
+            <span class="eyebrow">About</span>
+            <p class="meta">Group TY-CS-L-08</p>
+            <dl class="kv" style="grid-template-columns:1fr">
+              <div><dt>Department</dt><dd>Department of Computer Engineering</dd></div>
+              <div><dt>Institute</dt><dd>Vishwakarma Institute of Technology, Pune</dd></div>
+              <div><dt>Guide</dt><dd>Prof. Smita Mande</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="col">
+          <div class="stack">
+            <h1 class="h1">Adaptive Semantic Routing of LoRA Adapters for Multi-Domain Small Language Models</h1>
+            <p class="lead mt-32">Small language models are cheap to run but weak outside general knowledge. Fine-tuning one model on every domain at once tends to make the domains interfere with each other, while keeping a separate fine-tuned model per domain multiplies the cost.</p>
+            <p class="body">This project keeps one frozen base model, Qwen2.5-0.5B-Instruct, and trains a small LoRA adapter for each knowledge domain: programming, cybersecurity, healthcare and finance. For every question, a lightweight router compares a sentence embedding of the question with a centroid for each domain and turns the similarities into weights. The selected adapters are applied together as the exact weighted sum of their updates, so a clear single-domain question uses one expert and a question that spans two domains blends both. A new domain is one new adapter and one new centroid; nothing that already exists is retrained.</p>
+            <p class="body">The system was evaluated against an oracle, uniform mixing and the base model on two evaluation sets, and the negative results are reported alongside the positive ones.</p>
+            <div class="row mt-16">
+              <a class="btn" href="/playground.html">Try the router</a>
+              <a class="action" href="/results.html"><span>See the results</span><span class="dot-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack">
+            <span class="eyebrow">Team</span>
+            <h2 class="h2">The people behind it</h2>
+          </div>
+        </div>
+        <div class="col">
+          <div class="grid grid-2">
+            <article class="card person">
+              <h3 class="card-title lg">Vighnesh Kumar Gupta</h3>
+              <div class="meta card-meta">Team member</div>
+            </article>
+            <article class="card person">
+              <h3 class="card-title lg">Vispute Srujal Dattatraya</h3>
+              <div class="meta card-meta">Team member</div>
+            </article>
+            <article class="card person">
+              <h3 class="card-title lg">Yash Sunil Wadhwani</h3>
+              <div class="meta card-meta">Team member</div>
+            </article>
+            <article class="card person">
+              <h3 class="card-title lg">Umak Aishwarya Santosh</h3>
+              <div class="meta card-meta">Team member</div>
+            </article>
+          </div>
+          <article class="card person mt-24">
+            <span class="meta">Project guide</span>
+            <h3 class="card-title lg mt-8">Prof. Smita Mande</h3>
+            <div class="meta card-meta">Department of Computer Engineering, Vishwakarma Institute of Technology, Pune</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack">
+            <span class="eyebrow">Built with</span>
+            <h2 class="h2">Components</h2>
+          </div>
+        </div>
+        <div class="col">
+          <dl class="kv">
+            <div><dt>Base model</dt><dd>Qwen2.5-0.5B-Instruct, fp16, frozen</dd></div>
+            <div><dt>Adapters</dt><dd>LoRA rank 8, alpha 16, on q_proj and v_proj</dd></div>
+            <div><dt>Router embedding</dt><dd>all-MiniLM-L6-v2</dd></div>
+            <div><dt>Routing</dt><dd>Cosine similarity to domain centroids, sparsemax or softmax at T = 0.1</dd></div>
+            <div><dt>Training</dt><dd>PEFT and TRL, 3 epochs per domain</dd></div>
+            <div><dt>Serving</dt><dd>FastAPI, one model shared by all requests</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

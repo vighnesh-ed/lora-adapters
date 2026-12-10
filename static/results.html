@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results | Adaptive LoRA Routing</title>
+  <meta name="description" content="How routing compares with an oracle, uniform mixing and the base model on two evaluation sets.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23F26A21' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/site.css">
+  <script src="/static/site.js" defer></script>
+</head>
+<body data-page="results">
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <!-- Every number on this page is copied from eval/results/eval_comparison.md or eval/results/results.md. -->
+    <section class="section">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack">
+            <span class="eyebrow">Results</span>
+            <h1 class="h1">Evaluation</h1>
+            <p class="body">Two evaluations, because they answer different questions: does routing pick the right expert on data like the training data, and does it still help on questions written in a different style?</p>
+            <a class="action" href="#limitations"><span>Read the limitations</span><span class="dot-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+          </div>
+        </div>
+        <div class="col">
+          <div class="grid grid-2">
+            <article class="card">
+              <span class="meta">In-distribution</span>
+              <h2 class="card-title lg mt-8">Held-out rows</h2>
+              <p class="card-text">200 unseen rows (50 per domain) from each adapter's own source dataset, in the training prompt format and reference style. No row's instruction or response appears in any training file; median 8-gram containment of a held-out response in its closest training response is 0.00 (90th percentile 0.24).</p>
+              <div class="card-foot"><span class="meta">n = 200</span></div>
+            </article>
+            <article class="card">
+              <span class="meta">Out of distribution</span>
+              <h2 class="card-title lg mt-8">LLM-generated references</h2>
+              <p class="card-text">105 questions written for this project: 60 single-domain and 45 mixing two domains, with short, clean prose reference answers (about 410 characters) in one uniform style.</p>
+              <div class="card-foot"><span class="meta">n = 105 (60 single, 45 mixed)</span></div>
+            </article>
+          </div>
+          <dl class="kv mt-32">
+            <div><dt>Metric</dt><dd>Reference-answer loss: mean token NLL (nats) of the reference answer + EOS given the prompt. Lower is better.</dd></div>
+            <div><dt>Router</dt><dd>Temperature T = 0.1, fixed in advance, not tuned on either set. Greedy decoding.</dd></div>
+            <div><dt>Systems</dt><dd>B0 base, B2 oracle (the right domain's adapter), B3 uniform mix, R1 router softmax, R2 router sparsemax, B5 PEFT linear fusion.</dd></div>
+            <div><dt>Significance</dt><dd>Paired bootstrap, 95% confidence interval of the per-query loss difference.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="side-by-side">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack sticky">
+            <span class="eyebrow">Side by side</span>
+            <h2 class="h2">Routing wins in-domain; uniform mixing wins out of distribution</h2>
+            <p class="body">On held-out rows, both routers beat uniform mixing (by 0.2140 and 0.2184 nats) and sparsemax is not significantly different from the oracle. On the questions with LLM-generated references the order flips: uniform mixing has the lowest loss.</p>
+            <p class="body">The reason shows in the last table: in-distribution, each domain's own adapter is the best single adapter on 0.98 to 1.00 of its rows. Out of distribution, it is the best one on only 0.00 to 0.73 of queries, and never on programming. That set mostly rewards closeness to one answer style.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="stack-lg">
+            <div>
+              <h3 class="h3">Loss by system</h3>
+              <p class="meta mt-8">Mean [95% CI]. Single-domain questions only for the out-of-distribution set, so both columns ask the same question. Dot = lowest in the column.</p>
+              <div class="table-wrap mt-16">
+                <table class="table">
+                  <thead><tr><th>System</th><th class="r">Held-out (n=200)</th><th class="r">LLM-generated references (n=60)</th></tr></thead>
+                  <tbody>
+                    <tr><td>B0 base</td><td class="r">2.188 <span class="ci">[2.022, 2.366]</span></td><td class="r">2.243 <span class="ci">[2.102, 2.392]</span></td></tr>
+                    <tr><td>B2 own-domain adapter (oracle)</td><td class="r best">1.821 <span class="ci">[1.671, 1.978]</span></td><td class="r">2.142 <span class="ci">[2.003, 2.290]</span></td></tr>
+                    <tr><td>B3 uniform</td><td class="r">2.042 <span class="ci">[1.887, 2.209]</span></td><td class="r best">2.036 <span class="ci">[1.901, 2.180]</span></td></tr>
+                    <tr><td>R1 router softmax</td><td class="r">1.828 <span class="ci">[1.679, 1.986]</span></td><td class="r">2.073 <span class="ci">[1.941, 2.213]</span></td></tr>
+                    <tr><td>R2 router sparsemax</td><td class="r">1.824 <span class="ci">[1.674, 1.981]</span></td><td class="r">2.118 <span class="ci">[1.980, 2.265]</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="h3">Paired differences</h3>
+              <p class="meta mt-8">a - b with 95% CI; negative means a has the lower loss.</p>
+              <div class="table-wrap mt-16">
+                <table class="table">
+                  <thead><tr><th>Comparison</th><th class="r">Held-out</th><th class="r">Sig.</th><th class="r">LLM-generated references</th><th class="r">Sig.</th></tr></thead>
+                  <tbody>
+                    <tr><td>R2 sparsemax - B3 uniform</td><td class="r">-0.2184 <span class="ci">[-0.259, -0.182]</span></td><td class="r">yes</td><td class="r">+0.0816 <span class="ci">[0.058, 0.107]</span></td><td class="r">yes</td></tr>
+                    <tr><td>R1 softmax - B3 uniform</td><td class="r">-0.2140 <span class="ci">[-0.254, -0.178]</span></td><td class="r">yes</td><td class="r">+0.0368 <span class="ci">[0.018, 0.056]</span></td><td class="r">yes</td></tr>
+                    <tr><td>R2 sparsemax - B2 oracle</td><td class="r">+0.0025 <span class="ci">[-0.001, 0.008]</span></td><td class="r">no</td><td class="r">-0.0237 <span class="ci">[-0.039, -0.010]</span></td><td class="r">yes</td></tr>
+                    <tr><td>R1 softmax - B2 oracle</td><td class="r">+0.0069 <span class="ci">[0.004, 0.011]</span></td><td class="r">yes</td><td class="r">-0.0685 <span class="ci">[-0.086, -0.051]</span></td><td class="r">yes</td></tr>
+                    <tr><td>R2 sparsemax - B0 base</td><td class="r">-0.3644 <span class="ci">[-0.422, -0.311]</span></td><td class="r">yes</td><td class="r">-0.1251 <span class="ci">[-0.150, -0.101]</span></td><td class="r">yes</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="h3">Is each domain's own adapter its best adapter?</h3>
+              <p class="meta mt-8">Share of queries on which the domain's own adapter, used alone, has the lowest loss of the four adapters.</p>
+              <div class="table-wrap mt-16">
+                <table class="table">
+                  <thead><tr><th>Query domain</th><th class="r">Held-out</th><th class="r">LLM-generated references</th></tr></thead>
+                  <tbody>
+                    <tr><td>Cybersecurity</td><td class="r">1.00</td><td class="r">0.27</td></tr>
+                    <tr><td>Finance</td><td class="r">1.00</td><td class="r">0.40</td></tr>
+                    <tr><td>Healthcare</td><td class="r">0.98</td><td class="r">0.73</td></tr>
+                    <tr><td>Programming</td><td class="r">1.00</td><td class="r">0.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <figure class="figure">
+              <div class="frame"><img src="/static/img/fig_loss_by_system.png" alt="Bar chart of reference-answer loss by system for single-domain and mixed questions with LLM-generated references." loading="lazy" width="1600" height="580"></div>
+              <figcaption>Reference-answer loss by system on the 105 questions with LLM-generated references (mean with 95% bootstrap CI). Every adapter system beats the base model; uniform mixing is lowest on both subsets.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="routing">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack sticky">
+            <span class="eyebrow">Routing accuracy</span>
+            <h2 class="h2">The router finds the right domain</h2>
+            <p class="body">Top-1 accuracy: whether the domain with the highest weight is the labelled domain. Softmax and sparsemax share the same top domain. Most misses on the out-of-distribution set are short programming and cybersecurity questions.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="stack-lg">
+            <div class="grid grid-3">
+              <article class="card stat-card">
+                <h3 class="card-title">Held-out rows</h3>
+                <div class="meta card-meta">Top-1 accuracy, n = 200</div>
+                <div class="stat">0.995</div>
+                <p class="card-text">Cybersecurity 1.00, finance 1.00, healthcare 0.98, programming 1.00. Sparsemax uses 1.02 adapters on average and puts 0.99 of the weight on the correct domain.</p>
+              </article>
+              <article class="card stat-card">
+                <h3 class="card-title">Single-domain questions</h3>
+                <div class="meta card-meta">LLM-generated references, n = 60</div>
+                <div class="stat">0.883</div>
+                <p class="card-text">Cybersecurity 0.80, finance 1.00, healthcare 1.00, programming 0.73.</p>
+              </article>
+              <article class="card stat-card">
+                <h3 class="card-title">Mixed questions</h3>
+                <div class="meta card-meta">Top domain in labelled pair, n = 45</div>
+                <div class="stat">0.978</div>
+                <p class="card-text">Healthcare + finance 1.00, programming + cybersecurity 0.93, programming + finance 1.00. The top-2 domains equal the labelled pair for 0.756.</p>
+              </article>
+            </div>
+            <div class="grid grid-2">
+              <figure class="figure">
+                <div class="frame"><img src="/static/img/fig_routing_confusion.png" alt="Confusion matrix of true domain against the router's top domain for 60 single-domain questions." loading="lazy" width="820" height="700"></div>
+                <figcaption>Router top-1 on the 60 single-domain questions with LLM-generated references. Finance and healthcare are routed perfectly; errors fall on programming and cybersecurity.</figcaption>
+              </figure>
+              <div class="stack">
+                <h3 class="h3">Mixed questions: weights against labels</h3>
+                <p class="body-sm">Each mixed question has a soft label (0.5 / 0.5 or 0.7 / 0.3) assigned by the author. Total-variation distance between router weights and label, lower is closer.</p>
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead><tr><th>System</th><th class="r">TV, mixed</th><th class="r">Active adapters single / mixed</th></tr></thead>
+                    <tbody>
+                      <tr><td>B2 oracle</td><td class="r">0.000</td><td class="r">1.00 / 2.00</td></tr>
+                      <tr><td>B3 uniform</td><td class="r">0.500</td><td class="r">4.00 / 4.00</td></tr>
+                      <tr><td>R1 router softmax</td><td class="r">0.284 <span class="ci">(0.242-0.329)</span></td><td class="r">4.00 / 4.00</td></tr>
+                      <tr><td>R2 router sparsemax</td><td class="r">0.349 <span class="ci">(0.296-0.403)</span></td><td class="r">1.28 / 1.56</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <figure class="figure">
+              <div class="frame"><img src="/static/img/fig_mixed_weights_vs_labels.png" alt="Scatter plots of router weight on the first domain against the author's label for three domain pairs." loading="lazy" width="1740" height="560"></div>
+              <figcaption>Router weight on the first domain of each pair against the author's label, for the 45 mixed questions (dashed line = perfect agreement). Softmax spreads weight; sparsemax often commits to one domain.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cost">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack sticky">
+            <span class="eyebrow">Cost</span>
+            <h2 class="h2">Fewer active adapters, faster answers</h2>
+            <p class="body">Each active adapter adds its own computation to every generated token. Sparsemax usually activates one adapter, so it costs less per token than blending all four. Median over 21 queries, 64 generated tokens each, NVIDIA GeForce RTX 4050 Laptop GPU.</p>
+            <p class="body">The adapters also fix most of the base model's output problems: 93% of base answers run to the token limit and 10% have a format failure, such as starting a new prompt block.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>System</th><th class="r">Active adapters single / mixed</th><th class="r">Routing ms</th><th class="r">ms / token</th><th class="r">Total ms</th><th class="r">Format failures</th><th class="r">Hit max tokens</th></tr></thead>
+              <tbody>
+                <tr><td>B0 base</td><td class="r">none</td><td class="r">0.0</td><td class="r">28.2</td><td class="r">1805</td><td class="r">10%</td><td class="r">93%</td></tr>
+                <tr><td>B2 oracle</td><td class="r">1.00 / 2.00</td><td class="r">0.0</td><td class="r">38.1</td><td class="r">2444</td><td class="r">0%</td><td class="r">50%</td></tr>
+                <tr><td>B3 uniform</td><td class="r">4.00 / 4.00</td><td class="r">0.0</td><td class="r">54.9</td><td class="r">3520</td><td class="r">2%</td><td class="r">37%</td></tr>
+                <tr><td>R1 router softmax</td><td class="r">4.00 / 4.00</td><td class="r">6.3</td><td class="r">54.1</td><td class="r">3475</td><td class="r">0%</td><td class="r">42%</td></tr>
+                <tr><td>R2 router sparsemax</td><td class="r">1.28 / 1.56</td><td class="r">6.6</td><td class="r best">41.9</td><td class="r">2692</td><td class="r">0%</td><td class="r">41%</td></tr>
+                <tr><td>B5 linear fusion (R1 weights)</td><td class="r">fused</td><td class="r">6.0</td><td class="r">37.0</td><td class="r">2442</td><td class="r">1%</td><td class="r">69%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Format failures exclude answers that only hit the token limit. Dot = lowest ms / token among the routed systems. B5 builds one fused adapter per query (91.6 ms to configure, against 5.9 ms for R1), which is why it is fast per token.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mixing">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack sticky">
+            <span class="eyebrow">Exact mixing</span>
+            <h2 class="h2">Mixing adapters the right way matters</h2>
+            <p class="body">Our mixer applies the weighted sum of each adapter's own update, &Sigma; w<sub>i</sub> B<sub>i</sub>A<sub>i</sub>. PEFT's <code>add_weighted_adapter</code> with <code>combination_type="linear"</code> instead averages the A and B matrices separately, which creates cross-terms B<sub>i</sub>A<sub>j</sub> that no adapter ever learned.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="grid grid-2">
+            <article class="card">
+              <span class="meta">R1, exact mixing</span>
+              <h3 class="card-title lg mt-8">Weighted sum of updates</h3>
+              <dl class="kv mt-16" style="grid-template-columns:1fr">
+                <div><dt>Loss, single / mixed</dt><dd class="num">2.073 / 2.390</dd></div>
+                <div><dt>Answers that hit the token limit</dt><dd class="num">42%</dd></div>
+                <div><dt>Format failures</dt><dd class="num">0%</dd></div>
+              </dl>
+              <div class="card-foot"><span class="icon-btn is-on" title="Used by this system"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.6"/></svg></span></div>
+            </article>
+            <article class="card">
+              <span class="meta">B5, PEFT linear fusion, same weights</span>
+              <h3 class="card-title lg mt-8">Averaged A and B matrices</h3>
+              <dl class="kv mt-16" style="grid-template-columns:1fr">
+                <div><dt>Loss, single / mixed</dt><dd class="num">2.090 / 2.405</dd></div>
+                <div><dt>Answers that hit the token limit</dt><dd class="num">69%</dd></div>
+                <div><dt>Format failures</dt><dd class="num">1%</dd></div>
+              </dl>
+              <div class="card-foot"><span class="icon-btn outline"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></div>
+            </article>
+          </div>
+          <p class="body-sm mt-24">With the same router weights, linear fusion is worse on both subsets: B5 - R1 = +0.0167 [+0.0098, +0.0236] on single-domain and +0.0154 [+0.0074, +0.0233] on mixed questions, both significant.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modularity">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack sticky">
+            <span class="eyebrow">Modularity</span>
+            <h2 class="h2">The cost of adding a domain</h2>
+            <p class="body">Adding a domain adds one adapter and one centroid; nothing that exists is retrained. Existing domains can only be affected through routing, when the new centroid attracts some of their questions.</p>
+            <p class="body">Test: finance was removed and added back, with no retraining, and routing was measured on the other domains' questions with LLM-generated references.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Router</th><th class="r">Top-1 on other domains, before &rarr; after</th><th class="r">Queries captured by finance</th></tr></thead>
+              <tbody>
+                <tr><td>Original router</td><td class="r">0.867 &rarr; 0.844</td><td class="r">5</td></tr>
+                <tr><td>Cue-stripped centroids</td><td class="r">0.933 &rarr; 0.889</td><td class="r">5</td></tr>
+                <tr><td>Fine-tuned embedder that never saw finance</td><td class="r">0.844 &rarr; 0.733</td><td class="r">9</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">With the fine-tuned embedder, only 13/15 of finance's own queries reach finance. A fine-tuned embedder is less modular for a domain it has not seen, so the original embedder stays the default. The full leave-one-domain-out study is in <code>eval/results/modularity.md</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="limitations">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack sticky">
+            <span class="eyebrow">Limitations</span>
+            <h2 class="h2">What did not work, and what to keep in mind</h2>
+            <p class="body">Reference-answer loss measures how well a system matches the reference answers, including their style. It is not a direct measure of correctness.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="stack-lg">
+            <div class="grid grid-2">
+              <article class="card">
+                <h3 class="card-title">Uniform mixing still wins on mixed-domain questions</h3>
+                <p class="card-text">Mixed loss: uniform 2.351, softmax router 2.390, sparsemax router 2.427. R1 - B3 = +0.0382 [+0.0180, +0.0585] and R2 - B3 = +0.0756 [+0.0502, +0.1018], both significant. The routers' weights are closer to the labels than uniform weights, yet their loss is higher. Mixed questions exist only in the out-of-distribution set.</p>
+              </article>
+              <article class="card">
+                <h3 class="card-title">Held-out routing accuracy is helped by format cues</h3>
+                <p class="card-text">Held-out prompts keep their datasets' formats, such as the fixed coding-problem prefix and the "Context:" line, which makes routing easy there (0.995). On naturally phrased questions it is 0.883, with programming at 0.73.</p>
+              </article>
+              <article class="card">
+                <h3 class="card-title">Layer-aware mixing gave no gain (I4)</h3>
+                <p class="card-text">Uniform weights in the lower blocks and router weights above. The adapters' updates are nearly unrelated in blocks 0-21 (cosine below 0.06 everywhere except v_proj in block 1, 0.14) and similar only in the last two blocks (0.56 and 0.40), so there is no shared lower part to blend. The validation rule picks k = 0, the plain router; k = 4 already costs 0.031 on held-out for a 0.016 gain on mixed questions.</p>
+              </article>
+              <article class="card">
+                <h3 class="card-title">Fine-tuning the router embedder backfired (I5)</h3>
+                <p class="card-text">Contrastive fine-tuning on the training instructions taught the embedder the datasets' template cues instead of their topics. Single-domain top-1 on the test split fell from 0.906 to 0.719 after one epoch and 0.500 after three; short generic questions from 37 to 25 and 20 of 42. Cue-stripped centroids route 1 more of 32 test queries correctly with unchanged loss: not a significant improvement.</p>
+              </article>
+            </div>
+            <div class="grid grid-2">
+              <figure class="figure">
+                <div class="frame"><img src="/static/img/fig_adapter_similarity.png" alt="Three line charts of adapter similarity per transformer block." loading="lazy" width="2060" height="600"></div>
+                <figcaption>Similarity of the four adapters, block by block. The updates are nearly unrelated until the last two blocks.</figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="frame"><img src="/static/img/fig_layer_split.png" alt="Six line charts of test loss as more blocks receive uniform weights." loading="lazy" width="2080" height="1040"></div>
+                <figcaption>Test loss as k of 24 blocks receive uniform weights (0 = router, 24 = uniform). Raising k only moves the system from the router toward uniform mixing.</figcaption>
+              </figure>
+            </div>
+            <ul class="ring-list">
+              <li>The questions with LLM-generated references share one short prose style, closer to the healthcare and finance training answers than to code or threat reports; that set mostly rewards style.</li>
+              <li>The base model has 0.5 billion parameters. Outside their own data, the adapters mostly change answer style and length rather than adding reliable knowledge.</li>
+              <li>105 out-of-distribution questions with soft labels from one author, and one training run per adapter.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

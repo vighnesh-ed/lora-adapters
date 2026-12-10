@@ -3,7 +3,8 @@
     uvicorn server:app --host 127.0.0.1 --port 8000
     python server.py --port 8000
 
-See API.md for endpoints and examples. The base model and all adapters are loaded once at startup. Training a
+See API.md for endpoints and examples. The project website (static/) is served at http://127.0.0.1:8000/.
+The base model and all adapters are loaded once at startup. Training a
 new domain runs as a separate process (train_adapter.py) from a single background worker, so /ask keeps
 answering while it trains; when training finishes, the adapter is loaded into the running model and its
 centroid is added, so the domain becomes routable without a restart.
@@ -30,6 +31,7 @@ was trained with --clean).
 from __future__ import annotations
 
 import json
+import mimetypes
 import os
 import queue
 import shutil
@@ -45,6 +47,8 @@ from typing import Literal, Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from lora_core import (ADAPTERS_DIR, BASE_MODEL_NAME, CENTROIDS_PATH, DATA_DIR, ROOT, ROUTING_METHODS, AdapterMixer,
@@ -426,6 +430,31 @@ def health():
     return dict(status="ok", base_model=BASE_MODEL_NAME, device=S.mixer.device if S.mixer else None,
                 domains=sorted(S.router.domains) if S.router else [], routing_methods=list(ROUTING_METHODS),
                 default_method=ROUTING_METHOD, active_jobs=running, started_at=S.started_at)
+
+
+# --------------------------------------------------------------------------------------------
+# project website: static/ is served under /static, its pages at / and /<page>.html
+# (new paths only; the API endpoints above are unchanged)
+# --------------------------------------------------------------------------------------------
+
+STATIC_DIR = ROOT / "static"
+mimetypes.add_type("font/woff2", ".woff2")
+SITE_PAGES = {"index", "playground", "domains", "results", "developers", "about"}
+
+if STATIC_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def site_home():
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/{page}.html", include_in_schema=False)
+def site_page(page: str):
+    if page not in SITE_PAGES:
+        raise HTTPException(404, f"no page '{page}'")
+    return FileResponse(STATIC_DIR / f"{page}.html")
 
 
 if __name__ == "__main__":

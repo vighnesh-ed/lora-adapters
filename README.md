@@ -202,6 +202,29 @@ softmax with all four adapters active. Set `LORA_ROUTING_METHOD=uniform` (or pas
 the setting with the lowest loss on the project-written questions instead. On a laptop GPU the first answer
 after a pause can be several times slower while the GPU clocks up; see the latency note in API.md.
 
+### Website
+
+The same server also serves the project website from `static/`. Start it as above (with the project's virtual
+environment active), wait until `GET /health` answers, then open http://127.0.0.1:8000/ in a browser.
+
+| Page | URL | What it shows |
+|---|---|---|
+| Home | `/` | overview, pipeline, domains and key results |
+| Playground | `/playground.html` | ask a question, see the answer, the routing weights per domain, active adapters, routing path and latency |
+| Domains | `/domains.html` | built-in and uploaded domains; upload a JSONL/JSON/CSV dataset, follow its training, delete uploaded domains |
+| Results | `/results.html` | both evaluations side by side, routing accuracy, cost, exact vs linear mixing, modularity, limitations |
+| Developers | `/developers.html` | endpoint reference with request and response examples |
+| About | `/about.html` | project, team and guide |
+
+The site is plain HTML, CSS and JavaScript (one stylesheet, `static/site.css`, and one script, `static/site.js`)
+with no build step. Fonts and figures are stored locally, so it works without an internet connection; only the
+generated `/docs` page loads its scripts from a CDN. The site uses only the API endpoints described in API.md.
+
+Before a demonstration, ask one question first: the first answer after the server starts or after a pause is slower
+while the GPU warms up. A domain added through the Domains page changes `centroids.pkl`, `adapters/` and `data/`;
+deleting it on the same page removes all three changes again (the job's working copy in `jobs/`, which git
+ignores, stays until it is removed by hand).
+
 ### Router variants (opt-in)
 
 The variants from the Dec 7 experiments are available but off by default:
@@ -242,7 +265,8 @@ python build_centroids.py
 ```
 
 `infer.py`, `server.py` and the evaluation scripts discover adapters from `adapters/*_adapter`, so nothing else
-needs changing. Training time scales with dataset size: about 40 minutes for 1,500 rows on the RTX 4050.
+needs changing. Training time depends on the dataset size: on the RTX 4050, a 40-row dataset uploaded through the
+website took about 3.1 minutes from upload to routable, and 1,500 rows take about 40 minutes.
 
 ### Evaluation
 
@@ -272,7 +296,8 @@ train_adapter.py             train one domain adapter
 train_router_embedder.py     optional: contrastive fine-tuning of the router embedder (into router_models/)
 build_centroids.py           rebuild centroids.pkl from data/*.jsonl
 infer.py                     command-line question answering
-server.py                    FastAPI backend (API.md)
+server.py                    FastAPI backend (API.md) and website server
+static/                      project website: HTML pages, site.css, site.js, local fonts and figures
 eval/                        evaluation set, scripts and results (eval/results/)
 ```
 

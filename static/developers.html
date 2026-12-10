@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developers | Adaptive LoRA Routing</title>
+  <meta name="description" content="HTTP API reference: ask questions, list domains, upload new domains and follow training jobs.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23F26A21' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/site.css">
+  <script src="/static/site.js" defer></script>
+</head>
+<body data-page="developers">
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="section">
+      <div class="wrap split narrow-left">
+        <div class="col">
+          <div class="stack sticky">
+            <span class="eyebrow">Developers</span>
+            <h1 class="h1">API reference</h1>
+            <p class="body">A small JSON API over HTTP. The model is loaded once at startup; every request uses the same running model.</p>
+            <ul class="toc">
+              <li><a href="#overview"><span class="m">&nbsp;</span><span>Overview and errors</span></a></li>
+              <li><a href="#health"><span class="m">GET</span><span class="p">/health</span></a></li>
+              <li><a href="#ask"><span class="m">POST</span><span class="p">/ask</span></a></li>
+              <li><a href="#list-domains"><span class="m">GET</span><span class="p">/domains</span></a></li>
+              <li><a href="#add-domain"><span class="m">POST</span><span class="p">/domains</span></a></li>
+              <li><a href="#job"><span class="m">GET</span><span class="p">/jobs/{job_id}</span></a></li>
+              <li><a href="#jobs"><span class="m">GET</span><span class="p">/jobs</span></a></li>
+              <li><a href="#delete-domain"><span class="m">DELETE</span><span class="p">/domains/{name}</span></a></li>
+            </ul>
+            <a class="action" href="/playground.html"><span>Try it in the playground</span><span class="dot-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <p class="meta">Interactive docs generated from the code are also served at <code>/docs</code>; that page loads its scripts from the internet.</p>
+          </div>
+        </div>
+
+        <div class="col">
+          <div id="overview" class="stack" style="scroll-margin-top:90px">
+            <h2 class="h2">Overview</h2>
+            <p class="body">All request and response bodies are JSON, except the upload in <code>POST /domains</code>, which is <code>multipart/form-data</code>. The base URL is the address this site is served from, for example <code>http://127.0.0.1:8000</code>.</p>
+            <p class="body">Only one request is processed by the model at a time; concurrent <code>/ask</code> calls wait in line, and <code>latency_ms.queue_wait</code> shows for how long. Training runs in a separate process, so it does not block <code>/ask</code>, although answers are slower while a job uses the GPU.</p>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">403</td><td>Built-in domains cannot be deleted</td></tr>
+                  <tr><td class="mono">404</td><td>Unknown domain or job</td></tr>
+                  <tr><td class="mono">409</td><td>Domain name already used or being trained</td></tr>
+                  <tr><td class="mono">413</td><td>Upload too large</td></tr>
+                  <tr><td class="mono">422</td><td>Invalid input; <code>detail</code> explains what is wrong</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="meta">Errors use a JSON body of the form <code>{"detail": ...}</code>.</p>
+            <div class="code-label">Calling the API from JavaScript</div>
+<pre class="code">const res = await fetch("/ask", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ query: "What are the symptoms of anemia?" }),
+});
+const data = await res.json();
+console.log(data.answer, data.routing_weights);</pre>
+          </div>
+
+          <div class="endpoint mt-48" id="health">
+            <div class="endpoint-head"><span class="method">GET</span><span class="path">/health</span></div>
+            <p class="body mt-16">Server status, the loaded domains and the running training jobs. Poll it after starting the server; it answers once the model is ready.</p>
+            <div class="code-label">Response 200</div>
+<pre class="code">{
+  "status": "ok",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cuda",
+  "domains": ["cybersecurity", "finance", "healthcare", "programming"],
+  "routing_methods": ["softmax", "sparsemax", "sparsegen", "top1", "uniform"],
+  "default_method": "sparsemax",
+  "active_jobs": [],
+  "started_at": "2026-12-06T12:04:54+00:00"
+}</pre>
+          </div>
+
+          <div class="endpoint" id="ask">
+            <div class="endpoint-head"><span class="method post">POST</span><span class="path">/ask</span></div>
+            <p class="body mt-16">Answer one question. The query is embedded, compared with every domain's centroid, turned into adapter weights, and answered by the base model with those adapters mixed in. Only <code>query</code> is required.</p>
+            <div class="table-wrap mt-16">
+              <table class="table">
+                <thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">query</td><td>string, 1-4000 chars</td><td>-</td><td>The question</td></tr>
+                  <tr><td class="mono">method</td><td>softmax, sparsemax, sparsegen, top1, uniform</td><td>server default</td><td>How similarities become weights. Sparsemax and Sparsegen give weak adapters exactly 0</td></tr>
+                  <tr><td class="mono">temperature</td><td>number &gt; 0</td><td>0.1</td><td>Router temperature; lower is sharper</td></tr>
+                  <tr><td class="mono">lam</td><td>number in [0, 1)</td><td>0</td><td>Sparsegen sparsity (only for sparsegen)</td></tr>
+                  <tr><td class="mono">fallback_threshold</td><td>number</td><td>0.9</td><td>If the top weight of a blend is at least this, only the top adapter is used. Negative disables it</td></tr>
+                  <tr><td class="mono">max_new_tokens</td><td>integer 1-1024</td><td>256</td><td>Maximum answer length in tokens</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-label">Request</div>
+<pre class="code">curl -X POST http://127.0.0.1:8000/ask -H "Content-Type: application/json" \
+     -d '{"query": "Write a Python script that detects port scans in a firewall log.", "max_new_tokens": 200}'</pre>
+            <div class="code-label">Response 200 (answer shortened)</div>
+<pre class="code">{
+  "query": "Write a Python script that detects port scans in a firewall log.",
+  "answer": "```python\nimport re\n\ndef detect_port_scans(log_file): ...",
+  "path": "mixed",
+  "routing_method": "sparsemax",
+  "temperature": 0.1,
+  "similarities": {"cybersecurity": 0.2245, "finance": -0.0765, "healthcare": 0.0363, "programming": 0.2262},
+  "routing_weights": {"cybersecurity": 0.4919, "finance": 0.0, "healthcare": 0.0, "programming": 0.5081},
+  "applied_weights": {"cybersecurity": 0.4919, "programming": 0.5081},
+  "active_adapters": ["cybersecurity", "programming"],
+  "latency_ms": {"routing": 1097.52, "generation": 15129.46, "total": 16226.98, "queue_wait": 0.0},
+  "new_tokens": 169,
+  "truncated": false,
+  "note": "",
+  "id": "c0e7593da5b0"
+}</pre>
+            <div class="table-wrap mt-24">
+              <table class="table">
+                <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">path</td><td><code>single</code> one adapter, <code>mixed</code> several blended, <code>top1</code> top-1 method, <code>top1-fallback</code> blend replaced by the top adapter (see <code>note</code>), <code>base</code> no domain available, <code>base-fallback</code> mixing failed</td></tr>
+                  <tr><td class="mono">similarities</td><td>Cosine similarity between the query and each domain, from -1 to 1</td></tr>
+                  <tr><td class="mono">routing_weights</td><td>Router weight per domain; the weights sum to 1</td></tr>
+                  <tr><td class="mono">applied_weights</td><td>Weights actually applied; only adapters with weight above 0</td></tr>
+                  <tr><td class="mono">active_adapters</td><td>Adapters that took part in generating the answer</td></tr>
+                  <tr><td class="mono">latency_ms</td><td><code>routing</code>, <code>generation</code>, <code>total</code> and <code>queue_wait</code>, in milliseconds</td></tr>
+                  <tr><td class="mono">truncated</td><td><code>true</code> if the answer stopped at <code>max_new_tokens</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="endpoint" id="list-domains">
+            <div class="endpoint-head"><span class="method">GET</span><span class="path">/domains</span></div>
+            <p class="body mt-16">Every domain, whether it is routable, and its training record when available. <code>added_via_api</code> marks domains uploaded through <code>POST /domains</code>; only those can be deleted. <code>pending_jobs</code> lists unfinished training jobs and <code>routing</code> the server's default routing settings.</p>
+            <div class="code-label">Response 200 (two of the domains shown)</div>
+<pre class="code">{
+  "domains": [
+    {
+      "name": "astronomy",
+      "has_adapter": true,
+      "has_centroid": true,
+      "routable": true,
+      "added_via_api": true,
+      "n_train_rows": 40,
+      "seed": 1613976597,
+      "trained_at": "2026-12-06T12:08:41+00:00",
+      "train_wall_clock_s": 138.4
+    },
+    {
+      "name": "finance",
+      "has_adapter": true,
+      "has_centroid": true,
+      "routable": true,
+      "added_via_api": false,
+      "n_train_rows": 1500,
+      "seed": 33,
+      "trained_at": "2026-12-06T09:01:05+00:00",
+      "train_wall_clock_s": 2412.6
+    }
+  ],
+  "pending_jobs": [],
+  "routing": {
+    "default_method": "sparsemax",
+    "temperature": 0.1,
+    "fallback_threshold": 0.9,
+    "centroids": "centroids.pkl",
+    "embedder": "all-MiniLM-L6-v2",
+    "clean_centroids": false
+  }
+}</pre>
+          </div>
+
+          <div class="endpoint" id="add-domain">
+            <div class="endpoint-head"><span class="method post">POST</span><span class="path">/domains</span></div>
+            <p class="body mt-16">Upload a dataset and train a new domain adapter in the background. The request returns as soon as the file has been validated; poll <code>GET /jobs/{job_id}</code> for progress. Each record needs an instruction field (<code>instruction</code>, <code>question</code> or <code>prompt</code>) and a response field (<code>response</code>, <code>output</code> or <code>answer</code>). Empty and exact duplicate rows are dropped; at least 20 usable rows are required.</p>
+            <div class="table-wrap mt-16">
+              <table class="table">
+                <thead><tr><th>Form field</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">name</td><td>string</td><td>-</td><td>2-32 characters: lowercase letters, digits and _, starting with a letter; not test, default or combined</td></tr>
+                  <tr><td class="mono">file</td><td>file</td><td>-</td><td><code>.jsonl</code>, <code>.json</code> (a list of objects) or <code>.csv</code> (header row)</td></tr>
+                  <tr><td class="mono">epochs</td><td>number in (0, 10]</td><td>3</td><td>Training epochs</td></tr>
+                  <tr><td class="mono">seed</td><td>integer</td><td>from the name</td><td>Random seed for training</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-label">Request</div>
+<pre class="code">curl -X POST http://127.0.0.1:8000/domains -F "name=astronomy" -F "file=@astronomy.csv"</pre>
+            <div class="code-label">Response 202</div>
+<pre class="code">{
+  "job_id": "3c319c2a346a",
+  "domain": "astronomy",
+  "state": "queued",
+  "validation": {
+    "n_rows": 42,
+    "n_empty": 1,
+    "n_duplicates": 1,
+    "n_kept": 40,
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "dropped 1 rows with an empty instruction or response",
+      "dropped 1 exact duplicate rows"
+    ]
+  },
+  "status_url": "/jobs/3c319c2a346a"
+}</pre>
+            <div class="code-label">Response 422, validation failed</div>
+<pre class="code">{
+  "detail": {
+    "error": "validation failed",
+    "validation": {
+      "n_rows": 3, "n_empty": 1, "n_duplicates": 1, "n_kept": 1, "ok": false,
+      "errors": ["only 1 usable rows after cleaning; at least 20 are required"],
+      "warnings": ["dropped 1 rows with an empty instruction or response", "dropped 1 exact duplicate rows"]
+    }
+  }
+}</pre>
+          </div>
+
+          <div class="endpoint" id="job">
+            <div class="endpoint-head"><span class="method">GET</span><span class="path">/jobs/{job_id}</span></div>
+            <p class="body mt-16">Status and progress of one training job. <code>state</code> moves from <code>queued</code> to <code>training</code>, <code>registering</code> and <code>done</code>, or ends in <code>failed</code>. <code>percent</code> is <code>step / max_steps &times; 100</code> once known; it is <code>null</code> while the training process loads the model. When the state is <code>done</code>, the domain is already routable.</p>
+            <div class="code-label">Response 200 while training</div>
+<pre class="code">{
+  "id": "3c319c2a346a",
+  "domain": "astronomy",
+  "state": "training",
+  "created_at": "2026-12-06T12:06:10+00:00",
+  "started_at": "2026-12-06T12:06:10+00:00",
+  "finished_at": null,
+  "epochs": 3.0,
+  "seed": null,
+  "progress": {"stage": "training", "step": 10, "max_steps": 15, "epoch": 2.0, "loss": 2.3182, "elapsed_s": 92.8},
+  "error": null,
+  "original_filename": "astronomy.csv",
+  "percent": 66.7
+}</pre>
+            <div class="code-label">Response 200 when finished (validation omitted)</div>
+<pre class="code">{
+  "id": "3c319c2a346a",
+  "domain": "astronomy",
+  "state": "done",
+  "finished_at": "2026-12-06T12:08:46+00:00",
+  "progress": {"stage": "saved", "step": 15, "max_steps": 15, "loss": 2.3182, "elapsed_s": 138.4},
+  "result": {
+    "adapter": "adapters\\astronomy_adapter",
+    "wall_clock_s": 138.4,
+    "mean_train_loss": 2.2327,
+    "final_logged_loss": 2.3182,
+    "seed": 1613976597,
+    "steps": 15
+  },
+  "percent": 100.0
+}</pre>
+            <p class="meta mt-16">When a job fails, <code>error</code> holds the reason and <code>log_tail</code> the last 20 lines of the training log.</p>
+          </div>
+
+          <div class="endpoint" id="jobs">
+            <div class="endpoint-head"><span class="method">GET</span><span class="path">/jobs</span></div>
+            <p class="body mt-16">All jobs since the server started, newest first, with the same fields as above. Jobs are kept in memory; after a restart the list starts empty, but trained domains are loaded again from disk.</p>
+            <div class="code-label">Response 200</div>
+<pre class="code">{"jobs": [ { "id": "3c319c2a346a", "domain": "astronomy", "state": "done", ... } ]}</pre>
+          </div>
+
+          <div class="endpoint" id="delete-domain">
+            <div class="endpoint-head"><span class="method">DELETE</span><span class="path">/domains/{name}</span></div>
+            <p class="body mt-16">Removes a domain that was added through <code>POST /domains</code>: unloads its adapter, removes its centroid from the router and from <code>centroids.pkl</code>, and deletes its adapter folder and data file. Built-in domains return <code>403</code>.</p>
+            <div class="code-label">Response 200</div>
+<pre class="code">{
+  "deleted": "astronomy",
+  "domains": ["cybersecurity", "finance", "healthcare", "programming"]
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

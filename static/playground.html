@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playground | Adaptive LoRA Routing</title>
+  <meta name="description" content="Ask a question and see how the router splits it across the domain adapters.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23F26A21' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/site.css">
+  <script src="/static/site.js" defer></script>
+</head>
+<body data-page="playground">
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="section">
+      <div class="wrap split even">
+        <div class="col">
+          <div class="stack">
+            <span class="eyebrow">Playground</span>
+            <h1 class="h1">Ask the router</h1>
+            <p class="body">Ask anything about programming, cybersecurity, healthcare or finance, or a question that spans two of them. The answer comes with the routing decision behind it.</p>
+
+            <form id="ask-form" class="stack" novalidate>
+              <div>
+                <label class="field-label" for="query">Your question</label>
+                <textarea id="query" class="textarea" maxlength="4000" placeholder="For example: What are the symptoms of anemia?" autocomplete="off"></textarea>
+              </div>
+              <div class="row" style="justify-content:space-between;gap:16px">
+                <div class="row" style="gap:16px">
+                  <div>
+                    <span class="field-label" id="method-label">Routing method</span>
+                    <div class="segmented" id="method" role="group" aria-labelledby="method-label"></div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="max-tokens">Answer length</label>
+                    <select id="max-tokens" class="input" style="width:auto;height:38px;padding:0 12px;font-size:13px">
+                      <option value="128">Short, 128 tokens</option>
+                      <option value="256" selected>Normal, 256 tokens</option>
+                      <option value="512">Long, 512 tokens</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn" id="ask-btn" style="align-self:flex-end"><span>Ask</span></button>
+              </div>
+              <p class="meta">Press Ctrl + Enter to ask. Sparsemax is the default: it uses one adapter when a question clearly belongs to one domain and blends two when it sits between them.</p>
+            </form>
+
+            <div class="stack-sm mt-48">
+              <span class="eyebrow">Examples</span>
+              <p class="meta">One question per domain and two that need two domains at once. Select one to fill in the question.</p>
+            </div>
+            <div class="grid grid-2" id="examples" style="margin-top:16px"></div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="sticky" id="result-col">
+            <div id="result" aria-live="polite">
+              <div class="stack">
+                <span class="eyebrow">Result</span>
+                <div class="empty">
+                  <p class="h3" style="color:var(--ink)">The answer and its routing appear here.</p>
+                  <p class="mt-16">You will see one bar per domain with the weight the router gave it, the adapters that took part, the routing path and how long the answer took.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
